@@ -2821,3 +2821,36 @@ Critics have also pointed out that some high-risk systems placed on the market b
 I would rather be the engineer who over-prepared for a rule that slipped than the one explaining to a customer why nothing was measured.
 
 Takeaway: a postponed deadline is free time to build the evidence trail, so spend it before someone asks you for it.",#AI #AIRegulation #EUAIAct #LLM #MLOps
+2026-11-29,559,llama.cpp 1.0 Semver,Hot take: llama.cpp hitting 1.0 matters more for local AI than most model launches this month,https://pranaymahendrakar.com/blog/hot-take-llamacpp-hitting-10-matters-more-for-local-ai-than-most-model,"On 13 November, ggml-org shipped llama.cpp v1.0.0 and ggml v1.0.0. No new frontier model, no benchmark chart. Just a version number and a promise.
+
+That promise is semantic versioning. From now on, a major-version bump in libllama or libggml means an API or ABI break, and only then. The release also cleared out a batch of long-deprecated functions, so anything still linking against old calls will need attention.
+
+I think this is the most important local-AI news of the month, and here is why.
+
+I have a bias, and I will state it plainly: models should run where the data is. On-device, offline, under your control. Every time I have shipped a system on that principle, in automotive and in defence, the model was never the part that hurt me later. The runtime was.
+
+Weights are a file. You pin them, you hash them, you move on. A runtime is a moving dependency that sits between your product and the hardware. If its interface shifts under you every few weeks, you either freeze it and miss fixes, or you chase it and break things.
+
+For an offline deployment this is worse than for a cloud service. You cannot hot-patch a unit that is sitting in a vehicle or on a field device with no connectivity. The thing you ship is the thing that runs, sometimes for years.
+
+So a written compatibility contract is not boring housekeeping. It is what lets an engineer say yes to a local deployment in a design review.
+
+Here is what I would do differently now that the contract exists.
+
+First, pin to a major version, not to a commit hash. Commit pinning was the only safe option before. It also meant every upgrade was a manual audit. With a semver promise you can accept minor and patch updates on a schedule and treat a major bump as a planned migration.
+
+Second, write your own thin wrapper around the runtime anyway. Semver reduces the blast radius of a change, it does not remove it. One small adapter layer means a major upgrade touches one file, not forty.
+
+Third, test on the target hardware, not on your laptop. Quantization, backend and device all change the behaviour you care about. A fresh arXiv paper from 10 November on automating phone-specific small models makes the same point from the research side: the right model and configuration differ from phone to phone, and you only find out by measuring on the device.
+
+Fourth, keep an evaluation set that travels with the deployment. When the runtime updates, rerun it. A stable API does not guarantee identical outputs, and I would rather find a regression on my desk than in the field.
+
+None of this is glamorous. That is the point. The cloud-first world spent a decade building boring infrastructure: versioned APIs, deprecation policies, compatibility guarantees. Local inference is only now getting the same treatment.
+
+There is a counter-argument and it is fair. A 1.0 label is a social contract, not a technical guarantee. Projects that move this fast will test it. I would watch how the first major bump is handled before betting a long-lived product on it.
+
+But the direction is right. When the runtime layer starts behaving like infrastructure, running models on your own hardware stops being a hobbyist choice and becomes an engineering option you can defend to a risk committee.
+
+The next wave of local AI will not be won by whoever releases the biggest model. It will be won by whoever makes the boring layer trustworthy.
+
+Takeaway: if you are building on-device AI, stop watching only the model leaderboards and start reading the runtime's compatibility policy.",#LocalAI #LLM #OnDeviceAI #llamacpp #MLOps

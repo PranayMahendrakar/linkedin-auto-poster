@@ -9775,3 +9775,29 @@ And remember that buyers in sensitive sectors ask for this evidence at procureme
 The team that has it ready wins the contract. The team waiting for the law loses it quietly.
 
 What evaluation evidence could your team hand over tomorrow if a customer asked?",#AI #AIRegulation #EUAIAct #LLM #MLOps
+559,llama.cpp 1.0 Semver,"Hot take: the biggest local-AI release this month is not a model.
+
+On 13 November, llama.cpp and ggml both shipped v1.0.0.
+
+The headline feature is semantic versioning. A major bump now signals an API or ABI break, and only then.
+
+That sounds dull. It is not.
+
+In the on-device and offline systems I have worked on, the model was rarely what hurt us later. The runtime was.
+
+You cannot hot-patch a unit with no connectivity. What you ship is what runs, sometimes for years.
+
+So a written compatibility contract is what lets you say yes to local deployment in a design review.
+
+What I would do now:
+
+Pin to a major version, not a commit hash.
+Wrap the runtime in one thin adapter.
+Test on the target hardware, not your laptop.
+Keep an evaluation set that travels with the deployment and rerun it on every update.
+
+A 1.0 label is a social contract, not a guarantee. I would watch how the first major bump is handled.
+
+But the direction is right. When the boring layer becomes trustworthy, running models where the data lives becomes an option you can defend.
+
+Are you pinning your inference runtime, or just hoping it does not change?",#LocalAI #LLM #OnDeviceAI #llamacpp #MLOps
