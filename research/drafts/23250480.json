@@ -1,0 +1,13 @@
+{
+ "concept_id": "23250480",
+ "hook_style": "contrast",
+ "body": "An SAE latent labelled with your concept is often not the latent that detects it.\n\nThat gap is what the word \"feature\" hides: the model's own unit, or just a convenient direction in a dictionary?\n\nIn AxBench, Wu et al. built a concept list from the automated labels of GemmaScope latents. When the detector was the latent whose label names the concept, mean AUROC was 0.695. When the latent was instead picked by how well it detected the concept on labelled data, it rose to 0.917. Those are their numbers, not mine.\n\nThe direction was in the dictionary. The label just didn't point to it.\n\nIn my paper I went through the published record and split \"feature\" into four claims: decodable, used by the model, reproducible across training choices, and canonical. The record supports the first broadly. The fourth, a unique, complete and atomic set of units, it supports on no real language model, because the premise that would justify it has never been checked on one.\n\nIf you use SAEs, treat a label as a hypothesis. Select latents against held-out labelled data, and validate with a test the SAE doesn't supply.\n\nThe full paper is attached below.",
+ "question": "When you last used an SAE latent, what did you check it against besides its label?",
+ "hashtags": [
+  "#AI",
+  "#LLM",
+  "#MechanisticInterpretability",
+  "#SparseAutoencoders"
+ ],
+ "written_at": "2026-11-29T09:22:10+05:30"
+}
