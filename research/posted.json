@@ -125,6 +125,15 @@
    "post_urn": "urn:li:ugcPost:7532255577796812800",
    "source": "writer",
    "hook_style": "contrast"
+  },
+  "23168093": {
+   "drop": 15,
+   "doi": "10.5281/zenodo.23168094",
+   "title": "Did the Model Change, or Did Your Measurement?",
+   "posted_at": "2026-11-29T07:01:43+05:30",
+   "post_urn": "urn:li:ugcPost:7532617251955458048",
+   "source": "writer",
+   "hook_style": "myth_buster"
   }
  },
  "digests": {
@@ -148,6 +157,6 @@
    ]
   }
  },
- "last_daily_date": "2026-11-28",
- "last_posted_at": "2026-11-28T07:04:32+05:30"
+ "last_daily_date": "2026-11-29",
+ "last_posted_at": "2026-11-29T07:01:43+05:30"
 }

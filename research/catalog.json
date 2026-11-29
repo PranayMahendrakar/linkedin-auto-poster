@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-11-28T07:04:23+05:30",
+ "generated_at": "2026-11-29T07:01:32+05:30",
  "orcid": "0009-0003-7224-029X",
- "count": 180,
+ "count": 182,
  "papers": [
   {
    "id": "14040452",
@@ -4871,9 +4871,9 @@
    "pdf_name": "a-selected-score-is-not-a-held-out-score.pdf",
    "pdf_size": 367090,
    "zenodo_url": "https://zenodo.org/records/24593788",
-   "lor_url": "",
-   "lor_id": null,
-   "link": "https://doi.org/10.5281/zenodo.24593788"
+   "lor_url": "https://lifeofresearch.com/preprints/290",
+   "lor_id": 290,
+   "link": "https://lifeofresearch.com/preprints/290"
   },
   {
    "id": "24613038",
@@ -4899,9 +4899,65 @@
    "pdf_name": "an-equivalent-schema-is-not-an-equivalent-task.pdf",
    "pdf_size": 423145,
    "zenodo_url": "https://zenodo.org/records/24613039",
+   "lor_url": "https://lifeofresearch.com/preprints/291",
+   "lor_id": 291,
+   "link": "https://lifeofresearch.com/preprints/291"
+  },
+  {
+   "id": "24629815",
+   "record_id": "24629816",
+   "doi": "10.5281/zenodo.24629816",
+   "title": "A Lost Neighbour Is Not Always Collateral: What the Erase-Preserve Trade-off in Text-to-Image Concept Erasure Establishes, Why Overlap Bounds, Recovery Probes and Precision Methods Fix the Erased Concept Differently, and the Matched Evaluation That Would Separate Forced Loss From Chosen Loss",
+   "short_title": "A Lost Neighbour Is Not Always Collateral",
+   "abstract": "Concept erasure edits a text-to-image diffusion model so that it stops producing a target concept while still producing everything else. Two bodies of work read the same evidence in opposite directions. One holds that erasing a concept robustly must damage the concepts whose internal representations overlap with it, and a 2026 result proves a lower bound to that effect and reports that none of thirteen methods reaches strong erasure and strong preservation of neighbours together. The other keeps publishing methods that claim precise removal with little collateral damage, and attributes the damage to linear edits, poorly chosen anchors or keyword-only targets. In this analysis the author reviews and synthesises published results to show that the disagreement is largely about what the erased concept is taken to be. A measured loss on a neighbour concept mixes four things: loss the definition of the target makes compulsory, because some \"neighbours\" are members of the target class; loss forced by genuinely shared representation; loss a particular method chose; and artefacts of the scorer. The paper shows that the overlap bound constrains activation displacement rather than generation, that nine of the anchor study's ten targets were scored against neighbour sets made up wholly or partly of subtypes of the target itself, that at matched erasure the methods differ by more than fifty points of neighbour preservation, that the methods at the aggressive end of the measured frontier still yield the concept to probes the frontier does not use, and that the precision methods move their operating point without leaving the trade-off for genuinely distinct neighbours. It consolidates the measured values in a table and a figure, states the apportioning procedure as an algorithm, and names five studies that would separate forced loss from chosen loss.",
+   "keywords": [
+    "concept erasure",
+    "machine unlearning",
+    "text-to-image diffusion",
+    "concept entanglement",
+    "adversarial robustness",
+    "evaluation methodology",
+    "representation geometry",
+    "Stable Diffusion"
+   ],
+   "published": "2026-11-28",
+   "subtype": "preprint",
+   "is_review": true,
+   "pdf_url": "https://zenodo.org/api/records/24629816/files/a-lost-neighbour-is-not-always-collateral.pdf/content",
+   "pdf_name": "a-lost-neighbour-is-not-always-collateral.pdf",
+   "pdf_size": 405085,
+   "zenodo_url": "https://zenodo.org/records/24629816",
    "lor_url": "",
    "lor_id": null,
-   "link": "https://doi.org/10.5281/zenodo.24613039"
+   "link": "https://doi.org/10.5281/zenodo.24629816"
+  },
+  {
+   "id": "24638478",
+   "record_id": "24638479",
+   "doi": "10.5281/zenodo.24638479",
+   "title": "An Unasked Question Is Not a Missed One: What a Value-of-Information Account of Clarification in Language-Model Agents Requires, Why Ambiguity Benchmarks Score a Different Quantity, and the Fallback Term That Decides Whether Asking Less Is a Failure",
+   "short_title": "An Unasked Question Is Not a Missed One",
+   "abstract": "Language-model assistants are widely reported to ask too few clarifying questions: log studies find they initiate clarification about a third as often as people do, and real queries that lack critical information draw a follow-up in under 11 percent of cases. A 2026 study adds that reasoning agents ask even less as their reasoning effort rises. A second literature reports the opposite failure, agents that ask on every underspecified instruction whether or not the answer would change what they do, and budgets of one to three questions that remove 36 to 73 percent of the user's attention cost while keeping most of the task reward. In this analysis the author reviews and synthesises published results to show that both records are scored against a quantity they do not measure. Whether a question should have been asked depends on its value of information against the best thing the agent could have done without asking, net of what asking costs the user. The paper derives a two-reading form of that comparison in which six terms appear: how spread the belief over readings is, whether the readings call for different actions, what a wrong action costs, whether the user can answer, what the question costs, and the fallback - guessing, answering every reading at once, or acting and accepting a correction. Ambiguity detection fixes only the first term. The benchmarks that report the largest under-asking effects fix the second term at one, by construction or by selection, and nearly all instruments fix the fallback at an uncorrectable first answer, which makes every detected gap worth a question. Under that reading, a falling question count with flat correctness is under-asking, while a falling count with improving answers can be rational; the reasoning-effort result in its source is the first kind, on one benchmark. Explicit value-of-information methods beat untuned baselines when costs or stakes change, but a well-tuned confidence threshold matched one such method on some tasks, and one adapted gate lowered question quality under a fixed budget. Two tables, an algorithm and a figure collect the evidence, and five proposed studies would price the terms the instruments now fix.",
+   "keywords": [
+    "clarifying questions",
+    "value of information",
+    "language-model agents",
+    "ambiguity",
+    "human-agent interaction",
+    "decision theory",
+    "reasoning effort",
+    "evaluation methodology"
+   ],
+   "published": "2026-11-29",
+   "subtype": "preprint",
+   "is_review": true,
+   "pdf_url": "https://zenodo.org/api/records/24638479/files/an-unasked-question-is-not-a-missed-one.pdf/content",
+   "pdf_name": "an-unasked-question-is-not-a-missed-one.pdf",
+   "pdf_size": 377594,
+   "zenodo_url": "https://zenodo.org/records/24638479",
+   "lor_url": "",
+   "lor_id": null,
+   "link": "https://doi.org/10.5281/zenodo.24638479"
   }
  ]
 }
