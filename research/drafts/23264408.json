@@ -1,0 +1,14 @@
+{
+ "concept_id": "23264408",
+ "hook_style": "contrast",
+ "body": "In a within-clinician AI trial, the control arm is not a control.\n\nIf the same doctors work with and without the tool, the \"without\" cases are done by clinicians who have already been exposed to it.\n\nThe Polish colonoscopy study (Budzyn et al., 2025) shows why that matters. Adenoma detection on non-AI procedures fell from 28.4% to 22.4% after AI was introduced. AI-assisted procedures in the same period reached 25.3%. Against the non-AI arm that looks like a 2.9-point gain. Against the pre-AI baseline it is 3.1 points lower.\n\nThose are that study's numbers, not mine, and it is an observational comparison with real confounders. Its authors raised the point about randomised trials themselves. In this paper I write it as a difference between two quantities and show it reaches beyond colonoscopy.\n\nI also argue that \"deskilling\" names at least five different things, and the studies people cite often measure different ones. No study I found reports the share of cases handled without the aid, which is the term that turns any deskilling estimate into a deployment cost.\n\nIf you evaluate clinical AI, randomise facilities rather than cases, or at least state what your control arm has already seen.\n\nThe full paper is attached below.",
+ "question": "When you have seen an AI tool evaluated, what did the comparison group actually look like?",
+ "hashtags": [
+  "#AI",
+  "#ArtificialIntelligence",
+  "#HealthcareAI",
+  "#Deskilling",
+  "#ClinicalTrialDesign"
+ ],
+ "written_at": "2026-11-30T09:52:38+05:30"
+}
