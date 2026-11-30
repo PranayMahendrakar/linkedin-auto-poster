@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-11-29T16:42:17+05:30",
+ "generated_at": "2026-11-30T07:05:34+05:30",
  "orcid": "0009-0003-7224-029X",
- "count": 182,
+ "count": 184,
  "papers": [
   {
    "id": "14040452",
@@ -4927,9 +4927,9 @@
    "pdf_name": "a-lost-neighbour-is-not-always-collateral.pdf",
    "pdf_size": 405085,
    "zenodo_url": "https://zenodo.org/records/24629816",
-   "lor_url": "",
-   "lor_id": null,
-   "link": "https://doi.org/10.5281/zenodo.24629816"
+   "lor_url": "https://lifeofresearch.com/preprints/292",
+   "lor_id": 292,
+   "link": "https://lifeofresearch.com/preprints/292"
   },
   {
    "id": "24638478",
@@ -4955,9 +4955,67 @@
    "pdf_name": "an-unasked-question-is-not-a-missed-one.pdf",
    "pdf_size": 377594,
    "zenodo_url": "https://zenodo.org/records/24638479",
+   "lor_url": "https://lifeofresearch.com/preprints/293",
+   "lor_id": 293,
+   "link": "https://lifeofresearch.com/preprints/293"
+  },
+  {
+   "id": "24654063",
+   "record_id": "24654064",
+   "doi": "10.5281/zenodo.24654064",
+   "title": "A Permitted Solution Is Not a Reached One: What Function-Preserving Walks Through Weight Space Show About Representational Convergence, Why Seed Studies and Null-Space Studies Disagree About What Scale Does to the Solution Space, and the Controls That Would Separate What a Task Allows From What Training Selects",
+   "short_title": "A Permitted Solution Is Not a Reached One",
+   "abstract": "Networks trained on the same task often end up with similar internal representations, and an influential line of work reads that convergence as a property of the task, or of the world the data describe, rather than of the training procedure. A 2026 method that moves a trained network along the flat directions of its loss Hessian while holding its outputs fixed reports a different picture near a single solution: representations and dynamics that differ from the starting network more than independently trained networks do; in a vision transformer, a weight change of only 1.3 percent of the weight norm was enough. In this analysis the author reviews and synthesises published results to show that the two literatures measure different objects. Seed studies sample the distribution that a training procedure reaches; function-preserving walks probe the set that a task permits; and a narrow reached distribution carries no information about the size of the permitted set. The distinction also accounts for what scale does in each literature. Across 3,400 trained recurrent networks, larger networks varied less across seeds at every level measured, while in convolutional networks the fraction of function-preserving directions at trained solutions grew with width. The 2026 authors themselves read the two results together: larger models allow more nearby solutions while training settles on fewer of them. This paper places that reading on an explicit separation of claims, gathers supporting theory, states its limits and proposes a test of it. The author argues that convergence results license claims about training procedures and data, not about tasks; that \"a different representation\" has to be stated relative to a declared symmetry group, similarity measure and input domain; and that the strongest local-diversity results are themselves indexed to a probe set, off which equivalence weakens. Twenty-two published findings are consolidated in a table, an algorithm states which of three claims a given study can license, and five studies are proposed that would separate what a task allows from what training selects.",
+   "keywords": [
+    "representational similarity",
+    "solution degeneracy",
+    "loss landscape",
+    "mode connectivity",
+    "implicit bias",
+    "underspecification",
+    "universality hypothesis",
+    "Platonic representation hypothesis",
+    "parameter symmetry"
+   ],
+   "published": "2026-11-29",
+   "subtype": "preprint",
+   "is_review": true,
+   "pdf_url": "https://zenodo.org/api/records/24654064/files/a-permitted-solution-is-not-a-reached-one.pdf/content",
+   "pdf_name": "a-permitted-solution-is-not-a-reached-one.pdf",
+   "pdf_size": 393076,
+   "zenodo_url": "https://zenodo.org/records/24654064",
    "lor_url": "",
    "lor_id": null,
-   "link": "https://doi.org/10.5281/zenodo.24638479"
+   "link": "https://doi.org/10.5281/zenodo.24654064"
+  },
+  {
+   "id": "24665341",
+   "record_id": "24665342",
+   "doi": "10.5281/zenodo.24665342",
+   "title": "A Reworded Question Is Not a Repaired Model: What a Gain Under Prompt Perturbation Shows About Bias and Hallucination, Why the Paraphrase-Robustness Literature Records the Opposite Sign, and the Reference-Free Design That Would Separate Mitigation From Prompt Variance",
+   "short_title": "A Reworded Question Is Not a Repaired Model",
+   "abstract": "A recent study of four commercial language models on three BIG-Bench Hard tasks reports that, contrary to earlier work, rewording a question can reduce bias and hallucination in some models: Claude 3 Opus scored 40.0 on the original logical-deduction items and 82.3 on their perturbed versions. The larger paraphrase-robustness literature records the opposite sign. Across 34 models on MMLU, 28 scored below their original-wording accuracy when the questions were paraphrased, 5 lay inside the interquartile range of paraphrase accuracy, and one improved. In this analysis the author reviews and synthesises published results to show that neither sign is a property of the model alone. A perturbation effect is a difference between a score on a family of rewordings and a score on one reference wording, and the reference has no privileged status: benchmark wordings are often familiar to models, sometimes selected, and otherwise one draw from a distribution whose spread published studies put at tens of points. The paper separates five accounts of a gain under rewording: the reference was a low draw; the paraphrasing model clarified the question; the rewording changed the task; the model is genuinely more reliable under variation; or the metric moved without the construct moving. It shows from the anchor's own tables that its \"bias\" metrics carry no group partition and, under the scoring it describes, reduce to functions of overall accuracy; that the original scores its text compares switch between the F1 and accuracy columns; and that perturbation raised the score in 5 of its 12 model-task cells and lowered it in 7. The paper consolidates the measured values in a table and a figure, states a licensing procedure as an algorithm, and specifies the reference-free, generator-matched and group-partitioned designs that would show whether any rewording mitigates bias or hallucination.",
+   "keywords": [
+    "prompt sensitivity",
+    "prompt perturbation",
+    "paraphrase robustness",
+    "social bias evaluation",
+    "hallucination",
+    "multi-prompt evaluation",
+    "construct validity",
+    "regression to the mean",
+    "LLM evaluation methodology"
+   ],
+   "published": "2026-11-30",
+   "subtype": "preprint",
+   "is_review": true,
+   "pdf_url": "https://zenodo.org/api/records/24665342/files/a-reworded-question-is-not-a-repaired-model.pdf/content",
+   "pdf_name": "a-reworded-question-is-not-a-repaired-model.pdf",
+   "pdf_size": 413935,
+   "zenodo_url": "https://zenodo.org/records/24665342",
+   "lor_url": "",
+   "lor_id": null,
+   "link": "https://doi.org/10.5281/zenodo.24665342"
   }
  ]
 }
