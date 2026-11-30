@@ -9801,3 +9801,28 @@ A 1.0 label is a social contract, not a guarantee. I would watch how the first m
 But the direction is right. When the boring layer becomes trustworthy, running models where the data lives becomes an option you can defend.
 
 Are you pinning your inference runtime, or just hoping it does not change?",#LocalAI #LLM #OnDeviceAI #llamacpp #MLOps
+560,EU AI Marking Deadline,"Hot take: the EU's 2 December AI marking deadline is not a legal problem. It is an architecture problem.
+
+What I can verify: Article 50 applies since 2 August 2026. Generative systems already on the EU market get until 2 December to meet the machine-readable marking duty. New systems got no grace period.
+
+Everyone is asking what the law says.
+Few are asking where the mark actually gets applied.
+
+Text has no metadata channel.
+Images get re-encoded and screenshotted.
+A mark that vanishes on the first paste is not much of a mark.
+
+Teams with one gateway where every output passes can add marking in days.
+Teams where five services call the model directly have a migration project with a fixed date.
+
+I have seen this pattern in production systems more than once. Cross-cutting requirements are cheap with one choke point and expensive with many.
+
+Two-day checklist:
+List every place your product emits generated content.
+Test whether the mark survives a re-encode.
+Name who owns detection.
+Ask every model vendor in writing what they embed.
+
+If that takes more than an afternoon, you just learned something important about your stack.
+
+How many places can your product speak today? Do you actually know?",#AI #EUAIAct #LLM #Compliance #MLOps
