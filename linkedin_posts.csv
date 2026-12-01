@@ -9826,3 +9826,22 @@ Ask every model vendor in writing what they embed.
 If that takes more than an afternoon, you just learned something important about your stack.
 
 How many places can your product speak today? Do you actually know?",#AI #EUAIAct #LLM #Compliance #MLOps
+561,Chip Vendor Lock-In,"One AI lab runs on four chip vendors. Another reportedly runs almost entirely on one.
+
+In November, Fortune reported that Anthropic relies on Google TPUs, AMD GPUs, Amazon Trainium and Nvidia GPUs. OpenAI, per the same report, runs almost entirely on Nvidia, while adding an AMD capacity deal through a neocloud partner.
+
+TechTarget made the point that matters: switching chipmakers is not a GPU swap. It is software, tooling and existing infrastructure.
+
+That matches what I have seen shipping AI systems into defence and automotive settings. The hardware was never the hard part. The hard part was everything written against it: kernels, quantisation paths, runtime assumptions.
+
+The lab with one vendor is not wrong today. But its bargaining power, its supply risk and its pricing all sit in somebody else's hands.
+
+You do not need a hyperscaler budget to learn from this:
+
+Keep your model format portable.
+Run your evaluation set on at least two backends before you need to.
+Treat the runtime as a replaceable part, not a foundation.
+
+My bias is well known. Models should run where the data is, on hardware you control. Portability is what makes that choice real.
+
+Which part of your stack would break first if your chip vendor changed tomorrow?",#AI #LLM #AIInfrastructure #MachineLearning #OnDeviceAI
