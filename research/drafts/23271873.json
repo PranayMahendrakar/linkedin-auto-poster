@@ -1,0 +1,14 @@
+{
+ "concept_id": "23271873",
+ "hook_style": "myth_buster",
+ "body": "Deduplicating one web corpus took a 7B model from 42.2 on MMLU to 28.5. Deduplication is still not dead.\n\nThat result is from Fang et al. (2025), not mine. Uniform subsampling scored 42.2. Global fuzzy deduplication before subsampling scored 28.5. The likely reason: in that dataset, documents with many duplicates tend to be the higher-quality ones. Keep-one flattens every count to one and throws that signal away.\n\nIn this paper I went through the 2024 to 2026 literature, where it can look as if all three classic arguments for deduplication have collapsed: efficiency, generalisation and privacy. I argue they haven't. Each one still holds, but each rests on a different property of the repetition distribution.\n\n→ Efficiency is an argument against a heavy tail of moderately repeated low-value content, not against repetition itself.\n→ Generalisation holds for verbatim copies and is contested for paraphrases.\n→ Privacy holds for verbatim extraction, but the residual risk sits in fuzzy copies, where standard audits are weakest.\n\nSo a quiet audit after deduplication is not evidence of safety.\n\nThe takeaway: one similarity threshold with a keep-one rule makes all three choices at once. Choose the duplicate relation and the count policy per goal.\n\nThe full paper is attached below.",
+ "question": "When you deduplicate a training corpus, do you check what the duplicate counts were telling you before they are gone?",
+ "hashtags": [
+  "#AI",
+  "#LLM",
+  "#MachineLearning",
+  "#Deduplication",
+  "#PretrainingData"
+ ],
+ "written_at": "2026-12-01T17:30:00+05:30"
+}
