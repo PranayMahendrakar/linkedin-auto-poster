@@ -9845,3 +9845,24 @@ Treat the runtime as a replaceable part, not a foundation.
 My bias is well known. Models should run where the data is, on hardware you control. Portability is what makes that choice real.
 
 Which part of your stack would break first if your chip vendor changed tomorrow?",#AI #LLM #AIInfrastructure #MachineLearning #OnDeviceAI
+562,Contracted vs Live Compute,"Hot take: ""10 gigawatts secured"" is a procurement headline, not capacity you can build on.
+
+OpenAI says it hit its 10GW US compute goal years ahead of its 2029 target.
+
+Read closely, though. Reporting notes this is contracted capacity, not live capacity. Signed is not serving.
+
+I have shipped AI systems on fixed hardware budgets, from offline automotive avatars to a defence deployment. The only number that ever mattered was what was actually online when load spiked.
+
+So here is my checklist:
+
+1. Treat every hosted model as a dependency with a failure budget.
+2. Build the local fallback before you need it.
+3. Route: hard cases go up, easy ones stay close.
+4. Measure your own p95 and p99 per provider.
+5. Keep sensitive data where it already lives.
+
+The buildout is real. But during the catch-up period, quotas, pricing and queue times are decided by someone else.
+
+Design for the compute that is online, not the compute that is announced.
+
+What does your system do on the day your model endpoint is not there?",#AI #LLM #AIInfrastructure #OnDeviceAI #MachineLearning

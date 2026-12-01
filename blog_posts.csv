@@ -2885,3 +2885,34 @@ If that list takes more than an afternoon, you have learned something valuable a
 The deadline is a forcing function. Teams with one choke point will pass it quietly. Teams with scattered model calls will discover they never had control over their own outputs.
 
 Takeaway: compliance with a marking rule is decided by how many places your product can speak, so count them before the deadline does.",#AI #EUAIAct #LLM #Compliance #MLOps
+2026-12-01,562,Contracted vs Live Compute,"Hot take: ""10 gigawatts secured"" is a procurement headline, not capacity you can build on",https://pranaymahendrakar.com/blog/hot-take-10-gigawatts-secured-is-a-procurement-headline-not-capacity-y,"Hot take: ""10 gigawatts secured"" is a procurement headline, not a capacity you can build a product on.
+
+OpenAI said it has hit its 10 gigawatt US compute goal years ahead of its original 2029 target. Bloomberg Law, DatacenterDynamics and The Decoder all carried it. But read the details: DatacenterDynamics points out that this is contracted capacity, not live capacity, and that the company's own CFO described roughly 1.9GW at the end of 2025. Bloomberg's wording is that it has signed contracts for the capacity.
+
+That gap between ""signed"" and ""serving traffic"" is the whole story for anyone shipping AI.
+
+I have spent years building AI systems that had to work on a fixed budget of hardware. An offline multilingual avatar for an automotive client. Real-time detection pipelines for a defence deployment. Research platforms serving thousands of users on shared infrastructure. In every one of them, the number that mattered was never what was promised. It was what was actually online at 2 a.m. when the load spiked.
+
+Contracted capacity is a plan. Live capacity is a fact. Your architecture has to be designed against facts.
+
+Here is what that means in practice.
+
+First, treat any hosted frontier model as a dependency with a failure budget. Rate limits, regional outages, quiet latency drift and silent model updates are normal. If your product has no fallback path, you do not have a product, you have a demo with a billing account.
+
+Second, build the fallback before you need it. A smaller model that runs locally and handles 80% of requests acceptably is worth more than a perfect model that is unreachable. Most production workloads I see do not need the largest model for most of their traffic. They need routing: send the hard cases up, keep the easy ones close.
+
+Third, measure your own p95 and p99 latency continuously, per provider, per region. Do not trust a vendor dashboard to tell you what your users experienced. Log it yourself, alert on it yourself.
+
+Fourth, keep the data where it already lives. This is my standing bias and it keeps being proven right. When a model runs on-device or inside your own network, a gigawatt announcement in another country cannot change your latency, your bill or your compliance position. For anything sensitive, that is not a nice-to-have. It is the design.
+
+None of this means the buildout is fake. Three of those gigawatts were reportedly contracted in the last 90 days, including capacity from Amazon, and OpenAI says it is evaluating more sites. The investment is real and the direction is clear. Demand for inference is growing and the supply side is racing to follow.
+
+But racing to follow means a period where demand exceeds what is live. Pricing, quotas and queue times in that period are decided by someone else. Teams that depend entirely on a remote endpoint inherit that uncertainty. Teams with a local tier, a router and honest monitoring do not.
+
+There is also a lesson in how we read announcements. A single word, secured versus online, changes the meaning. I run the same discipline when I evaluate model claims: what was measured, on what data, under what conditions. Capacity claims deserve the same scrutiny as benchmark claims.
+
+So when the next record-breaking number lands in your feed, ask three questions. Is it contracted or live? Is it available to me or reserved for someone else? And what does my system do on the day it is not there?
+
+If you cannot answer the third one, that is your real roadmap for next quarter.
+
+Takeaway: design for the compute that is online, not the compute that is announced, and keep a model you control close to your data.",#AI #LLM #AIInfrastructure #OnDeviceAI #MachineLearning
