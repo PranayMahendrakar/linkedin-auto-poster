@@ -143,6 +143,15 @@
    "post_urn": "urn:li:ugcPost:7532980653076742144",
    "source": "writer",
    "hook_style": "number_gap"
+  },
+  "23189546": {
+   "drop": 17,
+   "doi": "10.5281/zenodo.23189547",
+   "title": "A Stated Limit Is a Forecast",
+   "posted_at": "2026-12-01T07:04:14+05:30",
+   "post_urn": "urn:li:ugcPost:7533342665288032256",
+   "source": "writer",
+   "hook_style": "builder_warning"
   }
  },
  "digests": {
@@ -185,6 +194,6 @@
    ]
   }
  },
- "last_daily_date": "2026-11-30",
- "last_posted_at": "2026-11-30T07:05:44+05:30"
+ "last_daily_date": "2026-12-01",
+ "last_posted_at": "2026-12-01T07:04:14+05:30"
 }

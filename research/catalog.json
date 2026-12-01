@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-11-30T07:05:34+05:30",
+ "generated_at": "2026-12-01T07:04:04+05:30",
  "orcid": "0009-0003-7224-029X",
- "count": 184,
+ "count": 186,
  "papers": [
   {
    "id": "14040452",
@@ -4984,9 +4984,9 @@
    "pdf_name": "a-permitted-solution-is-not-a-reached-one.pdf",
    "pdf_size": 393076,
    "zenodo_url": "https://zenodo.org/records/24654064",
-   "lor_url": "",
-   "lor_id": null,
-   "link": "https://doi.org/10.5281/zenodo.24654064"
+   "lor_url": "https://lifeofresearch.com/preprints/296",
+   "lor_id": 296,
+   "link": "https://lifeofresearch.com/preprints/296"
   },
   {
    "id": "24665341",
@@ -5013,9 +5013,67 @@
    "pdf_name": "a-reworded-question-is-not-a-repaired-model.pdf",
    "pdf_size": 413935,
    "zenodo_url": "https://zenodo.org/records/24665342",
+   "lor_url": "https://lifeofresearch.com/preprints/295",
+   "lor_id": 295,
+   "link": "https://lifeofresearch.com/preprints/295"
+  },
+  {
+   "id": "24685641",
+   "record_id": "24685642",
+   "doi": "10.5281/zenodo.24685642",
+   "title": "A Validated Judge Is Not a Valid Test: Why Human-LLM Agreement Does Not Bound the False-Positive Rate of Comparisons Run on Judge Scores, What Prediction-Powered Corrections Buy at the Sample Sizes Evaluations Use, and the Reporting That Would Price What Remains",
+   "short_title": "A Validated Judge Is Not a Valid Test",
+   "abstract": "A common route from an LLM judge to a significance claim runs in two steps: show on a small human-labelled sample that the judge agrees with people at a level conventionally called substantial or almost perfect, then run an ordinary hypothesis test on the judge's scores for the full dataset. A 2026 simulation study reports that this route inflates false positives, and that for several common agreement coefficients the inflation is worst near \"almost perfect\" agreement. In this analysis the author reviews and synthesises published results to show why that finding is expected rather than paradoxical, and what the proposed remedy does and does not deliver. An agreement coefficient is a pooled property of a judge on a validation population. The false-positive rate of a comparison is governed by something else: the difference in the judge's average error between the conditions being compared, divided by the standard error of the comparison. Agreement constrains that difference only loosely, while the standard error shrinks as judge noise falls and as more items are scored, so a small condition-specific bias becomes easier to detect exactly when agreement looks best. Published corrections that use the human sample inside the inference, prediction-powered inference and its relatives, restore error control under random labelling. What the judge then contributes is variance reduction, priced by the squared judge-human correlation: about one and a half times the effective human sample at the level usually reported, at most twice in binary evaluation when the judge is no more accurate than the systems it evaluates (a bound not yet established for rubric scores), and possibly less than nothing with very few labels. The author argues that agreement should be reported as a property of a judge but never offered as a licence for a test, consolidates twenty published results in a table, states a reporting procedure as an algorithm, and proposes five studies that would settle what remains open.",
+   "keywords": [
+    "LLM-as-a-judge",
+    "inter-rater reliability",
+    "Type I error",
+    "prediction-powered inference",
+    "differential bias",
+    "small-sample evaluation",
+    "statistical significance",
+    "AI evaluation methodology",
+    "measurement error"
+   ],
+   "published": "2026-11-30",
+   "subtype": "preprint",
+   "is_review": true,
+   "pdf_url": "https://zenodo.org/api/records/24685642/files/a-validated-judge-is-not-a-valid-test.pdf/content",
+   "pdf_name": "a-validated-judge-is-not-a-valid-test.pdf",
+   "pdf_size": 429229,
+   "zenodo_url": "https://zenodo.org/records/24685642",
+   "lor_url": "https://lifeofresearch.com/preprints/297",
+   "lor_id": 297,
+   "link": "https://lifeofresearch.com/preprints/297"
+  },
+  {
+   "id": "24701396",
+   "record_id": "24701397",
+   "doi": "10.5281/zenodo.24701397",
+   "title": "A Gate Is Not a Detector: What the Choice Between Mandatory Checks and a Weighted Risk Score Decides About an LLM Agent's Authority, Why Optimal Monitor Fusion Is Compensatory, and the Coverage, Correlation and Review Capacity No Decision Rule Supplies",
+   "short_title": "A Gate Is Not a Detector",
+   "abstract": "Two literatures give opposite advice about how evidence should decide whether a language-model agent may take a consequential action. Runtime-assurance and agent-security work says authority must pass through mandatory checks that no favourable score can offset. AI-control work combines monitor scores into one statistic, sets its threshold from an audit budget, and reports that fused monitors catch more attacks at the same cost than any one of them. In this analysis the author reviews and synthesises published results to show that the disagreement is smaller than its slogan and sits somewhere other than where it is usually placed. When detectors return binary outcomes, a conjunction of gates is a weighted sum with its threshold at or below the smallest weight; the 2026 study that most sharply contrasts the two rules proves this condition and finds that a score tuned in hindsight reproduces the conjunction case for case, while a vendor's example weights admit 56 of 63 injections that should have been blocked. What failed there was the number of alarms the threshold demanded, not compensation. With graded scores, the most powerful combination at a fixed false-alarm rate is a likelihood-ratio rule, which is compensatory by construction. The paper separates five properties that \"trust is not a score\" bundles together: the aggregation rule over risk detectors, whether favourable evidence may offset risk evidence, the coverage of the detector set, the dependence among detectors under an adaptive attacker, and the operating point that review capacity forces. It argues that non-compensation is a guarantee only where a check is a definition computed from trusted state; where a check is a learned detector reading text an attacker can write, calling it a gate leaves its error rates unchanged. A table consolidates the measured values, an algorithm states the authorization structure the evidence supports, a figure re-plots the decisive comparisons, and five studies are named that would settle the open part.",
+   "keywords": [
+    "runtime assurance",
+    "defense in depth",
+    "authorization",
+    "AI control",
+    "monitor fusion",
+    "guardrails",
+    "non-compensatory decision rules",
+    "human oversight",
+    "LLM agents"
+   ],
+   "published": "2026-12-01",
+   "subtype": "preprint",
+   "is_review": true,
+   "pdf_url": "https://zenodo.org/api/records/24701397/files/a-gate-is-not-a-detector.pdf/content",
+   "pdf_name": "a-gate-is-not-a-detector.pdf",
+   "pdf_size": 394871,
+   "zenodo_url": "https://zenodo.org/records/24701397",
    "lor_url": "",
    "lor_id": null,
-   "link": "https://doi.org/10.5281/zenodo.24665342"
+   "link": "https://doi.org/10.5281/zenodo.24701397"
   }
  ]
 }
