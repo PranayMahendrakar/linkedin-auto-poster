@@ -9866,3 +9866,24 @@ The buildout is real. But during the catch-up period, quotas, pricing and queue 
 Design for the compute that is online, not the compute that is announced.
 
 What does your system do on the day your model endpoint is not there?",#AI #LLM #AIInfrastructure #OnDeviceAI #MachineLearning
+563,Sovereign Open-Weights Models,"Hot take: the best thing about India's new open model is what it lacks.
+
+On 1 December, Soket AI released the weights of EKA-1 under Apache 2.0. A $27M seed round led by the IndiaAI Mission came with it.
+
+The detail I care about: no alignment training.
+
+Most people call that a gap. I call it a clean starting point.
+
+In the defence and education deployments I have worked on, the hard part was never raw capability. It was making the model behave the way one institution needed, and proving it.
+
+A permissive base model lets you choose your own fine-tuning data, your own safety behaviour, and run it offline on hardware you control.
+
+But open weights are not a product.
+
+A raw base model will ramble and ignore instructions. The real work is fine-tuning, evaluation in Indian languages, and watching for forgetting after you adapt it.
+
+So I will judge this in six months by one thing: does anyone ship a domain-specific derivative that runs on-device?
+
+Funding is a headline. Derivatives are the proof.
+
+What would you build on a sovereign base model first?",#AI #OpenSource #LLM #SovereignAI #OnDeviceAI

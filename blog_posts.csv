@@ -2916,3 +2916,34 @@ So when the next record-breaking number lands in your feed, ask three questions.
 If you cannot answer the third one, that is your real roadmap for next quarter.
 
 Takeaway: design for the compute that is online, not the compute that is announced, and keep a model you control close to your data.",#AI #LLM #AIInfrastructure #OnDeviceAI #MachineLearning
+2026-12-02,563,Sovereign Open-Weights Models,Hot take: the best part of an open sovereign AI model is the alignment training it does not have,https://pranaymahendrakar.com/blog/hot-take-the-best-part-of-an-open-sovereign-ai-model-is-the-alignment-,"An open-weights base model with no alignment training is the most useful thing a sovereign AI lab can ship, and almost nobody will say so.
+
+On 1 December, Bengaluru's Soket AI released the weights of EKA-1 under Apache 2.0, on Hugging Face and on India's AIKosh repository. The same announcement carried a $27 million seed round led by the IndiaAI Mission. Deccan Herald and Pulse2 both reported it, and Soket's own announcement matches. Sources differ slightly on size, somewhere around 26 billion parameters, so I will not pin a number on it.
+
+One detail in the coverage matters more than the funding. EKA-1 has not been through alignment training. Its instruction-following and response style will vary.
+
+Most people read that as a weakness. I read it as the point.
+
+If you have shipped models into regulated or sensitive environments, you know the problem with a model that arrives already opinionated. Someone else's preference data, someone else's refusals, someone else's idea of a good answer. In the defence and education deployments I have worked on, the first job was never ""make it smarter"". It was ""make it behave the way this institution needs, and prove it.""
+
+A permissively licensed base model gives you a clean starting point. You choose the fine-tuning data. You choose the safety behaviour. You can audit what went in. And you can run the result on hardware you control, without a network call leaving the building.
+
+That is the bias I keep coming back to: models should run where the data is. On-device, offline, under your control. Open weights are the precondition for that. An API is a rental, and a rental is not sovereignty.
+
+There is a catch, and I want to be direct about it. Open weights are not a product. A raw base model will ramble, ignore instructions and fail in ways that look embarrassing in a demo. Getting from there to something dependable is real engineering work: supervised fine-tuning, preference tuning, evaluation sets that reflect your actual users, and a plan for forgetting and drift once you start adapting it.
+
+I have written about RLHF forgetting and hallucination in Indic languages, and both bite hardest in exactly this situation. A freshly adapted model can lose capabilities you assumed were stable. A model trained mostly on English-heavy data can sound fluent in a regional language and still be wrong. You only find that out if you measure it.
+
+So here is how I would judge an announcement like this in six months, ignoring the funding headline:
+
+First, does the licence stay genuinely permissive, with weights you can actually download and run?
+
+Second, do people publish evaluation results in Indian languages that someone else can reproduce?
+
+Third, does anyone ship a fine-tuned, domain-specific derivative that runs offline on modest hardware?
+
+If the answer to all three is yes, this is infrastructure. If not, it is a press release with a model card.
+
+Government-backed compute and a $27 million seed will not decide that. The community that picks up the weights and does the unglamorous work will.
+
+The takeaway: the valuable part of a sovereign model is not the model, it is the freedom to make it yours and the discipline to verify that you did.",#AI #OpenSource #LLM #SovereignAI #OnDeviceAI
