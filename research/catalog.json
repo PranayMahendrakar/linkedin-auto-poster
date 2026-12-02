@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-01T07:04:04+05:30",
+ "generated_at": "2026-12-02T07:01:09+05:30",
  "orcid": "0009-0003-7224-029X",
- "count": 186,
+ "count": 188,
  "papers": [
   {
    "id": "14040452",
@@ -5071,9 +5071,66 @@
    "pdf_name": "a-gate-is-not-a-detector.pdf",
    "pdf_size": 394871,
    "zenodo_url": "https://zenodo.org/records/24701397",
+   "lor_url": "https://lifeofresearch.com/preprints/299",
+   "lor_id": 299,
+   "link": "https://lifeofresearch.com/preprints/299"
+  },
+  {
+   "id": "24719373",
+   "record_id": "24719374",
+   "doi": "10.5281/zenodo.24719374",
+   "title": "A Shorter Path Is Not a Higher Ceiling: What a Skill Bank That Halves an Agent's Coding Time but Barely Moves Its Pass Rate Shows, Why Curated and Self-Distilled Skills Disagree About Success, and the Specificity and Budget Controls That Would Separate Transfer From Leakage",
+   "short_title": "A Shorter Path Is Not a Higher Ceiling",
+   "abstract": "Language-model agents increasingly carry skill banks: stored procedures, written by people or distilled from the agent's own past runs, that are loaded when a new task resembles an old one. A September 2026 benchmark built to keep reusable engineering capability apart from copied solutions reports that a distilled skill bank cut a coding agent's development time by 55 percent while raising its hidden-test pass fraction by under five points, and concludes that the last mile of exact implementation stays bound by the base model's reasoning. Other 2025-2026 studies report the reverse profile: curated skills that add 16.6 points of pass rate on average at no material time cost, and induced web skills that add several points of success while cutting steps. A third group finds that most public software-engineering skills change nothing measurable, and that skills an agent writes for itself can lower its pass rate. In this analysis the author reviews and synthesises published results to show that these findings are about different objects and are less in conflict than they look. Two variables that most reports leave implicit decide which profile appears. The first is specificity: how close the stored content sits to the test task, on a continuum from an instance's answer key through named commands, libraries and site-specific functions to cross-domain principles. The pass-rate gains that published studies have explained case by case come mainly from the specific end of that continuum, where content of the same kind also lowers the pass rate when it conflicts with the task; a rule that excludes solution overlap removes much of what sits there, so the benchmark's own exclusion rule can account for its small success gain without any appeal to reasoning limits. The second is whether a budget binds: a skill bank that shortens the path to a solution raises measured success only when the run is capped below the unaided cost, as the success differences in the founding Minecraft study were. A third variable, who authored the skill relative to who executes it, separates the curated, cross-model and self-generated results, which differ by up to 36 points on the same tasks. The paper consolidates 30 published results in a table and a figure, states a reading procedure as an algorithm, and specifies the controls that would settle what remains open.",
+   "keywords": [
+    "agent skills",
+    "skill libraries",
+    "procedural memory",
+    "self-evolving agents",
+    "solution leakage",
+    "agent evaluation",
+    "cost-aware evaluation",
+    "test-time learning",
+    "LLM agents"
+   ],
+   "published": "2026-12-01",
+   "subtype": "preprint",
+   "is_review": true,
+   "pdf_url": "https://zenodo.org/api/records/24719374/files/a-shorter-path-is-not-a-higher-ceiling.pdf/content",
+   "pdf_name": "a-shorter-path-is-not-a-higher-ceiling.pdf",
+   "pdf_size": 449690,
+   "zenodo_url": "https://zenodo.org/records/24719374",
+   "lor_url": "https://lifeofresearch.com/preprints/298",
+   "lor_id": 298,
+   "link": "https://lifeofresearch.com/preprints/298"
+  },
+  {
+   "id": "24734183",
+   "record_id": "24734184",
+   "doi": "10.5281/zenodo.24734184",
+   "title": "An Explained Transition Is Not a Verified Action: What an Inverse-Dynamics Consistency Reward Checks in a VLM Agent, Why a One-Step Backward Model Sees Less of the World Than a Forward One, and the Controls That Would Credit a Gain to Retrospection",
+   "short_title": "An Explained Transition Is Not a Verified Action",
+   "abstract": "World modeling for language and vision-language agents has so far meant prospection: the agent describes its state, imagines the next one, and acts. A 2026 study proposes adding retrospection, in which the same policy scores which of its actions best explains the transition it has just seen and is rewarded when the action it actually took wins that score by a margin; it reports a rise in average success from 0.71 to 0.81 over a prospective-only baseline on four visual agent tasks. In this analysis the author reviews and synthesises published results to show that the reported gain is real inside its regime but that the reward checks less than \"causal verification\" suggests. Three things are separated. First, information: representation theory shows that an objective which keeps only what predicts the action can discard states the reward depends on, that a one-step backward model can merge distant states which a multi-step one separates, and that when the inverse model's input includes the full history with actions, and hence the action it must predict, a Bayes-optimal solution can ignore the state entirely; a forward objective has no such counterexample. Second, selection: because the scorer reads only the agent's own coarse descriptions, the reward pays for actions whose effect shows up in that vocabulary and for descriptions that make the action legible, which in the tasks studied amounts, on the author's reading, largely to a penalty on ineffective moves. Third, attribution: the comparison varies reward density, evaluation regime and reporting at once, and the baseline it beats was re-run in a single-action regime in which it scores below its own published results. The paper consolidates the evidence in a table, states an attribution protocol, and names five controls. For deterministic one-action turns the evidence for a useful signal is moderate; for stochastic, multi-action or exogenous settings no comparison that isolates the signal exists, and the one stochastic task shows a large gain only in the confounded Base configuration.",
+   "keywords": [
+    "world models",
+    "inverse dynamics",
+    "intrinsic reward",
+    "VLM agents",
+    "credit assignment",
+    "reward hacking",
+    "representation sufficiency",
+    "multi-turn reinforcement learning"
+   ],
+   "published": "2026-12-02",
+   "subtype": "preprint",
+   "is_review": true,
+   "pdf_url": "https://zenodo.org/api/records/24734184/files/an-explained-transition-is-not-a-verified-action.pdf/content",
+   "pdf_name": "an-explained-transition-is-not-a-verified-action.pdf",
+   "pdf_size": 393375,
+   "zenodo_url": "https://zenodo.org/records/24734184",
    "lor_url": "",
    "lor_id": null,
-   "link": "https://doi.org/10.5281/zenodo.24701397"
+   "link": "https://doi.org/10.5281/zenodo.24734184"
   }
  ]
 }

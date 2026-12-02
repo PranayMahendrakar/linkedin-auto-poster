@@ -152,6 +152,15 @@
    "post_urn": "urn:li:ugcPost:7533342665288032256",
    "source": "writer",
    "hook_style": "builder_warning"
+  },
+  "23199459": {
+   "drop": 18,
+   "doi": "10.5281/zenodo.23199460",
+   "title": "Agreement Is Not a Criterion",
+   "posted_at": "2026-12-02T07:01:17+05:30",
+   "post_urn": "urn:li:ugcPost:7533704311516844033",
+   "source": "writer",
+   "hook_style": "myth_buster"
   }
  },
  "digests": {
@@ -194,6 +203,6 @@
    ]
   }
  },
- "last_daily_date": "2026-12-01",
- "last_posted_at": "2026-12-01T07:04:14+05:30"
+ "last_daily_date": "2026-12-02",
+ "last_posted_at": "2026-12-02T07:01:17+05:30"
 }
