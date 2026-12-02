@@ -1,0 +1,13 @@
+{
+ "concept_id": "23283717",
+ "hook_style": "number_gap",
+ "body": "A direction orthogonal to a steering vector moved logits by 118.24. The steering vector itself: 113.06.\n\nThose are Venkatesh and Kurapath's numbers, not mine: Qwen2.5-3B-Instruct, truthfulness, from their appendix. Their main tests, scored by trait classifiers, call such orthogonal perturbations equivalent to the steering vector, with Cohen's d of 0.119 and 0.131, under the 0.2 threshold for negligible.\n\nSame paper, two readouts, two stories. Scored by logits, the orthogonal perturbation shifted output by 54% to 105% of what the steering vector did.\n\nIn a paper I wrote, reviewing the published evidence, I argue that this is the missing piece in the steering debate. Defenders and critics are measuring different things. How many vectors count as \"the same\" depends on how coarse the readout is, so part of the non-identifiability result is manufactured by coarse scoring.\n\nThe takeaway for anyone using steering vectors: a working knob proves control. It does not prove the model represents a concept along that direction. Before you claim representation, score with a finer readout than a classifier or a binary judge, and test removal as well as addition.\n\nThe full paper is attached below.",
+ "question": "When you evaluate a steering vector, what readout do you score it with, and has a finer one ever changed your conclusion?",
+ "hashtags": [
+  "#AI",
+  "#LLM",
+  "#MechanisticInterpretability",
+  "#ActivationSteering"
+ ],
+ "written_at": "2026-12-02T23:51:45+05:30"
+}
