@@ -1,0 +1,13 @@
+{
+ "concept_id": "23289445",
+ "hook_style": "contrast",
+ "body": "A circuit that matches a model's right answers is not a circuit that explains its mistakes.\n\nThat gap is why I stopped reading \"the circuit for task T\" as the mechanism.\n\nIn this paper I reviewed the published evidence on circuit discovery in language models. Zhang, Geng and colleagues (2026) tested circuits for indirect object identification in GPT-2 small. The circuits agreed with the model on 97.3 to 99.5 percent of prompts it answered correctly, but on only 11.4 to 41.7 percent of its errors. Those are their numbers, not mine.\n\nOther studies report that the recovered subgraph shifts with the ablation, the prompt set, the grain and the algorithm's settings. Yet results on roles, algorithms and shared cores also hold up. The paper argues both are true because they measure different objects. A discovery run is an estimator, and one subgraph is one draw from a class.\n\nMy rule: a claim is licensed at the level where it has been shown to be invariant across the indices it does not name, and no finer. Identity of the subgraph is supported for no natural-language task in the record.\n\nIf you rely on a circuit, name the dataset, ablation, metric, grain and algorithm, and check it against the model's errors, not only its successes.\n\nThe full paper is attached below.",
+ "question": "When you have used a circuit or probe result, did you ever check it on the cases where the model was wrong?",
+ "hashtags": [
+  "#AI",
+  "#LLM",
+  "#MechanisticInterpretability",
+  "#CircuitDiscovery"
+ ],
+ "written_at": "2026-12-04T03:42:23+05:30"
+}
