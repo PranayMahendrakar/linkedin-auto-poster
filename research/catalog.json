@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-02T07:01:09+05:30",
+ "generated_at": "2026-12-03T07:02:02+05:30",
  "orcid": "0009-0003-7224-029X",
- "count": 188,
+ "count": 190,
  "papers": [
   {
    "id": "14040452",
@@ -5131,6 +5131,62 @@
    "lor_url": "",
    "lor_id": null,
    "link": "https://doi.org/10.5281/zenodo.24734184"
+  },
+  {
+   "id": "24751054",
+   "record_id": "24751055",
+   "doi": "10.5281/zenodo.24751055",
+   "title": "A Ceiling Is Not a Cliff: What Scaling Laws for Reward Optimisation Measure, Why the Information Limit on Peak Gain and the Decline Past the Peak Have Different Causes, and the Top-Tail Calibration Test That Would Say Which One Binds",
+   "short_title": "A Ceiling Is Not a Cliff",
+   "abstract": "When a language model is optimised against a reward model learned from preference comparisons, the true quality of its outputs first rises and then, in the best-known measurements, falls. A September 2026 study offers a different picture: an information-theoretic model in which the best achievable gain grows as the square root of the smaller of the divergence budget and the logarithm of the number of comparisons, and experiments in which that form fits the peak gain of best-of-N selection and exponential tilting with R-squared between 0.947 and 0.992. Its authors conclude that reward optimisation resembles picking from independent Gaussian draws with noisy feedback. In this analysis the author reviews and synthesises published results to show that this result and the decline reported since 2020 are claims about two different quantities. The first is a ceiling: how high the gain can go, given what the comparisons reveal. The second is a cliff: whether the gain falls once optimisation passes its best point, which depends on how the proxy errs at the very top of its own scale and on whether the optimiser can reach outputs the proxy was never trained near. The anchor's model cannot produce a cliff, because its proxy is a posterior mean, and an earlier identity shows that independent Gaussian noise cannot produce one either. Its experiment measured the ceiling for proxies trained on 2 to 1,000 prompts, by reweighting a fixed pool of 8,192 responses per prompt; for the 0.6B proxies trained on the most data, the plotted peak sits at the edge of the sampling grid, and over the tested range the square-root-logarithmic form is nearly collinear with a plain logarithm, which it beats at the 0.05 level in four of ten settings. The paper consolidates the measured values in two tables and a figure, separates four sources of the cliff, states a top-tail calibration test as an algorithm, and names five studies that would say which limit binds a given system. What is established is that peak gain grows slowly with preference data; whether larger datasets also delay or remove the decline under policy training is not known.",
+   "keywords": [
+    "reward model overoptimisation",
+    "Goodhart's law",
+    "scaling laws",
+    "best-of-n sampling",
+    "reinforcement learning from human feedback",
+    "preference data",
+    "AI alignment",
+    "evaluation methodology"
+   ],
+   "published": "2026-12-02",
+   "subtype": "preprint",
+   "is_review": true,
+   "pdf_url": "https://zenodo.org/api/records/24751055/files/a-ceiling-is-not-a-cliff.pdf/content",
+   "pdf_name": "a-ceiling-is-not-a-cliff.pdf",
+   "pdf_size": 372549,
+   "zenodo_url": "https://zenodo.org/records/24751055",
+   "lor_url": "",
+   "lor_id": null,
+   "link": "https://doi.org/10.5281/zenodo.24751055"
+  },
+  {
+   "id": "24765581",
+   "record_id": "24765582",
+   "doi": "10.5281/zenodo.24765582",
+   "title": "A Deeper World Is Not a Fictional One: What Rule-Generated Training Environments Show About Search-Agent Transfer, Why the Fiction-Versus-Real Contrast Is Also a Hop-Depth Contrast, and the Matched Ablations That Would Credit Hop Count",
+   "short_title": "A Deeper World Is Not a Fictional One",
+   "abstract": "Reinforcement learning for language-model agents now waits on environments more than on algorithms, and two positions on what an environment must be have formed. One holds that training must happen in the real setting, because the open web's noise and coverage are what a deployed agent faces. The other holds that structure matters more than realism, and a 2026 study gives it its sharpest form: search agents trained only in rule-generated fictional worlds transfer to real multi-hop benchmarks, often beat agents trained on real Wikipedia questions on newer benchmarks (for the Qwen models), and owe most of that transfer, by its ablation, to hop count. In this analysis the author reviews and synthesises published results to show that the study's two headline contrasts each vary more than the variable they are credited to. The fiction-versus-real comparison also changes hop depth, question form, corpus, reward shape and dataset identity; read benchmark by benchmark for the two models it tabulates per benchmark, the study's own tables show the real-data agent ahead on the one newer benchmark built from real entities at moderate depth, and the fictional agent ahead only where the benchmark's entities are themselves fictional or where the benchmark, FRAMES, has the longest depth tail (2 to 15 articles per question, mostly two or three) and also differs in reasoning types and corpus construction. The complexity ablation, in turn, never varies the maximum hop count, and does not report the resulting hop distributions: all three of its environments run to seven hops, and what it varies is the mixture of question types and an attribute shortcut. Separately, a model-dependent and sometimes large share of a base-relative gain can be protocol acquisition, as a predecessor study measures in an in-context setting, and a simulated-search result is consistent with. The paper consolidates the reported values in a table, states an attribution protocol, and names five matched ablations. Entity fiction and depth are both live explanations; no published experiment separates them.",
+   "keywords": [
+    "LLM agents",
+    "search agents",
+    "synthetic environments",
+    "reinforcement learning",
+    "sim-to-real transfer",
+    "multi-hop question answering",
+    "environment design",
+    "shortcut learning"
+   ],
+   "published": "2026-12-03",
+   "subtype": "preprint",
+   "is_review": true,
+   "pdf_url": "https://zenodo.org/api/records/24765582/files/a-deeper-world-is-not-a-fictional-one.pdf/content",
+   "pdf_name": "a-deeper-world-is-not-a-fictional-one.pdf",
+   "pdf_size": 387108,
+   "zenodo_url": "https://zenodo.org/records/24765582",
+   "lor_url": "",
+   "lor_id": null,
+   "link": "https://doi.org/10.5281/zenodo.24765582"
   }
  ]
 }
