@@ -9887,3 +9887,24 @@ So I will judge this in six months by one thing: does anyone ship a domain-speci
 Funding is a headline. Derivatives are the proof.
 
 What would you build on a sovereign base model first?",#AI #OpenSource #LLM #SovereignAI #OnDeviceAI
+564,Open Weights Deployability,"In May, Cohere put Command A+ out as open weights under Apache 2.0.
+
+218B parameters in total, 25B active. Cohere says it runs on as little as two H100s.
+
+Most of the commentary was about where it trails the newest Chinese open models on coding.
+
+I think that misses the point.
+
+In the defence and automotive systems I have worked on, the data cannot move. The model has to come to it.
+
+So my first question is not ""where does it rank?""
+
+It is ""can I run it inside the boundary?""
+
+A permissive licence plus a two-GPU footprint answers that. A leaderboard score does not.
+
+Caveat: the hardware numbers come from Cohere's own materials. Test them, and test the exact quantised build you plan to ship.
+
+Smart enough and deployable beats smartest and unreachable.
+
+What is the real blocker for you: model quality, or where the model is allowed to run?",#AI #OpenWeights #LLM #OnDeviceAI #MachineLearning

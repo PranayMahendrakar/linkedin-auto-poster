@@ -2947,3 +2947,28 @@ If the answer to all three is yes, this is infrastructure. If not, it is a press
 Government-backed compute and a $27 million seed will not decide that. The community that picks up the weights and does the unglamorous work will.
 
 The takeaway: the valuable part of a sovereign model is not the model, it is the freedom to make it yours and the discipline to verify that you did.",#AI #OpenSource #LLM #SovereignAI #OnDeviceAI
+2026-12-04,564,Open Weights Deployability,Hot take: an open 218B model that fits on two GPUs matters more than its benchmark score,https://pranaymahendrakar.com/blog/hot-take-an-open-218b-model-that-fits-on-two-gpus-matters-more-than-it,"In May, Cohere released Command A+ as open weights under Apache 2.0. It is a mixture-of-experts model with 218 billion total parameters and 25 billion active. Cohere's own blog and VentureBeat both report it, and The Decoder covered it too.
+
+The headline most people took away was the benchmark gap. VentureBeat notes it trails the newest open models from DeepSeek, Z.ai and MiniMax on agentic coding and broad intelligence. That is true, and it is the least interesting part.
+
+The interesting part is the deployment footprint. Cohere says the model runs on as little as two H100 GPUs, and the weights ship in BF16, FP8 and 4-bit versions. Most of those performance and hardware claims come from Cohere's own materials, so measure them yourself before you plan around them.
+
+Here is why that matters to me. In the defence and automotive work I have shipped, the model almost never gets to go where the data lives. The data is the thing that cannot move. A system that needs a call out to a hosted API is dead on arrival in a lot of those rooms.
+
+So the question I ask about a model is not ""where does it rank?"" It is ""can I put it inside the boundary?"" A permissive licence and a hardware budget of two accelerators answers that question. A leaderboard position does not.
+
+Apache 2.0 matters here as much as the parameter count. A custom licence with usage clauses means a legal review for every deployment. A standard permissive licence means the review is short, and engineers can get on with the work.
+
+Mixture-of-experts also changes the cost arithmetic. You store all 218 billion parameters, but each token only touches 25 billion. Memory is your constraint, not compute per token. That is a very different capacity plan from a dense model of the same size, and I see teams get this wrong.
+
+I would not pick this model blindly. A model that trails on coding benchmarks may still be the right choice for document-heavy work like retrieval, citations and extraction, where grounding matters more than raw reasoning. That is a hypothesis to test on your own data, not a claim I can make for you.
+
+My process is simple. Build a small evaluation set from your real documents, with real failure cases. Run the open model and the hosted one side by side. Score groundedness and hallucination, not just accuracy. Then price the whole thing, including the GPUs you would have to own.
+
+If the open model is within your tolerance, you have bought something a hosted API cannot sell you: control. You decide when it changes, where it runs, and what leaves the building.
+
+Quantisation deserves its own caution. A 4-bit version that looks fine on a general benchmark can behave differently on your domain, and I have seen small numeric changes surface as odd failures in low-resource languages. Test the exact artefact you will ship, not the full-precision one.
+
+The industry keeps asking which model is the smartest. For a lot of real systems, the better question is which smart-enough model I am allowed to run where my data sits.
+
+Takeaway: pick the model you can deploy inside your boundary, then make it good with your own evaluation data.",#AI #OpenWeights #LLM #OnDeviceAI #MachineLearning
