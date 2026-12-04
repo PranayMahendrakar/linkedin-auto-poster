@@ -13,14 +13,19 @@ name: Research Paper Poster
 # the run and posts when the slot opens instead of giving up.
 #
 # Secret: LINKEDIN_ACCESS_TOKEN, the same one the news poster uses.
+#
+# PAUSED: automatic posting (the daily paper and the Sunday roundup) is off.
+# To resume, uncomment the schedule and workflow_run lines below. Manual runs
+# from the Actions tab still work. research/posted.json keeps its place, so it
+# picks up with the next unposted paper.
 
 on:
-  schedule:
-    - cron: '17,37,57 * * * *'
-  # Extra wake-ups: these run several times a day on their own schedules.
-  workflow_run:
-    workflows: ["LinkedIn Auto-Poster", "LinkedIn Writer", "Research Writer"]
-    types: [completed]
+  # schedule:
+  #   - cron: '17,37,57 * * * *'
+  # # Extra wake-ups: these run several times a day on their own schedules.
+  # workflow_run:
+  #   workflows: ["LinkedIn Auto-Poster", "LinkedIn Writer", "Research Writer"]
+  #   types: [completed]
   workflow_dispatch:
     inputs:
       mode:

@@ -1,13 +1,13 @@
 name: LinkedIn Auto-Poster
 
 on:
-  # Posts at 9:00 AM and 6:00 PM IST.
+  # Posts once a week: Tuesday at 9:00 AM IST.
   #
   # GitHub starts scheduled runs late (often by hours) and sometimes skips
   # them, so a cron line per post can't be trusted. Instead this wakes up
   # every 20 minutes and post_schedule.py decides, by the clock in India,
-  # whether a post is due. A late wake-up still posts; a slot never gets two.
-  # (GitHub cron is always UTC; the IST times live in post_schedule.py.)
+  # whether a post is due. A late wake-up still posts; a week never gets two.
+  # (GitHub cron is always UTC; the day and time live in post_schedule.py.)
   schedule:
     - cron: '7,27,47 * * * *'
 

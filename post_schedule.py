@@ -2,14 +2,17 @@
 Decide whether the poster should post now, by the clock in India.
 
 GitHub starts scheduled runs late (by hours on busy days) and sometimes skips
-them, so post.yml wakes up every 20 minutes and asks this script. Slots:
+them, so post.yml wakes up every 20 minutes and asks this script. One post a
+week:
 
-    09:00 IST  morning post, sent any time from 09:00 until 18:00
-    18:00 IST  evening post, sent any time from 18:00 until midnight
+    Tuesday 09:00 IST  the week's post, sent on the first wake-up after it
 
-A slot is due until something has been posted since it started, so a late
-run still posts and a slot never gets two posts. Nothing is posted between
-midnight and 09:00 IST: a missed evening post is skipped, not sent at 1 AM.
+The week's post is due until something has been posted since Tuesday 09:00,
+so a late run still posts and a week never gets two posts. If no wake-up
+lands on Tuesday, the post goes out the next morning instead. Nothing is
+posted between midnight and 09:00 IST, so a late post never goes out at 1 AM.
+
+To change the day or time, edit POST_WEEKDAY and POST_TIME below.
 
     python post_schedule.py    # prints the decision; sets the step output due=true/false
 
@@ -21,7 +24,8 @@ import os
 from datetime import datetime, time, timedelta, timezone
 
 IST = timezone(timedelta(hours=5, minutes=30), "IST")
-SLOTS = [time(9, 0), time(18, 0)]
+POST_WEEKDAY = 1          # Tuesday (Monday is 0, Sunday is 6)
+POST_TIME = time(9, 0)    # IST
 PROGRESS_FILE = "post_progress.json"
 
 
@@ -43,23 +47,25 @@ def parse_time(value):
 
 
 def current_slot(now):
-    """Start of the slot `now` falls in, or None before the first slot of the day."""
+    """Start of the most recent weekly slot at or before `now`."""
     now = now.astimezone(IST)
-    started = [slot for slot in SLOTS if now.time() >= slot]
-    if not started:
-        return None
-    return datetime.combine(now.date(), started[-1], tzinfo=IST)
+    days_back = (now.weekday() - POST_WEEKDAY) % 7
+    slot = datetime.combine(now.date() - timedelta(days=days_back), POST_TIME, tzinfo=IST)
+    if slot > now:
+        slot -= timedelta(days=7)
+    return slot
 
 
 def is_due(now, last_posted):
     """(due, reason) for a run at `now` when the last post went out at `last_posted`."""
+    now = now.astimezone(IST)
     slot = current_slot(now)
-    if slot is None:
-        return False, f"before the first slot of the day ({SLOTS[0]:%H:%M} IST)"
     if last_posted is not None and last_posted >= slot:
         sent = last_posted.astimezone(IST)
-        return False, f"the {slot:%H:%M} IST post already went out at {sent:%H:%M} IST"
-    return True, f"the {slot:%H:%M} IST post is due"
+        return False, f"the post for {slot:%a %d %b %H:%M} IST already went out on {sent:%a %d %b at %H:%M} IST"
+    if now.time() < POST_TIME:
+        return False, f"the week's post waits for {POST_TIME:%H:%M} IST; nothing goes out overnight"
+    return True, f"the post for {slot:%a %d %b %H:%M} IST is due"
 
 
 def main():
