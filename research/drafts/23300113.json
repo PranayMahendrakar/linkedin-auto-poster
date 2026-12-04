@@ -1,0 +1,14 @@
+{
+ "concept_id": "23300113",
+ "hook_style": "contrast",
+ "body": "Most of what gets called self-repair in neural networks is a signal being scaled back up.\n\nI went through published results from three research communities that use the word and rarely cite each other: transformer interpretability, neuromorphic hardware, and model editing. They describe five different mechanisms under one name.\n\nThe clearest case is a spiking-network study by Rastogi and colleagues. After 80 percent of synapses were deleted, accuracy fell from 89.53 to 30.42 percent. A plain weight renormalisation brought it to 69.13. Their astrocyte-inspired learning rule reached 75.42. Of the 45.00 points recovered, 38.71 came from rescaling that any engineer could apply from outside. Those are their numbers, which I laid side by side.\n\nTransformers show a similar pattern. In one study, LayerNorm rescaling accounts for roughly 30 percent of an ablated head's direct effect. And a 2026 preprint reports that the compensating response is a counterweight already present before any damage.\n\nRobustness also depends on the fault model. One ResNet-18 loses under 1 percent of its accuracy to 100 random bit flips, and all of it to 13 targeted ones.\n\nBefore you say a network repairs itself, state the fault, the quantity restored, who does the repairing, and whether the response depends on the fault happening.\n\nThe full paper is attached below.",
+ "question": "Have you ever seen a model recover from damage or an ablation, and did you check what was actually restored?",
+ "hashtags": [
+  "#AI",
+  "#MachineLearning",
+  "#MechanisticInterpretability",
+  "#FaultTolerance",
+  "#HydraEffect"
+ ],
+ "written_at": "2026-12-04T17:06:44+05:30"
+}
