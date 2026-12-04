@@ -59,6 +59,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # A run that waited behind another one is handed the commit from when it
+      # was triggered, without the ledger that run saved. Pull it first, or
+      # this run posts the same paper again.
+      - name: Get the latest progress
+        run: git pull --quiet --ff-only
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'

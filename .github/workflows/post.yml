@@ -21,7 +21,8 @@ on:
         type: string
 
 # One run at a time, so two wake-ups can't both post the same slot. A queued
-# run checks out after the first one has pushed its progress.
+# run still checks out the commit from when it was triggered, so it pulls the
+# progress the run ahead of it pushed before deciding ("Get the latest progress").
 concurrency:
   group: linkedin-poster
   cancel-in-progress: false
@@ -38,6 +39,12 @@ jobs:
         uses: actions/checkout@v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+
+      # A run that waited behind another one is handed the commit from when it
+      # was triggered, without the progress that run saved. Pull it first, or
+      # this run posts the same thing again.
+      - name: Get the latest progress
+        run: git pull --quiet --ff-only
 
       - name: Set up Python
         uses: actions/setup-python@v5
