@@ -170,6 +170,15 @@
    "post_urn": "urn:li:ugcPost:7534066926692773888",
    "source": "writer",
    "hook_style": "contrast"
+  },
+  "23225366": {
+   "drop": 20,
+   "doi": "10.5281/zenodo.23225367",
+   "title": "A Contamination Flag Is Not an Inflation Estimate",
+   "posted_at": "2026-12-04T07:03:13+05:30",
+   "post_urn": "urn:li:ugcPost:7534429571354476544",
+   "source": "writer",
+   "hook_style": "number_gap"
   }
  },
  "digests": {
@@ -212,6 +221,6 @@
    ]
   }
  },
- "last_daily_date": "2026-12-03",
- "last_posted_at": "2026-12-03T07:02:12+05:30"
+ "last_daily_date": "2026-12-04",
+ "last_posted_at": "2026-12-04T07:03:13+05:30"
 }

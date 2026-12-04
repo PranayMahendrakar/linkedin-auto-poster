@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-03T07:02:02+05:30",
+ "generated_at": "2026-12-04T07:03:04+05:30",
  "orcid": "0009-0003-7224-029X",
- "count": 190,
+ "count": 192,
  "papers": [
   {
    "id": "14040452",
@@ -5128,9 +5128,9 @@
    "pdf_name": "an-explained-transition-is-not-a-verified-action.pdf",
    "pdf_size": 393375,
    "zenodo_url": "https://zenodo.org/records/24734184",
-   "lor_url": "",
-   "lor_id": null,
-   "link": "https://doi.org/10.5281/zenodo.24734184"
+   "lor_url": "https://lifeofresearch.com/preprints/303",
+   "lor_id": 303,
+   "link": "https://lifeofresearch.com/preprints/303"
   },
   {
    "id": "24751054",
@@ -5156,9 +5156,9 @@
    "pdf_name": "a-ceiling-is-not-a-cliff.pdf",
    "pdf_size": 372549,
    "zenodo_url": "https://zenodo.org/records/24751055",
-   "lor_url": "",
-   "lor_id": null,
-   "link": "https://doi.org/10.5281/zenodo.24751055"
+   "lor_url": "https://lifeofresearch.com/preprints/304",
+   "lor_id": 304,
+   "link": "https://lifeofresearch.com/preprints/304"
   },
   {
    "id": "24765581",
@@ -5184,9 +5184,65 @@
    "pdf_name": "a-deeper-world-is-not-a-fictional-one.pdf",
    "pdf_size": 387108,
    "zenodo_url": "https://zenodo.org/records/24765582",
+   "lor_url": "https://lifeofresearch.com/preprints/305",
+   "lor_id": 305,
+   "link": "https://lifeofresearch.com/preprints/305"
+  },
+  {
+   "id": "24784873",
+   "record_id": "24784874",
+   "doi": "10.5281/zenodo.24784874",
+   "title": "A Gain Over Diagonal Attention Is Not a New Primitive: What Edge-Conditioned Cross-Head Transport Adds to Graph Networks, Why the Published Gains Sit in Four Order-Dependent Tasks and Behind Weaker Backbones, and the Matched Comparisons That Would Credit Matrix-Valued Transport",
+   "short_title": "A Gain Over Diagonal Attention Is Not a New Primitive",
+   "abstract": "Sheaf neural networks replace the scalar weight on each graph edge with a learned linear map, and were motivated by heterophily and oversmoothing. Recent work has cut that motivation loose: an identity-sheaf baseline matches learned sheaves on the usual heterophilic benchmarks, and a large inductive benchmark finds the surrounding architecture explains more variance than the sheaf design space. An October 2026 study responds by isolating the transport itself. It shows that multi-head graph attention is diagonal transport on the space of heads, proves that edge-specific off-diagonal routing between heads cannot be moved after aggregation, and reports that adding such routing (Top-A) raises CLRS-30 scores by 6.0 and 8.6 points, lifts relational-reasoning and link-prediction results, and gives no systematic gain under heterophily. It concludes that edge-conditioned cross-head communication is a distinct computational primitive. In this analysis the author reviews and synthesises published results to show that the evidence credits something narrower. The theorem separates Top-A from attention, not from message passing: an edge-conditioned linear map applied before aggregation is the 2017 edge-network message function, and Top-A is a Kronecker-structured member of that family. By the author's arithmetic on the study's per-task table, four tasks with a natural node order account for all of the GATv2 gain on CLRS-30 (the other 26 average -0.05 points), and the graph transformer's extra gain tracks how far its baseline trailed GATv2 (r = 0.74). The relational-reasoning baselines let edge labels set attention scores and, for GT, add a relation-dependent offset to values, but neither can transform a message by its label, and the heterophily contrast is run on backbones up to 18 points below published ones. The paper consolidates the evidence in three tables and a figure, separates four accounts of the gains, states a decision procedure for crediting a transport primitive, and specifies the matched comparisons, against within-head and full edge-conditioned maps, that would settle whether the cross-head form adds anything.",
+   "keywords": [
+    "graph neural networks",
+    "graph attention",
+    "sheaf neural networks",
+    "message passing",
+    "multi-head attention",
+    "neural algorithmic reasoning",
+    "heterophily",
+    "evaluation methodology"
+   ],
+   "published": "2026-12-03",
+   "subtype": "preprint",
+   "is_review": true,
+   "pdf_url": "https://zenodo.org/api/records/24784874/files/a-gain-over-diagonal-attention-is-not-a-new-primitive.pdf/content",
+   "pdf_name": "a-gain-over-diagonal-attention-is-not-a-new-primitive.pdf",
+   "pdf_size": 376179,
+   "zenodo_url": "https://zenodo.org/records/24784874",
    "lor_url": "",
    "lor_id": null,
-   "link": "https://doi.org/10.5281/zenodo.24765582"
+   "link": "https://doi.org/10.5281/zenodo.24784874"
+  },
+  {
+   "id": "24803407",
+   "record_id": "24803408",
+   "doi": "10.5281/zenodo.24803408",
+   "title": "A Persuasive Message Is Not an Informative One: What Correction and Preservation Rates Certify About Communication Between Language-Model Agents, Why Richer Messages Move the Receiver's Threshold More Than Its Discrimination, and the Matched-Confidence Test That Would Credit a Channel With Information",
+   "short_title": "A Persuasive Message Is Not an Informative One",
+   "abstract": "When one language-model agent sends another its answer, its reasoning or its hidden states, the receiver must decide whether to keep its own answer or switch. An October 2026 audit separated that decision into a correction rate (how often a wrong receiver becomes right when its peer is right) and a preservation rate (how often a right receiver stays right when its peer is wrong). It found that sending full reasoning instead of the bare answer raised correction and lowered preservation on all four benchmarks tested, that a stricter receiver instruction moved every channel the other way on the two benchmarks where it was tested, and that communication quality is therefore not a fixed property of a channel. In this analysis the author reviews and synthesises published results to show why that conclusion holds, and how far it goes. A switch decision on a disagreement is a detection problem. Its correction and preservation rates are a hit rate and one minus a false-alarm rate, so the audit's selectivity index is a balanced accuracy, and a balanced accuracy mixes two quantities: how well the receiver separates cases where its peer is right from cases where it is wrong, and how readily it switches. Re-expressed in signal-detection terms by the author, the audit's thirty channel conditions show discrimination close to that of the same receiver revising with no message at all: the median difference is 0.007 units of d', and by an approximate two-standard-error test only one condition is clearly above it. What the messages change is the threshold. The author's arithmetic on the same rates shows that every channel is beaten by keeping the initial answer, copying the peer outright, or revising without a message unless the share of disagreements in which the receiver is the wrong party lies in a band around one half, the share the audit's design fixes by construction. Work on sycophancy, conformity, persuasion and consultancy predicts this pattern. The paper consolidates the evidence in three tables and a figure, states a procedure for what a correction-preservation result licenses, and specifies the matched-confidence test that would credit a channel with information rather than pressure.",
+   "keywords": [
+    "multi-agent systems",
+    "agent communication",
+    "latent communication",
+    "multi-agent debate",
+    "signal detection theory",
+    "sycophancy",
+    "evaluation methodology",
+    "learning to defer"
+   ],
+   "published": "2026-12-04",
+   "subtype": "preprint",
+   "is_review": true,
+   "pdf_url": "https://zenodo.org/api/records/24803408/files/a-persuasive-message-is-not-an-informative-one.pdf/content",
+   "pdf_name": "a-persuasive-message-is-not-an-informative-one.pdf",
+   "pdf_size": 442096,
+   "zenodo_url": "https://zenodo.org/records/24803408",
+   "lor_url": "",
+   "lor_id": null,
+   "link": "https://doi.org/10.5281/zenodo.24803408"
   }
  ]
 }
