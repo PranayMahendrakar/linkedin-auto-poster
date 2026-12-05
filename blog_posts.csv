@@ -2972,3 +2972,36 @@ Quantisation deserves its own caution. A 4-bit version that looks fine on a gene
 The industry keeps asking which model is the smartest. For a lot of real systems, the better question is which smart-enough model I am allowed to run where my data sits.
 
 Takeaway: pick the model you can deploy inside your boundary, then make it good with your own evaluation data.",#AI #OpenWeights #LLM #OnDeviceAI #MachineLearning
+2026-12-05,565,Slopaganda Word of Year,"Hot take: ""slopaganda"" is Oxford's word of the year, and detection alone will not fix it",https://pranaymahendrakar.com/blog/hot-take-slopaganda-is-oxfords-word-of-the-year-and-detection-alone-wi,"On 1 December, Oxford University Press named ""slopaganda"" its 2026 Word of the Year. It defines the word as low-quality propaganda produced with generative AI and spread widely online, especially on social media.
+
+Oxford reports a 1,300% jump in relative usage over last year. The shortlist included doomerism, microdrama and post-literate. Outlets including The Next Web and Digital Trends covered the announcement, and the figures match across them.
+
+I am not here to argue about the word. I am here to say what it tells engineers: the cost of producing plausible text has fallen to roughly zero, and the cost of checking it has not.
+
+That asymmetry is the whole problem. A model can write a thousand convincing paragraphs in the time a person reads one. Any defence that depends on a human reading carefully loses on arithmetic alone.
+
+In my work on hallucination in Indic languages, the pattern was clear. Fluent output and correct output are different properties, and fluency is what readers use to judge trust. In lower-resource languages the gap is wider, and fewer tools exist to catch it. Slopaganda will not hit all languages equally.
+
+The first instinct in our industry is a classifier: build an AI-text detector and filter the feed. I have built detection tooling, including open packages on PyPI, and I will be direct about its limits.
+
+Detectors give probabilities, not proof. They drift as models change. In a production system you can calibrate them and monitor that drift, but you should never treat the score as a verdict. A detector that is right most of the time still fails at scale, because ""most of the time"" across millions of items means a very large absolute number of errors.
+
+So what actually works? The systems I have shipped in defence and education settings share one habit: they do not ask ""does this look real?"" They ask ""where did this come from, and can I trace it?""
+
+Provenance beats guessing. Signed origin, a logged chain of transformations, and a retrieval step that points at a named source. If a claim cannot point at evidence, it gets treated as unverified by default, however good it sounds.
+
+This is also why I keep pushing for models that run where the data is. When retrieval runs against a corpus you control, on infrastructure you control, you know what the model was allowed to see. That does not make the output true. It makes the output auditable, and auditable is the property that survives contact with an adversary.
+
+Here is what I would do this quarter if I ran a team shipping anything that generates or ingests public text:
+
+First, attach a source reference to every generated claim, and fail closed when there is none.
+
+Second, treat detector scores as one weak signal among several, and log them so you can measure drift.
+
+Third, evaluate in the languages your users actually speak, not only English.
+
+Fourth, keep a human review path for the small set of outputs that carry real consequences, and design it so reviewers see the evidence, not just the answer.
+
+Oxford's last few picks were ""brain rot"" and ""rage bait"". Those were descriptions of how people behave online. ""Slopaganda"" is different, because it names a production process, and processes can be engineered against.
+
+The takeaway: you will not out-detect a machine that writes for free. You can only out-trace it, so build for provenance first and detection second.",#AI #GenerativeAI #LLM #Misinformation #ResponsibleAI

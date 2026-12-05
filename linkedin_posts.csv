@@ -9908,3 +9908,22 @@ Caveat: the hardware numbers come from Cohere's own materials. Test them, and te
 Smart enough and deployable beats smartest and unreachable.
 
 What is the real blocker for you: model quality, or where the model is allowed to run?",#AI #OpenWeights #LLM #OnDeviceAI #MachineLearning
+565,Slopaganda Word of Year,"Hot take: Oxford's 2026 Word of the Year is ""slopaganda"", and detection alone will not fix it.
+
+Oxford defines it as low-quality, AI-generated propaganda spread online. Usage is up 1,300% in a year.
+
+The real story is the cost asymmetry.
+
+Writing plausible text now costs almost nothing. Checking it still costs human attention.
+
+I have built detection tooling. It is useful. It is also probabilistic, it drifts as models change, and at scale a small error rate is a very large number of mistakes.
+
+In my research on hallucination in Indic languages, fluent and correct were never the same thing. Readers trust fluency, and that is exactly what slopaganda exploits.
+
+What works better in the systems I have shipped: provenance.
+
+Ask where a claim came from, not whether it looks real. Attach a source to every generated claim. Fail closed when there isn't one.
+
+You will not out-detect a machine that writes for free. You can out-trace it.
+
+Which matters more on your team right now, detection or provenance?",#AI #GenerativeAI #LLM #Misinformation #ResponsibleAI
