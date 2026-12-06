@@ -3005,3 +3005,36 @@ Fourth, keep a human review path for the small set of outputs that carry real co
 Oxford's last few picks were ""brain rot"" and ""rage bait"". Those were descriptions of how people behave online. ""Slopaganda"" is different, because it names a production process, and processes can be engineered against.
 
 The takeaway: you will not out-detect a machine that writes for free. You can only out-trace it, so build for provenance first and detection second.",#AI #GenerativeAI #LLM #Misinformation #ResponsibleAI
+2026-12-06,566,EU Nudifier Ban,Hot take: the EU's nudifier ban is a product-design rule before it is a legal one,https://pranaymahendrakar.com/blog/hot-take-the-eus-nudifier-ban-is-a-product-design-rule-before-it-is-a-,"Hot take: the EU's ban on AI nudification tools will be enforced through product design long before it is enforced in a courtroom.
+
+On 2 December, the AI Act's ban on AI systems that generate non-consensual sexual or intimate content, including child sexual abuse material, started applying. The European Commission announced it directly, and Brussels Times reported the same start date. It follows a provisional political deal earlier this year, which The Next Web covered.
+
+Most of the coverage frames this as a story about bad apps. I think that undersells it. The harder question is what it means for everyone building general-purpose image and video models.
+
+Here is the practical problem. A model that can edit a photo of a face can, in principle, be pushed toward this kind of output. Civil society groups have already argued over how narrowly consent should be defined and where liability stops for general image-editing tools. Techpolicy.press notes that enforcement details remain contested. Nobody has a clean answer yet.
+
+So what do you do if you ship a system that touches images? You do not wait for the answer. You treat it like any other production risk.
+
+In the defence and public-safety work I have been part of, the rule was simple: decide what the system must never do, then build that into the pipeline, not into a policy document. A prompt filter on its own is not a control. It is a hope.
+
+If I were shipping an image feature in the EU this month, I would do five things.
+
+First, gate the input. If a real person's face is in the image, the workflow should require a consent signal before anything else runs. The reporting says companies offering such systems must be able to show consent mechanisms. That means you need records, not intentions.
+
+Second, gate the output. Classify what the model produced, not only what the user asked for. Users rephrase. Outputs are what harm people.
+
+Third, log refusals and near-misses. Regulators may look at systems that repeatedly produce this content without adequate safeguards. Your refusal logs are your evidence that you tried.
+
+Fourth, test adversarially before launch. Red-team the feature the way an abuser would use it, with rephrasing and multi-step edits, not only the obvious request.
+
+Fifth, keep control of the stack. This is where my bias shows. When a model runs where the data is, on-device or in your own environment, you decide what it can do. When it is a black box behind someone else's API, you inherit their guardrails and their gaps, and you answer for both.
+
+That last point matters more than it looks. A regulation that targets systems intended to generate this content also lands on whoever integrates a model carelessly. Being a thin wrapper is not a defence I would want to rely on.
+
+None of this is an argument against image models. It is an argument for treating safety as a feature with an owner, a test suite and a release gate, the same as latency or accuracy.
+
+I also think the hard cases will be the boring ones: a legitimate photo editor, a retouching tool, an avatar generator. Each one will need a defensible answer to the question of who consented to what. Teams that built consent into the data flow from day one will find that easy. Teams that bolted a classifier on at the end will find it painful.
+
+I have seen this pattern in every regulated deployment: the teams that treat compliance as an engineering requirement ship faster in the end, because they stop relitigating the basics every quarter.
+
+The takeaway: if your system can transform a person's likeness, consent is not a legal footnote. It is an input to your pipeline, and you should be able to prove it ran.",#AI #ResponsibleAI #EUAIAct #LLM #GenerativeAI

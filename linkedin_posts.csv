@@ -9927,3 +9927,28 @@ Ask where a claim came from, not whether it looks real. Attach a source to every
 You will not out-detect a machine that writes for free. You can out-trace it.
 
 Which matters more on your team right now, detection or provenance?",#AI #GenerativeAI #LLM #Misinformation #ResponsibleAI
+566,EU Nudifier Ban,"Hot take: the EU's nudifier ban will be enforced through product design long before it reaches a courtroom.
+
+On 2 December, the AI Act's ban on AI systems that generate non-consensual intimate content started applying.
+
+Most people read that as a story about shady apps.
+
+I read it as a story about everyone who ships image features.
+
+If your system can transform a person's likeness, you now need an answer to one question: who consented, and can you prove it?
+
+A prompt filter is not a control. It is a hope.
+
+What I would build:
+
+- Gate the input: no real face without a consent signal.
+- Gate the output: classify what was produced, not what was asked.
+- Log refusals and near-misses as your evidence.
+- Red-team it like an abuser would, with rephrasing and multi-step edits.
+- Keep control of the stack. A thin wrapper around someone else's API is not a defence.
+
+In the regulated deployments I have worked on, the teams that treated compliance as an engineering requirement shipped faster in the end.
+
+Safety needs an owner, a test suite and a release gate. Same as latency.
+
+Are you building consent into your data flow, or planning to bolt it on later?",#AI #ResponsibleAI #EUAIAct #LLM #GenerativeAI
