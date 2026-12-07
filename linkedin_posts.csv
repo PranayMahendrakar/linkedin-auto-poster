@@ -9952,3 +9952,31 @@ In the regulated deployments I have worked on, the teams that treated compliance
 Safety needs an owner, a test suite and a release gate. Same as latency.
 
 Are you building consent into your data flow, or planning to bolt it on later?",#AI #ResponsibleAI #EUAIAct #LLM #GenerativeAI
+567,Qwen4 MoE Sizing,"Hot take: ""3B active parameters"" is the most misread spec of the week.
+
+Alibaba just released Qwen4-35B-A3B under Apache 2.0, with a 1M-token context.
+
+Great release. Wrong headline.
+
+Active parameters set your speed.
+Total parameters set your memory bill.
+
+35B of weights still have to sit somewhere fast. Then the KV cache for long context takes what is left.
+
+I have watched teams size hardware for a ""3B model,"" then find out at load time that the weights do not fit.
+
+A context window is also a ceiling, not a guarantee. Retrieval quality at the far end is something you measure.
+
+Independent benchmarks were not out yet when I checked, so treat the numbers as vendor claims.
+
+What I do like: permissive licence, sparse architecture, plausible on a single GPU. That is the kind of model I want when the data cannot leave the building.
+
+My checklist before any production claim:
+- Real memory at your quantisation and context length
+- Your own task set, not public benchmarks
+- The languages you actually serve
+- A hallucination check on long-document answers
+
+Read ""A3B"" as speed. Read ""35B"" as cost to hold.
+
+Have you tried sizing an MoE model for local deployment yet? What surprised you?",#AI #LLM #OpenSource #MoE #EdgeAI

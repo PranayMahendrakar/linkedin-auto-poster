@@ -3038,3 +3038,24 @@ I also think the hard cases will be the boring ones: a legitimate photo editor, 
 I have seen this pattern in every regulated deployment: the teams that treat compliance as an engineering requirement ship faster in the end, because they stop relitigating the basics every quarter.
 
 The takeaway: if your system can transform a person's likeness, consent is not a legal footnote. It is an input to your pipeline, and you should be able to prove it ran.",#AI #ResponsibleAI #EUAIAct #LLM #GenerativeAI
+2026-12-07,567,Qwen4 MoE Sizing,"Hot take: ""3B active parameters"" in Qwen4 is a speed spec, not a sizing guide",https://pranaymahendrakar.com/blog/hot-take-3b-active-parameters-in-qwen4-is-a-speed-spec-not-a-sizing-gu,"Alibaba put Qwen4-35B-A3B on Hugging Face this week under Apache 2.0, with a 1M-token context and about 3B active parameters per token. The headline people will repeat is ""3B model, frontier-ish quality."" That framing is wrong, and it will cost someone a deployment.
+
+Here is the distinction. A mixture-of-experts model with 35B total and roughly 3B active parameters computes like a small model. It does not store like one. All 35B weights still have to live somewhere your inference process can reach quickly. Active parameters set your speed. Total parameters set your memory bill.
+
+I have seen this mistake in production planning. A team reads ""3B active,"" sizes the hardware for a 3B dense model, and discovers at load time that the weights do not fit. Or they fit, but the KV cache for a long context eats whatever is left. Both reports I read say the model targets a single consumer GPU, which is plausible with quantisation. Plausible is not the same as comfortable, and I would test it before promising anything to anyone.
+
+The 1M-token context deserves the same scepticism. A context window is a ceiling on what the model accepts, not a promise about what it uses well. Memory for the cache grows with every token you feed it, and retrieval quality at the far end of a window is something you measure, not assume. Independent benchmarks for this model did not exist yet when I looked, and the active-parameter count differs slightly between sources. Treat the numbers as the vendor's claims until someone reproduces them.
+
+So why do I still care? Because of the licence and the shape of the thing. Apache 2.0 means you can ship it inside a product without a lawyer in the loop. And a sparse model that can plausibly run on one GPU is exactly the class of model I want for work where the data cannot leave the building.
+
+In the on-device and offline systems I have built, including a multilingual avatar that ran with no cloud connection and detection pipelines used in defence settings, the constraint was never ""what is the smartest model."" It was ""what runs on the box we are allowed to put in the room."" Sparse models change that answer for a lot of cases that used to need a rack.
+
+Here is how I would evaluate Qwen4-35B-A3B this week, before any production claim.
+
+First, measure real memory at your target quantisation, with your real context length, not the model card's. Second, run your own task set. Public benchmarks tell you about the benchmark. Third, test the languages you actually serve. In my hallucination research on Indic languages, a model that looks excellent in English can fall apart quickly in others, and a bigger context window does not repair that. Fourth, add a hallucination check on the outputs before you trust long-document answers.
+
+None of this is a knock on the release. It is a good release. Open weights, permissive licence, and an architecture built for efficient inference are the right direction.
+
+But efficient is a property you verify on your hardware, with your data. The number in the model name is a marketing label for compute, not a sizing guide for your server.
+
+Takeaway: read ""A3B"" as how fast it runs, read ""35B"" as what it costs to hold, and size your hardware for the second number.",#AI #LLM #OpenSource #MoE #EdgeAI
