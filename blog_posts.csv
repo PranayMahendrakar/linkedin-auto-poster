@@ -3059,3 +3059,38 @@ None of this is a knock on the release. It is a good release. Open weights, perm
 But efficient is a property you verify on your hardware, with your data. The number in the model name is a marketing label for compute, not a sizing guide for your server.
 
 Takeaway: read ""A3B"" as how fast it runs, read ""35B"" as what it costs to hold, and size your hardware for the second number.",#AI #LLM #OpenSource #MoE #EdgeAI
+2026-12-09,568,OpenAI Revenue Vendor Risk,Hot take: the real risk in OpenAI's revenue story is every product built on one hosted model,https://pranaymahendrakar.com/blog/hot-take-the-real-risk-in-openais-revenue-story-is-every-product-built,"Hot take: the real risk in the OpenAI revenue story is not OpenAI, it is every product built on a single hosted model.
+
+On 4 December the Wall Street Journal reported that OpenAI ended November at roughly $50 billion in annualized revenue, about the same level as late September and almost 20% below its own fourth-quarter target. Outlets including Winbuzzer and Mitrade covered it, and chip and cloud stocks fell that day. OpenAI has pushed back on the idea that it is pulling back on compute.
+
+I am not here to predict whether a company misses a number. A missed internal target is not a collapse, and the figures come from reporting, not from audited accounts. What interests me is the question every engineering team should be asking in response.
+
+If your product depends on one vendor's hosted model, what happens when that vendor's economics change?
+
+Prices change. Rate limits change. Models get deprecated. Priorities shift toward whichever customers pay the most. None of that requires a crisis. It only requires the vendor to be a business, and every vendor is a business.
+
+I have shipped a lot of AI systems across automotive, defence and education. The ones that aged well had one thing in common: the model was a replaceable part, not the foundation. The offline multilingual avatar I built for a Mercedes-Benz Germany project could not call out to anything. It ran where the user was. That constraint, which felt painful at the start, turned into the most robust property of the whole system.
+
+The same was true in a defence deployment I worked on. When the network is not yours, you do not get to assume it is there.
+
+So here is what I actually do when I design a system now.
+
+First, I put a thin interface between the application and the model. Prompts, tool schemas and output parsing live on my side of that line. If a provider changes, I change one adapter, not the product.
+
+Second, I keep an evaluation set that belongs to me. Not a public benchmark. A few hundred real cases from the real workload, with the answers I would accept. When I swap a model, I do not debate which one feels smarter. I run the set.
+
+Third, I always know what the fallback is. Usually that is a smaller open-weights model running on hardware I control. It will not be as capable. It does not need to be, for most tasks. Most production workloads do not need the biggest model available. They need a reliable one that stays in budget.
+
+Fourth, I treat cost per task as a first-class metric. If a feature only works at today's price, it is a demo with a subscription, not a product.
+
+None of this is exotic. It is ordinary dependency management applied to a new kind of dependency. We learned it with databases, with cloud regions, with payment providers. For some reason, a lot of teams forgot it the moment a chat endpoint returned a good paragraph.
+
+There is a second-order point too. The AI trade has been priced as if demand for hosted frontier models only goes up. Reports like this one are a reminder that demand is lumpy and that enterprises are getting more careful about what they pay for. When budgets tighten, the teams that can run a smaller model locally have options. The teams locked to one API have a meeting with finance.
+
+My bias is well known: models should run where the data is. On-device, offline, under your control. I do not hold that bias out of ideology. I hold it because every time I have relied on someone else's endpoint for something critical, I eventually paid for it in latency, in cost or in a phone call at a bad hour.
+
+You do not have to go fully local. You do have to know how you would.
+
+A useful exercise for this week: pick your most important AI feature and write down what you would do if the model behind it became twice as expensive, or disappeared next quarter. If the answer is ""we would scramble,"" that is your roadmap item.
+
+The revenue headline will fade. The dependency risk will not. Build so that the model is a part you can replace, and a vendor's bad quarter stays their problem.",#AI #LLM #OpenAI #MLOps #GenAI
