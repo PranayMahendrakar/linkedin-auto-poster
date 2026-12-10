@@ -10010,3 +10010,27 @@ Exercise for this week: what happens to your best AI feature if the model behind
 If the answer is ""we scramble"", that is your next sprint.
 
 What is your fallback plan today?",#AI #LLM #OpenAI #MLOps #GenAI
+569,DeepSeek Open-Weights Limits,"Hot take: DeepSeek tightening open weights is not an open-source story. It is a dependency story.
+
+Reports this week say DeepSeek may keep its most capable models closed, citing safety concerns including cyberattacks. It says it is still committed to open source.
+
+Whatever you think of the decision, notice the lesson.
+
+Open weights were never a promise. They were a policy. And policies change.
+
+In a defence deployment I worked on, the first rule was: offline, customer-owned hardware, a model version we could pin and redeploy years later.
+
+No dependence on a vendor staying generous.
+
+My checklist for this quarter:
+
+- Archive the weights, tokenizer, config and licence you ship today
+- Put an interface between your app and the model
+- Keep your own eval set, so you can judge a replacement in an afternoon
+- Track release policy like you track library versions
+
+Most production tasks do not need the frontier tier anyway.
+
+Stop treating someone else's goodwill as infrastructure.
+
+Which model in your stack could you not rebuild from your own storage today?",#AI #OpenSource #LLM #DeepSeek #OnDeviceAI

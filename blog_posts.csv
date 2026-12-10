@@ -3094,3 +3094,32 @@ You do not have to go fully local. You do have to know how you would.
 A useful exercise for this week: pick your most important AI feature and write down what you would do if the model behind it became twice as expensive, or disappeared next quarter. If the answer is ""we would scramble,"" that is your roadmap item.
 
 The revenue headline will fade. The dependency risk will not. Build so that the model is a part you can replace, and a vendor's bad quarter stays their problem.",#AI #LLM #OpenAI #MLOps #GenAI
+2026-12-10,569,DeepSeek Open-Weights Limits,Hot take: DeepSeek tightening open weights is a reminder that you never owned the model,https://pranaymahendrakar.com/blog/hot-take-deepseek-tightening-open-weights-is-a-reminder-that-you-never,"This week reports surfaced that DeepSeek may stop releasing all of its models as open weights, citing safety concerns including cyberattacks. The company says it is still committed to open source, but its most capable models could stay closed, decided case by case based on capability and who might use them.
+
+I am not here to argue whether that call is right. I am here to point at what it exposes.
+
+If your product depends on a model you downloaded last year, you are fine. If it depends on the next release from a lab you do not control, you have a roadmap risk that is not in your architecture diagram.
+
+Open weights were never a promise. They were a policy, and policies change. A lab can change it because of safety, because of regulation, or because of money. All three are plausible, and all three are outside your control.
+
+In the defence deployment I worked on, this was the first constraint we wrote down. The system had to run offline, on hardware the customer owned, with a model version we could pin, hash and re-deploy years later. No dependency on a vendor staying generous. The same logic applied to the offline multilingual avatar we built for an automotive client: the model had to live where the data lived.
+
+That is the bias I carry into every project. Models should run where the data is, on-device, offline, under your control. Not because it is ideological, but because it is the only setup where a headline about someone else's licence does not become your outage.
+
+Here is what I would do this quarter if I were running an AI product team.
+
+First, pin and archive the weights you ship today. Keep the tokenizer, the config, the licence text and the exact quantization. If you cannot rebuild your deployment from your own storage, you do not own it.
+
+Second, put an interface between your application and the model. If swapping the model means rewriting prompts, parsers and evals across the codebase, the model owns you.
+
+Third, keep an evaluation set that is yours. When a new model arrives, or an old one disappears, you need to know in an afternoon whether the replacement is good enough for your task. Most teams I see cannot answer that. They have vibes, not benchmarks.
+
+Fourth, treat licence and release policy as a dependency, the same way you treat a library version. Read it. Track it. Review it when it changes.
+
+There is a fair counterargument. If a model can meaningfully help with attacks, shipping it to everyone is a real risk, and labs are right to think about it. Closing the most capable tier may be a reasonable trade. But notice what follows from that: the open tier will trail the closed tier, and the gap will be set by someone else's judgement.
+
+For most production systems that gap does not matter. Most tasks I see, document extraction, retrieval, classification, multilingual support, are solved well by mid-sized models you can run yourself. The teams who get hurt are the ones who built on the frontier tier and assumed the door would stay open.
+
+So the practical lesson is not to panic about DeepSeek. It is to stop treating anyone else's goodwill as infrastructure.
+
+Download it, pin it, test it, and own the deployment. Whatever the next licence says, you will still be shipping.",#AI #OpenSource #LLM #DeepSeek #OnDeviceAI
