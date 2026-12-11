@@ -3123,3 +3123,30 @@ For most production systems that gap does not matter. Most tasks I see, document
 So the practical lesson is not to panic about DeepSeek. It is to stop treating anyone else's goodwill as infrastructure.
 
 Download it, pin it, test it, and own the deployment. Whatever the next licence says, you will still be shipping.",#AI #OpenSource #LLM #DeepSeek #OnDeviceAI
+2026-12-11,570,Interoperable Context Working Group,"Hot take: portable AI context is only real if you own, version and test it first",https://pranaymahendrakar.com/blog/hot-take-portable-ai-context-is-only-real-if-you-own-version-and-test-,"On 7 December, Nvidia, Microsoft, OpenAI and Notion announced an ""Interoperable Context"" working group. The goal is to make the context that AI agents build up, such as skills, plugins and instructions, portable across platforms. Reports say there is no spec and no timeline yet.
+
+I like the direction. I also think the headline hides the hard part.
+
+Moving context is not the problem. Context is mostly text, files and tool definitions. Anyone can export that. The hard part is that context is only useful when the model reading it behaves the way the model that wrote it did. Change the model underneath and the same instructions produce different behaviour.
+
+I have seen this in production. When you ship a system for a customer who cannot send data out, the context layer is the part you actually own. The prompts, the retrieval setup, the memory and the tool schemas live with the deployment, not with a vendor. That is the only reason you can swap a model without rebuilding the product.
+
+So here is what I would want from any portable context standard.
+
+First, a clear split between what is data and what is behaviour. A document store is portable. A system prompt tuned against one model's quirks is not, and a standard should not pretend otherwise.
+
+Second, versioning you can test against. If context moves from one agent to another, I want a regression suite that tells me what changed. Most teams I talk to have no such suite. They find out from a user.
+
+Third, budget awareness. Context has to fit in a window, and windows differ by model. Portable context that silently overflows the target is worse than no portability. This is exactly the problem I built context-window-manager to deal with, and it is dull, unglamorous engineering that decides whether an agent works.
+
+Fourth, a way to keep things local. The announcement says some information can remain private within platforms. Good. For the offline and on-device systems I care about, private must be the default, and export must be an explicit act.
+
+There is also a political reading. The group is built on top of existing standards, and reports note that the company behind MCP and Agent Skills is not in it. Standards fights are normal. The risk is that developers get two competing ways to describe the same thing and pay the integration tax twice.
+
+One more practical point. When I teach this, I tell people to write down what each piece of context assumes: which model, which tool schema, which window size. That one page of notes turns a vague migration into a checklist, and it costs almost nothing to keep current.
+
+My advice is simple. Do not wait for the standard. Treat your context as a first-class artefact today. Keep it in version control. Keep it separate from any one vendor's format. Test it against at least two models.
+
+If you do that, whatever this working group ships will be an adapter you write in a week. If you do not, it will be a migration you dread.
+
+Takeaway: portable context is only real if you own it, version it and test it before anyone standardises it.",#AI #LLM #AIAgents #MachineLearning #OnDeviceAI

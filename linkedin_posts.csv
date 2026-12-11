@@ -10034,3 +10034,29 @@ Most production tasks do not need the frontier tier anyway.
 Stop treating someone else's goodwill as infrastructure.
 
 Which model in your stack could you not rebuild from your own storage today?",#AI #OpenSource #LLM #DeepSeek #OnDeviceAI
+570,Interoperable Context Working Group,"Hot take: ""portable AI context"" sounds great, but only if you own your context.
+
+On 7 December, Nvidia, Microsoft, OpenAI and Notion announced an Interoperable Context working group.
+
+The idea: skills, plugins and instructions that move between agents.
+
+Reports say there is no spec and no timeline yet.
+
+Here is what I know from shipping systems that have to run offline and under the customer's control.
+
+Moving text is easy. Getting the same behaviour from a different model is the hard part.
+
+A prompt tuned for one model is not portable data. It is code with a hidden dependency.
+
+So do not wait for the standard:
+
+- Keep context in version control
+- Separate data from model-specific behaviour
+- Test it against at least two models
+- Budget for context window limits on the target
+
+Do that, and any standard that lands is an adapter you write in a week.
+
+Skip it, and it is a migration you dread.
+
+Who in your team actually owns the context layer today?",#AI #LLM #AIAgents #MachineLearning #OnDeviceAI
