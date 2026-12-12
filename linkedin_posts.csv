@@ -10060,3 +10060,29 @@ Do that, and any standard that lands is an adapter you write in a week.
 Skip it, and it is a migration you dread.
 
 Who in your team actually owns the context layer today?",#AI #LLM #AIAgents #MachineLearning #OnDeviceAI
+571,Siri AI Usage Caps,"Hot take: an AI feature with a daily quota is a subscription meter, not a product.
+
+Reports from the iOS 27.3 beta say Siri's free-tier AI allowance dropped from 320 requests a day to 20.
+
+The figures come from a developer's analysis of the beta, and Apple says allowances may change. So treat the exact numbers as provisional.
+
+The design lesson holds either way.
+
+If the intelligence lives somewhere you don't control, your device is a thin client with a ration card.
+
+In a defence deployment I worked on, the question was never how smart the model was. It was whether it still worked when the link was down or the budget was spent.
+
+So here is my checklist:
+
+Keep wake words, routing, short answers and local retrieval on-device.
+Meter only the heavy reasoning.
+Design the fallback for request 21 first.
+Make the fallback a smaller local model, not an error.
+
+Anything you rent can be rationed, repriced or revoked.
+
+Try this: cap your own product at 20 cloud calls per user per day. What breaks?
+
+That broken part is what you don't own yet.
+
+What would your product do at request number 21?",#AI #LLM #OnDeviceAI #EdgeAI #Siri

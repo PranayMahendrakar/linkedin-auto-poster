@@ -3150,3 +3150,32 @@ My advice is simple. Do not wait for the standard. Treat your context as a first
 If you do that, whatever this working group ships will be an adapter you write in a week. If you do not, it will be a migration you dread.
 
 Takeaway: portable context is only real if you own it, version it and test it before anyone standardises it.",#AI #LLM #AIAgents #MachineLearning #OnDeviceAI
+2026-12-12,571,Siri AI Usage Caps,Hot take: Siri's 20-a-day AI cap shows why metered intelligence is a product risk,,"Hot take: when your assistant's intelligence comes with a daily allowance, you do not have a feature. You have a subscription meter.
+
+This week, reports from the iOS 27.3 beta said Apple cut the daily Siri AI allowance for free-tier users from 320 requests per device to 20. Multiple outlets, including Cult of Mac and Digital Trends, cover it. Two caveats matter. The numbers come from a developer's analysis of the beta, not from Apple, which only calls the limit generous. And Apple has said the allowances may change, so the final release could look different.
+
+I am not here to argue whether the cap is fair. Every cloud-backed AI feature has a cost per request, and someone pays it. I am here to point at what the design tells you.
+
+A per-day quota means the intelligence lives somewhere you do not control. The device is a thin client with a ration card. That is a perfectly reasonable business decision. It is a fragile product decision.
+
+I have shipped enough systems to know where this bites. In a defence deployment I worked on, the question was never how smart the model was. It was whether it would still work when the link was down, the budget was spent, or the vendor changed its terms. A system that stops being useful at request number 21 is not deployable there.
+
+The same is true in less dramatic places. An offline multilingual avatar I built for an automotive client had to run in a showroom with unreliable connectivity. Nobody was going to explain to a customer that the avatar had used up its daily answers. It ran on the device, so the question never came up.
+
+Here is what I take from this, as a practitioner.
+
+First, separate what must be local from what can be metered. Wake words, intent routing, short answers, retrieval over local files: these are cheap on modern silicon and should never touch a quota. Long reasoning over huge context can reasonably be a cloud call.
+
+Second, design the degraded path first. If request 21 arrives, what does the user get? A good product answers with a smaller on-device model, not an error message. If your fallback is a refusal, your product is a demo with a billing page.
+
+Third, count your own requests honestly. One part of the reporting says every new Siri session may be spending at least one request even when it is handled on-device. The reports describe that as a likely beta bug. Whether or not it is, it is a good reminder: if you meter, meter what actually costs you money, or users will feel the gap between what they did and what they were charged.
+
+Fourth, treat quotas as an input to architecture, not a pricing afterthought. Cost per request should show up in your design review next to latency and accuracy.
+
+This is the same bias I keep coming back to. Models should run where the data is: on-device, offline, under your control. Not because cloud is bad, but because anything you rent can be rationed, repriced or revoked.
+
+Small models have improved enormously. Quantized, task-tuned models now handle a large share of what users actually ask for. The remaining hard queries are fewer than most roadmaps assume, and those are the ones worth paying cloud prices for.
+
+If you are building an assistant right now, try this exercise. Set your daily cloud budget to 20 requests per user and see what still works. Whatever breaks is the part of your product you do not own.
+
+Takeaway: ship the version that still works at request number 21.",#AI #LLM #OnDeviceAI #EdgeAI #Siri
