@@ -10086,3 +10086,25 @@ Try this: cap your own product at 20 cloud calls per user per day. What breaks?
 That broken part is what you don't own yet.
 
 What would your product do at request number 21?",#AI #LLM #OnDeviceAI #EdgeAI #Siri
+572,MedGemma 2 On-Device,"Hot take: the best thing about MedGemma 2 is not the benchmark claim.
+
+It is the E4B model built to run on a device, offline, at the point of care.
+
+Google released it in early December, built on Gemma 4, with native tool calling and cited, grounded answers. Weights are open and run with Ollama, llama.cpp and LiteRT-LM.
+
+Healthcare is where hosted APIs break first. Sensitive data. Unreliable networks. No time for a retry.
+
+I have built systems where the model had to run where the data lives. If the connection drops and the product dies, it was a demo.
+
+But tool calling is a new failure surface. In my hallucination research, models fail quietly, exactly where nobody checks. A wrong answer with a citation looks verified.
+
+So test grounding before you celebrate it:
+Does the citation support the claim?
+What if the reference is missing?
+What if the tool returns nothing?
+
+Google itself calls this a starting point, not a clinical product. Believe them.
+
+Open weights give you control. They also give you the responsibility.
+
+Are you validating grounding in your own pipelines, or trusting the citation?",#AI #MedGemma #OnDeviceAI #OpenSource #LLM

@@ -3179,3 +3179,34 @@ Small models have improved enormously. Quantized, task-tuned models now handle a
 If you are building an assistant right now, try this exercise. Set your daily cloud budget to 20 requests per user and see what still works. Whatever breaks is the part of your product you do not own.
 
 Takeaway: ship the version that still works at request number 21.",#AI #LLM #OnDeviceAI #EdgeAI #Siri
+2026-12-13,572,MedGemma 2 On-Device,Hot take: MedGemma 2 matters because the clinic is where cloud AI breaks first,https://pranaymahendrakar.com/blog/hot-take-medgemma-2-matters-because-the-clinic-is-where-cloud-ai-break,"Hot take: the most interesting part of MedGemma 2 is not the benchmark claim. It is the E4B model that is built to run on a device, offline, at the point of care.
+
+Google announced MedGemma 2 in early December. It is built on Gemma 4 and comes in two sizes: a 26B mixture-of-experts model that activates about 4B parameters per token, and a smaller E4B model aimed at phones and edge hardware. The headline additions are native tool calling and grounding, so the model can decide it needs more information, call a tool, and answer from supplied references with citations. Google's own launch post and independent coverage both describe it this way. The weights are on Hugging Face and work with Ollama, llama.cpp and LiteRT-LM.
+
+I have not seen independent benchmark results yet, so I will not repeat ""most advanced"" as a fact. That is Google's claim. What I can say is what the design choices tell you.
+
+Healthcare is the cleanest example of a place where a hosted API is the wrong default. The data is sensitive. The network is unreliable. The person using the tool cannot wait for a retry. I have spent years building systems where the model has to run where the data lives, including offline deployments and defence work where sending a payload to someone else's server was simply not an option. The lesson from all of it is the same: if the connection drops and the product dies, you built a demo.
+
+So an open, small, offline-capable model with tool calling is the right shape for this domain. It is not exciting because it is clever. It is exciting because it removes the reason most teams give for not shipping.
+
+Tool calling is the part I would watch most carefully. A model that can write a query against a patient record is useful. It is also a new failure surface. In my work on hallucination, especially in Indic languages, the pattern is consistent: models fail quietly, in the places where you are least likely to check. A confident wrong answer with a citation attached is worse than an honest ""I don't know"", because the citation makes it look verified.
+
+That is why the grounding feature deserves a test, not applause. Does the cited passage actually support the claim? Does the answer change when the reference is missing? What happens when the tool returns an empty result? Those are cheap questions to automate, and almost nobody does it before launch.
+
+Google is clear that this is a starting point and not a finished clinical product. Developers are responsible for validating it in their own setting, under clinician oversight. I think that is the honest framing, and I would take it literally. Open weights give you control. They also hand you the responsibility.
+
+There is another detail worth noting. The weights are open, but not all the code used to produce them is. That is a real distinction. You can run it, inspect it, and fine-tune it. You cannot fully reproduce how it was made. For regulated work, write that down in your risk assessment instead of assuming open means transparent.
+
+If I were starting a clinical assistant project this week, here is what I would do:
+
+Run the E4B model locally and measure it on your own data, in your own languages, not on a leaderboard.
+
+Build an evaluation set for grounding failures first: missing references, contradictory references, empty tool results.
+
+Log every tool call and every citation so a clinician can audit the path from question to answer.
+
+Decide in advance what the system does when it is unsure, and make refusing the easy path.
+
+None of this needs a bigger model. It needs a boring, disciplined test harness around a small one.
+
+The takeaway: the future of medical AI is not a bigger model in someone else's data centre. It is a small, open model you can test, on hardware you control, next to the patient.",#AI #MedGemma #OnDeviceAI #OpenSource #LLM
