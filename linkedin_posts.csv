@@ -10108,3 +10108,27 @@ Google itself calls this a starting point, not a clinical product. Believe them.
 Open weights give you control. They also give you the responsibility.
 
 Are you validating grounding in your own pipelines, or trusting the citation?",#AI #MedGemma #OnDeviceAI #OpenSource #LLM
+573,AI Copyright Data Provenance,"Hot take: your data cleaning script is now a legal exhibit.
+
+Earlier this month the Second Circuit revived the DMCA claim Raw Story and AlterNet brought against OpenAI.
+
+The theory: author names and copyright notices were stripped from articles before training, and that extraction step may count as unauthorized copying.
+
+To be clear, the court did not rule that OpenAI did anything wrong. It ruled the case can go forward.
+
+But look at what is on trial. Not the model. The preprocessing.
+
+For years ""remove the byline"" was a regex someone wrote on a Tuesday. Nobody wrote a design doc for it.
+
+If you train or fine-tune on scraped or licensed data, I would do four things this week:
+
+Log every transformation that removes metadata.
+Keep source IDs attached to documents until the last possible step.
+Version your filters like code.
+Never mix ""boilerplate removal"" with ""rights information removal.""
+
+None of this needs a new tool. It needs a few extra columns in your data manifest.
+
+If you cannot explain every step between the raw document and the training example, you have a future exhibit, not a pipeline.
+
+Does your team log what its cleaning steps remove?",#AI #LLM #AICopyright #DataGovernance #MachineLearning

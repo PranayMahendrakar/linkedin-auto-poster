@@ -3210,3 +3210,38 @@ Decide in advance what the system does when it is unsure, and make refusing the 
 None of this needs a bigger model. It needs a boring, disciplined test harness around a small one.
 
 The takeaway: the future of medical AI is not a bigger model in someone else's data centre. It is a small, open model you can test, on hardware you control, next to the patient.",#AI #MedGemma #OnDeviceAI #OpenSource #LLM
+2026-12-14,573,AI Copyright Data Provenance,Hot take: the Second Circuit just made your training data pipeline a legal artifact,,"Hot take: your data cleaning step is no longer just an engineering detail. A US appeals court just treated it as something a plaintiff can sue over.
+
+Earlier this month, the Second Circuit revived the DMCA claim that Raw Story and AlterNet brought against OpenAI. A lower court had thrown it out because the publishers could not show concrete harm. Reports from Bloomberg Government and Unite.AI describe a split panel that vacated that dismissal and sent the case back so the publishers can amend their claim.
+
+The detail that matters to engineers is the theory. The publishers say that author names, titles and copyright notices were stripped from articles before they went into training data. The panel found it plausible that the text extraction step involved unauthorized copying, which is enough to give them standing at this stage.
+
+To be clear about what this is not. The court did not decide that OpenAI broke the law. Commentary on the ruling stresses that it is about whether the case can proceed, not who wins. I have not read the full opinion, and you should not treat a procedural ruling as a verdict.
+
+But the direction is worth your attention anyway.
+
+For years, preprocessing has been treated as plumbing. You scrape, you strip boilerplate, you deduplicate, you drop headers and bylines because they are noise for the model. Nobody wrote a design doc for the ""remove the byline"" step. It was a regex somebody wrote on a Tuesday.
+
+Now that regex may be the exact line a lawyer points at.
+
+I have spent a lot of time on the unglamorous side of AI systems, including the tooling that finds bad or unexpected data before it reaches a model. The pattern I see again and again is the same. Teams can tell you which model they use. They cannot tell you which version of which filter touched which document, or why it was removed.
+
+That is a provenance problem, and it was always going to become a compliance problem.
+
+Here is what I would do this week if I ran a team that trains or fine-tunes on anything scraped or licensed:
+
+First, log every transformation. If a step removes metadata such as author, source or license, record that it happened and why. A removal you cannot explain is a liability.
+
+Second, keep source identifiers attached to documents through the whole pipeline, even if the model never sees them. Strip them at the last moment, not the first.
+
+Third, version your filters like code. If a cleaning rule changes, you should be able to say which training run used which rule.
+
+Fourth, separate ""noise"" from ""attribution."" Boilerplate removal and rights information removal are not the same operation and should not share a script.
+
+None of this needs a new product. It needs discipline and a few extra columns in your data manifest.
+
+There is also an angle I care about personally. When models run on-device or inside an organisation's own infrastructure, the data and the pipeline are yours, and so is the audit trail. In the defence and enterprise deployments I have worked on, being able to answer ""where did this come from"" was a requirement from day one, not a cleanup task after a complaint. That habit costs very little early and a great deal late.
+
+The cases around AI and copyright will take years to settle, and I will not pretend to know how this one ends. What I do know is that ""we cleaned the data"" is going to stop being an acceptable answer by itself.
+
+Takeaway: if you cannot explain every step between the raw document and the training example, you do not have a data pipeline. You have a future exhibit.",#AI #LLM #AICopyright #DataGovernance #MachineLearning
