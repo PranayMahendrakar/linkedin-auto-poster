@@ -10132,3 +10132,27 @@ None of this needs a new tool. It needs a few extra columns in your data manifes
 If you cannot explain every step between the raw document and the training example, you have a future exhibit, not a pipeline.
 
 Does your team log what its cleaning steps remove?",#AI #LLM #AICopyright #DataGovernance #MachineLearning
+574,On-Device Quantized LLMs,"Hot take: the most important AI number this year isn't a benchmark score. It's 4 GB.
+
+PrismML's Bonsai 27B squeezes a 27B-class open model from roughly 54 GB to under 4 GB, and it runs on a recent iPhone. Apache 2.0 licence.
+
+The quality claims (about 90-95% retained) are self-reported, so verify them yourself.
+
+But the direction matters.
+
+In the offline and defence-adjacent systems I've worked on, model size was never the real limit. Memory was.
+So we shipped small models and spent weeks compensating with prompts and retrieval.
+
+If a big model fits on the device, that trade-off changes.
+
+Before you bet on it:
+- Test on your own task, especially low-resource languages
+- Measure sustained speed and heat, not just ""it fits""
+- Build a regression harness before you quantize
+- Check you aren't swapping API lock-in for toolchain lock-in
+
+And the privacy upside is huge. Local inference means the data never leaves the device.
+
+My bias hasn't changed: run the model where the data is.
+
+Would you ship a quantized model in production today, or is the cloud still your default?",#AI #LLM #OnDeviceAI #Quantization #OpenSource

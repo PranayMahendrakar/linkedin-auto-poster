@@ -3245,3 +3245,30 @@ There is also an angle I care about personally. When models run on-device or ins
 The cases around AI and copyright will take years to settle, and I will not pretend to know how this one ends. What I do know is that ""we cleaned the data"" is going to stop being an acceptable answer by itself.
 
 Takeaway: if you cannot explain every step between the raw document and the training example, you do not have a data pipeline. You have a future exhibit.",#AI #LLM #AICopyright #DataGovernance #MachineLearning
+2026-12-15,574,On-Device Quantized LLMs,Hot take: a 27B model that fits in 4 GB changes where your AI is allowed to live,https://pranaymahendrakar.com/blog/hot-take-a-27b-model-that-fits-in-4-gb-changes-where-your-ai-is-allowe,"A 27-billion-parameter model that fits in under 4 GB and runs on a phone is not a party trick. It is a change in where you are allowed to put your AI.
+
+PrismML's Bonsai 27B, released under Apache 2.0, is an extreme-quantization build of an open 27B base model. Coverage from 9to5Mac, The Decoder and Quartz agrees on the headline: the weights shrink from roughly 54 GB to under 4 GB, and the model runs on recent iPhones via MLX. The company's own benchmarks claim the binary build keeps around 90% of the full-precision model's quality and the ternary build around 95%. Those numbers are self-reported, so treat them as a starting point, not a guarantee.
+
+Here is why I care. My bias has never changed: models should run where the data is. On-device, offline, under your control. I have shipped systems where the network was not an option, including an offline multilingual avatar and a defence deployment where data could not leave the site. In those projects the model size was never the hard constraint. The memory budget was.
+
+Every time, the conversation went the same way. Someone wants a bigger model. Someone else points out that the target hardware has a fixed memory ceiling and no connectivity. So we settled for a small model and spent weeks compensating with prompt engineering, retrieval and fine-tuning. It worked, but we paid for it in capability.
+
+Extreme quantization moves that trade-off. If a 27B-class model really fits in a few gigabytes, the ""small model, lots of workarounds"" default needs re-examining.
+
+But do not get carried away. Here is what I would check before betting a product on it.
+
+First, evaluate on your task, not theirs. Aggregate benchmark retention hides where the loss lands. Quantization damage is rarely uniform. In my experience it shows up in long-context behaviour, rare tokens and low-resource languages. If you serve Indic languages, as I do, test those explicitly. I have spent real time on hallucination in Indic languages, and I would not assume the retained score carries over.
+
+Second, measure latency and thermals, not just fit. Fitting in memory and being usable are different things. A model that runs at a few tokens per second while the device heats up is a demo. Measure sustained throughput over a real session.
+
+Third, check the toolchain. A model that depends on one framework and one hardware family is a new kind of lock-in. Ask what happens when your target device changes.
+
+Fourth, build a regression harness before you quantize anything. If you cannot detect a quality drop automatically, you will find it in production, from a user.
+
+There is also a privacy argument that is easy to overlook. When inference is local, the data never leaves the device, so a whole category of compliance questions simply disappears. No data processing agreement with an inference vendor, no cross-border transfer analysis, no retention policy to audit. For regulated sectors that is worth more than a few benchmark points.
+
+I expect the next year to split teams in two. One group will keep renting intelligence by the token and hoping prices and policies hold. The other will treat the model as an artifact they own, compress it, test it and ship it with the app.
+
+Cloud models are not going away, and I use them. But the default question is shifting from ""which API do we call?"" to ""can this run locally?"" More often than not, the answer is now yes.
+
+Takeaway: the model you can run offline, and test yourself, is the only one you really control.",#AI #LLM #OnDeviceAI #Quantization #OpenSource
