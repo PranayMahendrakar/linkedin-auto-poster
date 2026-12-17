@@ -3272,3 +3272,30 @@ I expect the next year to split teams in two. One group will keep renting intell
 Cloud models are not going away, and I use them. But the default question is shifting from ""which API do we call?"" to ""can this run locally?"" More often than not, the answer is now yes.
 
 Takeaway: the model you can run offline, and test yourself, is the only one you really control.",#AI #LLM #OnDeviceAI #Quantization #OpenSource
+2026-12-17,575,Fake Agent Skills Malware,Hot take: your agent's skills folder is the softest target in your stack,https://pranaymahendrakar.com/blog/hot-take-your-agents-skills-folder-is-the-softest-target-in-your-stack,"A ""skill"" for your coding agent is an executable you chose to trust. Most people install them like they are bookmarks.
+
+This week's security reporting made that painfully concrete. Researchers at AIR counted 487 public GitHub repositories tied to a campaign they call TrojanPony, as of late November. Many were forks of popular agent skills that still worked as advertised, while bundling a Windows credential stealer called MopsStealer. Notebookcheck, Wccftech and ARY News all describe the same pattern. One fake skill was reportedly still listed on a skills directory after passing three security scans.
+
+Read that last part twice. The scanners passed it.
+
+I am not surprised, and you shouldn't be either. A skill is a folder of instructions, scripts and sometimes binaries that an agent runs with your permissions. That is the same trust model as a random npm package, except the install step is now ""my assistant read the README and ran it.""
+
+The breakdown varies between outlets. Some count forks, some count unrelated lures that were part of the same cluster. I would not quote a single number as gospel. The shape of the problem is not in dispute: copy a popular repo, keep it functional, hide an executable next to it, and wait.
+
+There is a cultural issue underneath the technical one. Skills spread through stars, forks and screenshots on social media. Popularity becomes the trust signal, and popularity is the easiest thing for an attacker to borrow. When you fork a well-known repo, you inherit its name recognition for free.
+
+Having shipped AI systems in environments where a compromised dependency is a serious incident, I have a simple rule: nothing the agent can execute gets installed from a name alone. Here is what that looks like in practice.
+
+First, pin and vendor. Skills and plugins go into a reviewed repository, at a specific commit, not pulled live from a directory listing.
+
+Second, read the file tree, not just the README. A skill that is supposed to be markdown and has an .exe or a DLL beside it is not a skill. Reported indicators in this campaign were exactly that: an executable sitting next to unexpected library files in the skills or plugins folder.
+
+Third, run agents with the least privilege you can live with. If your agent can read your browser profile and your SSH keys, a malicious skill can too. Separate user, separate container, no ambient credentials.
+
+Fourth, do not treat ""passed a scan"" as ""is safe."" Static scanners look for known signatures. A functional fork with a small addition is precisely what they miss.
+
+This is also an argument for the way I prefer to build. Models and tooling that run where the data is, offline and under your control, have a smaller supply chain to poison. Every remote directory you pull from is another door.
+
+The agent ecosystem is moving faster than its trust infrastructure. Signed skills, provenance and permission manifests will come. Until they do, you are the security review.
+
+Takeaway: treat every agent skill as code you are about to run as yourself, because that is exactly what it is.",#AI #AIsecurity #SupplyChain #LLM #ClaudeCode

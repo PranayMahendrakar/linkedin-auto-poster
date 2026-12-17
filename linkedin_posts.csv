@@ -10156,3 +10156,26 @@ And the privacy upside is huge. Local inference means the data never leaves the 
 My bias hasn't changed: run the model where the data is.
 
 Would you ship a quantized model in production today, or is the cloud still your default?",#AI #LLM #OnDeviceAI #Quantization #OpenSource
+575,Fake Agent Skills Malware,"Hot take: your coding agent's ""skills"" are the new npm packages, and nobody is reviewing them.
+
+This week, researchers counted 487 GitHub repos tied to a campaign that hid a Windows credential stealer inside forks of popular Claude Code skills.
+
+The forks still worked. That is the trick.
+
+One fake skill reportedly even passed three security scans and stayed listed.
+
+Counts vary by outlet, so I would not obsess over the exact number. The pattern is the point.
+
+What I tell teams:
+
+Pin skills to a reviewed commit. Do not install from a name.
+
+Read the file tree. Markdown skill plus an .exe next to it is not a skill.
+
+Run agents with least privilege. No ambient browser or SSH credentials.
+
+""Passed a scan"" does not mean ""safe.""
+
+A skill runs with your permissions. Treat it like code you are about to run as yourself.
+
+How are you vetting the skills and plugins your agents install?",#AI #AIsecurity #SupplyChain #LLM #ClaudeCode
