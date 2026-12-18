@@ -10179,3 +10179,23 @@ Run agents with least privilege. No ambient browser or SSH credentials.
 A skill runs with your permissions. Treat it like code you are about to run as yourself.
 
 How are you vetting the skills and plugins your agents install?",#AI #AIsecurity #SupplyChain #LLM #ClaudeCode
+576,Training Data Vendor Security,"Hot take: your training data vendor is part of your attack surface.
+
+Google has reportedly paused work with Mercor, a data-labeling company, after a late-November cyberattack. TechCrunch and The Next Web (citing Forbes) both report it.
+
+What was exposed is not confirmed. But the lesson doesn't depend on the details.
+
+Labeling vendors see your rubrics, your edge cases, often your raw samples. That's a map of where your model is weak.
+
+In defence work I've been part of, the rule was simple: data doesn't leave the perimeter without a very good reason.
+
+Four habits that help:
+
+Send less. Redact or sample before anything leaves.
+Keep your own versioned copy, so you can switch vendors fast.
+Treat labeling tools like any other dependency.
+Track provenance, so you know which examples to pull.
+
+Models should run where the data is. The same goes for the data work upstream.
+
+Do you know exactly which vendors have touched your training data?",#AI #LLM #DataSecurity #MLOps #AIGovernance

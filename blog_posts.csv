@@ -3299,3 +3299,30 @@ This is also an argument for the way I prefer to build. Models and tooling that 
 The agent ecosystem is moving faster than its trust infrastructure. Signed skills, provenance and permission manifests will come. Until they do, you are the security review.
 
 Takeaway: treat every agent skill as code you are about to run as yourself, because that is exactly what it is.",#AI #AIsecurity #SupplyChain #LLM #ClaudeCode
+2026-12-18,576,Training Data Vendor Security,Hot take: your training data vendor is part of your attack surface,https://pranaymahendrakar.com/blog/hot-take-your-training-data-vendor-is-part-of-your-attack-surface,"Google has reportedly paused work with Mercor, the data-labeling company, after a late-November cyberattack. TechCrunch and The Next Web, the latter citing Forbes, both report the pause. Forbes also says OpenAI may have been affected. Google declined to comment, and what was actually exposed has not been confirmed.
+
+I will not speculate on the details. But the story points at something I think most teams ignore.
+
+When people talk about AI security, they talk about prompt injection, jailbreaks and model weights. Almost nobody talks about the people and pipelines that produce the data the model learns from.
+
+Labeling vendors hold your instructions, your rubrics, your edge cases and often your raw samples. That is a map of what you care about and where your model is weak. For a frontier lab that is competitive intelligence. For a defence or enterprise deployment it can be much worse.
+
+In the defence work I have been part of, the rule was simple: the data does not leave the perimeter unless there is a very good reason, and ""it was convenient"" is not one. That rule felt heavy at the time. Stories like this one make it look cheap.
+
+Here is what I would do if I ran a team that buys labeling or annotation work today.
+
+First, minimise what you send. Most labeling tasks do not need raw records. Redact, sample, or synthesise before anything leaves your environment.
+
+Second, keep your own copy of everything, with versions. If a vendor goes offline overnight, and contractors get locked out, you should be able to resume the work somewhere else without losing a week.
+
+Third, treat the vendor's tooling like a dependency. You would not ship an unaudited package into production. Ask the same questions of a labeling platform: who has access, how is it logged, what happens when it is breached.
+
+Fourth, audit the data itself. When I built tooling around training data debugging, the lesson was that you cannot trust a dataset you cannot trace. Provenance is not paperwork. It is how you find out which examples to pull when something goes wrong.
+
+Fifth, prefer to keep sensitive work close to home. My bias has always been that models should run where the data is, on-device, offline, under your control. The same logic applies upstream. The less your data travels to be labeled, the less there is to lose.
+
+None of this is glamorous. It is vendor reviews, access logs and boring data contracts. But the labs spending billions on compute are still one third-party platform away from a very bad week.
+
+Your model is only as secure as the least-audited place your data has ever been.
+
+Takeaway: map every vendor that touches your training data, and decide today what you would do if one of them went dark tomorrow.",#AI #LLM #DataSecurity #MLOps #AIGovernance
