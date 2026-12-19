@@ -10199,3 +10199,29 @@ Track provenance, so you know which examples to pull.
 Models should run where the data is. The same goes for the data work upstream.
 
 Do you know exactly which vendors have touched your training data?",#AI #LLM #DataSecurity #MLOps #AIGovernance
+577,Open-Weight Regulation,"Hot take: the open-weight debate in Washington is really an architecture question.
+
+Two US House proposals this month: the SAFE AI Act discussion draft and the TRACE Act.
+
+Neither is law. Both are being argued over loudly.
+
+The reporting agrees on a few things. A compute threshold for ""frontier"" models. Possible holds on releases. Reported registration and ID checks for open-weight downloads.
+
+I will not predict the final text. Drafts change.
+
+But I know what my own work required.
+
+In a defence deployment, nothing could leave the device. In an automotive project, the AI had to run offline. Open weights were not ideology. They were the only way to meet the constraint.
+
+If you only get a model through an API, you rent intelligence. If you hold the weights, you own a component.
+
+My advice, whatever happens:
+
+Keep your stack portable.
+Keep an eval harness that lets you swap models in a day.
+Document where every model came from and what you changed.
+Know which workloads truly must run locally.
+
+Teams that can run their own models will have options when the rules shift.
+
+Which of your workloads would break if you lost API access tomorrow?",#AI #OpenWeights #LLM #AIRegulation #OnDeviceAI
