@@ -10225,3 +10225,28 @@ Know which workloads truly must run locally.
 Teams that can run their own models will have options when the rules shift.
 
 Which of your workloads would break if you lost API access tomorrow?",#AI #OpenWeights #LLM #AIRegulation #OnDeviceAI
+578,Amazon Ergo Open Weights,"Hot take: a 1.1-trillion-parameter open-weight model is open in license, not in practice.
+
+Amazon released Ergo on December 1, its first open-weight model. TechCrunch and CNBC both covered it.
+
+Reported spec: mixture-of-experts, about 1.1T total parameters, 55B active per token.
+
+Weights are on Hugging Face. Commercial use is allowed under an acceptable use policy.
+
+Good news. But here is what gets skipped.
+
+All the experts still have to sit in memory. This is not running on an edge box or inside a locked-down site.
+
+The deployments I care about most, like a defence deployment I worked on, had one constraint: the model runs where the data is.
+
+Also, the benchmark claims are Amazon's own. Coverage notes first-attempt accuracy trails the best closed models.
+
+My advice:
+
+Test on your own repos, not a leaderboard.
+Price the serving cost, not the license.
+Ask if a smaller fine-tuned model gets you 80 percent of the value on your own hardware.
+
+An open license does not move a model closer to your data. Your architecture does.
+
+Would you run a model this size in your own stack, or does smaller win for you?",#AI #OpenWeights #LLM #MLOps #EdgeAI

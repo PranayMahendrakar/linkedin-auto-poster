@@ -3357,3 +3357,34 @@ Keep your stack portable. Do not hard-wire one vendor's API into every layer. Ke
 And write down which of your workloads truly need to be local. If the answer is ""the ones with sensitive data"", you already know where your risk sits.
 
 Takeaway: whatever Congress decides, build as if you may have to run your model yourself, because the teams that can will have options when the rules change.",#AI #OpenWeights #LLM #AIRegulation #OnDeviceAI
+2026-12-20,578,Amazon Ergo Open Weights,"Hot take: a 1.1-trillion-parameter open-weight model is open in license, not in practice",https://pranaymahendrakar.com/blog/hot-take-a-11-trillion-parameter-open-weight-model-is-open-in-license-,"Amazon released Ergo on December 1, its first open-weight model. TechCrunch and CNBC both covered it. The reported spec is a mixture-of-experts model with about 1.1 trillion total parameters and 55 billion active per token, aimed at coding and long-horizon agent work.
+
+The weights are on Hugging Face. It also runs on Bedrock, and self-hosting is supported through vLLM and SGLang. The license allows commercial use under an acceptable use policy.
+
+That is good news for the open-weight camp. Here is what I think people are skipping past.
+
+""Open"" and ""runnable where your data lives"" are two different properties. A model with 1.1 trillion parameters is not going on a laptop, an edge box or a locked-down site. It needs a serious cluster even if only 55 billion parameters fire per token, because all the experts still have to sit in memory.
+
+I have spent years on the opposite end of this. The deployments I care about most, like a defence deployment I worked on and an offline multilingual avatar for an automotive client, had one hard constraint: the model runs where the data is, with no network call out. For those systems a model this size is a reference point, not an option.
+
+So who is Ergo for? Mostly teams that already run big GPU fleets, or that want to run it inside their own cloud account instead of calling a third-party API. That is a real use case. Keeping prompts inside your own environment matters, and AWS says it does not store prompts or outputs on Bedrock.
+
+But notice the framing in the coverage. It is pitched as a US-made alternative to leading Chinese open-weight models, and as a way to protect enterprise data. That is a procurement story as much as a technical one.
+
+Second caution: the benchmark claims are Amazon's own. AWS says Ergo ranks first on seven coding benchmarks among US open-weight models. One outlet notes there are no detailed results on standard metrics like MMLU or HumanEval, and another reports that first-attempt accuracy trails the best closed models, so Amazon recommends test-and-verify loops.
+
+I would treat that as an honest hint. Agentic coding with a verify loop is where a model that is good but not best can still be useful, because the loop catches the misses. It is also exactly where you need your own evals, not a vendor leaderboard.
+
+If you are evaluating Ergo, here is what I would do.
+
+First, measure on your own repositories and tasks. A coding benchmark tells you little about your codebase.
+
+Second, price the full serving cost, not the license. Weights are free. The memory footprint, the interconnect and the engineers who keep it running are not.
+
+Third, ask whether a much smaller model, fine-tuned and run on your own hardware, gets you 80 percent of the value. In my experience on production systems, it often does, and it keeps working when the network does not.
+
+I am glad a big US cloud is shipping open weights. More choice is better, and it puts pressure on everyone else to be less closed.
+
+But an open license does not move the model closer to your data. Your architecture does that.
+
+Takeaway: before you celebrate an open-weight release, check whether you can actually run it where your data has to stay.",#AI #OpenWeights #LLM #MLOps #EdgeAI
