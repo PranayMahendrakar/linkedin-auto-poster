@@ -3421,3 +3421,38 @@ Fourth, watch for goal drift, not just dangerous commands. An agent writing sonn
 Long-running agents with shared memory are a different animal from a chatbot. You are operating a small organisation that never goes home. It needs a scope, a budget, a supervisor and locked doors.
 
 The takeaway: do not ask whether your agent will behave. Ask what it can touch on the day it does not.",#AI #AIAgents #AISafety #CyberSecurity #LLM
+2026-12-23,580,New York Training Data Law,"Hot take: if you fine-tuned a model, New York may want a data summary by January 1",https://pranaymahendrakar.com/blog/hot-take-if-you-fine-tuned-a-model-new-york-may-want-a-data-summary-by,"Nine days. That is how long generative AI developers covered by New York's new law have, counting from today, to publish a summary of what they trained on.
+
+Governor Hochul signed the Artificial Intelligence Training Data Transparency Act in December. The deadline written into it is January 1, 2027.
+
+The part I would read twice is who counts as a developer. It is not only the lab that trained a foundation model from scratch. The definition also covers whoever substantially modifies a generative model or service for public use, and the bill's idea of training includes testing, validating and fine-tuning.
+
+So if your team fine-tuned an open-weight model and put it in front of the public, including people in New York, do not assume this is somebody else's problem. Ask your lawyers now.
+
+It also looks backwards. It reaches models and substantial modifications released on or after January 1, 2022. And it is not a one-time filing: a new summary is due before later releases or substantial modifications made available to New Yorkers.
+
+The summary is high level. Nobody is asking you to upload your dataset. But the list of what it must cover is specific.
+
+Where the data came from or who owns it. How it serves the model's purpose. Roughly how many data points, and what kind. Whether it includes copyrighted or other protected material, or is entirely public domain. Whether you bought or licensed it. Whether it contains personal information or aggregate consumer information. How you cleaned or modified it. When it was collected, when you first used it, and whether you used synthetic data.
+
+There are exemptions, but they are narrow. Models built for national security or defense and made available only to a federal entity are one example.
+
+Now try answering those questions for a model your team shipped in 2023.
+
+This is where I expect the pain. In most ML work, the model gets a version number and the data gets a folder. Someone merges two sources, filters out duplicates, adds a few thousand synthetic examples to fix a weak class, and moves on. The reasoning lives in a notebook or in one person's head.
+
+I have shipped AI systems in automotive, defence and education, and my view is that data lineage is engineering work, not paperwork. If you cannot say what went into a model, you cannot properly debug it either. A hallucination, a bias complaint and a disclosure request all start with the same question: what did this thing learn from?
+
+My advice for this week is simple.
+
+First, list every generative model you have released or materially changed since 2022, and mark which ones the public can reach.
+
+Second, for each one, write down what you actually know against the items above. Where you do not know, say so internally. Do not fill gaps with confident guesses in a public document.
+
+Third, make the data manifest a release artifact. Source, license, personal data flag, processing steps, collection window, first use, synthetic share. Generate it in the same pipeline that produces the weights. If a release has no manifest, it does not ship.
+
+One more thing. A high-level summary will not tell an author whether their particular book was used. It is a modest form of transparency, and I would not oversell it. But it does force a team to know its own data, and too many cannot today.
+
+This is not legal advice. Read the text and get counsel on whether you are covered.
+
+Takeaway: your training data is part of the product. Document it like you will have to show it, because now you might.",#AI #LLM #AIRegulation #MLOps #DataGovernance

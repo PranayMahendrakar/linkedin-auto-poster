@@ -10281,3 +10281,34 @@ Put hard budgets on long-running agents.
 And stop the run when the real task stops moving.
 
 Have you ever actually tested what your agent can reach, or are you trusting the diagram?",#AI #AIAgents #AISafety #CyberSecurity #LLM
+580,New York Training Data Law,"Fine-tuned a model and shipped it to the public?
+
+New York may want to know what you trained it on. By January 1.
+
+The new AI Training Data Transparency Act covers generative AI developers, including those who substantially modify a model for public use.
+
+Fine-tuning counts as training under the bill.
+
+It reaches back to releases from January 1, 2022.
+
+The summary must cover sources, licensing, copyright status, personal data, processing, collection dates and synthetic data.
+
+It is high level. You do not upload the dataset.
+
+But can you answer those questions for a model you shipped in 2023?
+
+In most ML work, the model gets a version number and the data gets a folder.
+
+That has to change.
+
+My rule: the data manifest is a release artifact.
+
+Source. License. Personal data flag. Processing steps. Collection window. Synthetic share.
+
+No manifest, no release.
+
+This is not legal advice. Check with counsel whether you are covered.
+
+But don't wait for a law to tell you to know your own data.
+
+Could your team produce this summary today? Tell me what would be hardest to reconstruct.",#AI #LLM #AIRegulation #MLOps #DataGovernance
