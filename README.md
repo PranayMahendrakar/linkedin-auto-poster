@@ -1,15 +1,17 @@
 # LinkedIn Auto-Poster
 
-Automated LinkedIn posting powered by GitHub Actions. Posts twice daily at **9 AM** and **6 PM IST**, with manual trigger support. New posts, each with its own thumbnail, are written by Claude three times a day so the queue keeps growing.
+Automated LinkedIn posting powered by GitHub Actions. Posts twice daily at **9 AM** and **6 PM IST**, with manual trigger support. Claude finds what is trending, writes the post, and Z-Image (running on Pranay's own server) makes its picture.
 
 ## How It Works
 
-1. Posts wait in `linkedin_posts.csv`; `post_progress.json` tracks which one is next
-2. **Writers** add posts to the queue:
-   - **LinkedIn Writer** (`writer.yml`, this repo) runs Claude Code three times a day. Each run researches current AI news for its slot (models and research, the market and industry, policy and practice), writes one post in Pranay's voice, and designs a thumbnail SVG for it
-   - **Daily writer** (in the `pranay-mahendrakar.com` repo) adds one more post a day, alongside the blog post it publishes
-3. The **poster** (`post.yml`) publishes the next post at 9 AM and 6 PM IST (see [Schedule](#schedule-ist)). If `images/<post_number>.svg` exists, it is converted to PNG and attached
-4. Writing pauses while 30 posts are waiting (`MAX_BUFFER` in `writer.yml`), so news posts never sit for weeks. If the queue ever runs dry, the poster skips the run instead of re-posting old posts
+1. The **LinkedIn Writer** (`writer.yml`) wakes three times a day. If fewer than two fresh posts are waiting (`FRESH_TARGET`), it makes one:
+   1. Claude looks for what is trending in AI right now, picks the hottest story Pranay has standing on, and writes the post and a picture prompt (`writer/LINKEDIN_RUN.md`)
+   2. Z-Image on `api.sonytech.si` makes three versions of the picture (`writer/zimage.py`)
+   3. Claude looks at them, picks the best one, or rewrites the prompt for one more round (`writer/IMAGE_REVIEW.md`)
+   4. The post goes to the front of the queue (`fresh.json`), so it is published within a day
+2. The **poster** (`post.yml`) publishes one post at 9 AM and one at 6 PM IST (see [Schedule](#schedule-ist)). Fresh posts go first
+3. Older posts in `linkedin_posts.csv`, including the one a day the `pranay-mahendrakar.com` repo adds, are the **backup**: they are only used when no fresh post is ready, newest with an image first
+4. `post_progress.json` records what has been published. Nothing is posted twice, and if everything runs out the poster skips the run
 
 ## Project Structure
 
@@ -19,14 +21,17 @@ linkedin-auto-poster/
 │   ├── post.yml                 # Poster: checks every 20 min, posts 9 AM + 6 PM IST, or manual
 │   └── writer.yml               # Writer: 3 runs a day, or manual (with dry run)
 ├── writer/
-│   ├── LINKEDIN_RUN.md          # Brief Claude follows: voice, rules, thumbnail spec
+│   ├── LINKEDIN_RUN.md          # Brief Claude follows: trends, voice, rules, picture styles
+│   ├── IMAGE_REVIEW.md          # How Claude picks the best picture
+│   ├── zimage.py                # Makes the pictures with Z-Image
 │   └── post_queue.py            # Builds Claude's context, checks its output, appends + pushes
-├── images/                      # Thumbnails, one SVG per post number
+├── images/                      # <post number>.jpg from Z-Image, .svg backup thumbnail
 ├── post_schedule.py             # Says whether a 9 AM / 6 PM IST post is due
 ├── post_next.py                 # Posts the next item & exits
 ├── renew_linkedin_token.py      # Gets a new LinkedIn token and saves it to GitHub
-├── linkedin_posts.csv           # The queue
-├── post_progress.json           # Current position (auto-updated)
+├── linkedin_posts.csv           # All posts
+├── fresh.json                   # Posts on current news, published first (auto-updated)
+├── post_progress.json           # What has been published (auto-updated)
 └── requirements.txt
 ```
 
@@ -38,6 +43,7 @@ linkedin-auto-poster/
 |--------|---------|---------------|
 | `LINKEDIN_ACCESS_TOKEN` | poster | `python renew_linkedin_token.py` (below) |
 | `CLAUDE_CODE_OAUTH_TOKEN` | writer | run `claude setup-token`, then `gh secret set CLAUDE_CODE_OAUTH_TOKEN -R PranayMahendrakar/linkedin-auto-poster` and paste it |
+| `ZIMAGE_API_KEY` | writer | create a key for `z-image-turbo` in the API gateway's admin panel, then `gh secret set ZIMAGE_API_KEY -R PranayMahendrakar/linkedin-auto-poster` and paste it |
 
 ### LinkedIn token (renew every 60 days)
 
@@ -48,21 +54,23 @@ LinkedIn access tokens expire after 60 days. When one does, the poster fails wit
 python renew_linkedin_token.py
 ```
 
-The first time, it asks for your LinkedIn app's client secret. It then opens the LinkedIn sign-in in your browser and saves the new token to the GitHub secret. After that first run the client secret is kept in Windows Credential Manager, so later renewals only need a click on LinkedIn (`--new-secret` asks for it again). It needs Python 3.8+, the GitHub CLI signed in (`gh auth login`), and `http://localhost:8080/callback` listed under the LinkedIn app's **Auth → Authorized redirect URLs**. Add `--no-save` to get and test a token without updating GitHub.
+The first time, it asks for your LinkedIn app's client secret. It then opens a LinkedIn sign-in window (tick **Keep me logged in**) and saves the new token to the GitHub secret. After that first run the client secret is kept in Windows Credential Manager (`--new-secret` asks for it again), and the sign-in stays in a browser profile used only for this, `~/.linkedin-auto-poster/browser`. It needs Python 3.8+, the GitHub CLI signed in (`gh auth login`), and `http://localhost:8080/callback` listed under the LinkedIn app's **Auth → Authorized redirect URLs**. Add `--no-save` to get and test a token without updating GitHub.
 
-**Automatic reminder (Windows):** `python renew_linkedin_token.py --install` adds a Scheduled Task, "LinkedIn token renewal". It checks the token's age every day at 10:00, or when the PC is next on. From 7 days before expiry it shows a popup: **Yes** opens LinkedIn and saves the new token, **No** asks again the next day. Run `--install` again if you move this folder.
+**Automatic renewal (Windows):** `python renew_linkedin_token.py --install` adds a Scheduled Task, "LinkedIn token renewal". It checks the token's age every day at 10:00, or when the PC is next on. From 7 days before expiry it renews by itself, out of sight, with nothing to click. Only if that fails, usually because LinkedIn signed that profile out, does it show a popup: **Yes** opens the sign-in, **No** tries again the next day. Run `--install` again if you move this folder. LinkedIn offers renewal without any browser (refresh tokens) only to approved marketing partners.
 
 ## Manual Runs
 
 **Post now:** Actions → **LinkedIn Auto-Poster** → Run workflow (set how many posts).
 
-**Write a post now:** Actions → **LinkedIn Writer** → Run workflow. Tick **dry run** to see what it would write (the post, thumbnail and Claude's transcript are in the run's artifact) without adding it to the queue.
+**Write a post now:** Actions → **LinkedIn Writer** → Run workflow. Tick **dry run** to see what it would write (the post, pictures and Claude's transcript are in the run's artifact) without adding it to the queue.
 
-## Thumbnails
+## Pictures
 
-Claude designs each thumbnail as a 1080×1080 SVG following the spec in `writer/LINKEDIN_RUN.md`: navy background, one accent colour, a short bold headline, a simple graphic, and the name in the footer. It renders each one and checks it before saving. `post_queue.py` then rejects anything unsafe or broken (scripts, external links, files over 30 KB, files that don't render). Thumbnails are stored as SVG to keep the repo small and converted to PNG with `rsvg-convert` at posting time, since LinkedIn doesn't accept SVG.
+Claude writes the picture prompt from the post, following "The picture" in `writer/LINKEDIN_RUN.md`: one visual joke or contradiction, a type that suits LinkedIn (surreal photo, contradicting object, words in the real world, whiteboard, split, two versions), at most six large words, 4:5 portrait. The prompt goes to Z-Image as it is. Claude then checks the results for misspelled words, wrong facts and broken anatomy before one is used.
 
-To change the look, edit the **Thumbnail spec** section of `writer/LINKEDIN_RUN.md`. To replace a thumbnail by hand, overwrite `images/<post_number>.svg`.
+The server is a PC. If it is off or busy for too long, the post goes out with the SVG thumbnail Claude draws as a backup (converted to PNG with `rsvg-convert`, since LinkedIn doesn't accept SVG).
+
+To change the look, edit "The picture" in `writer/LINKEDIN_RUN.md`. To replace a picture by hand, overwrite `images/<post_number>.jpg`.
 
 ## Schedule (IST)
 
@@ -75,13 +83,13 @@ GitHub starts scheduled runs late, often by hours, and sometimes skips them. So 
 
 A slot is posted once, on the first wake-up after it opens, so a slow or skipped run is caught up by the next one. Nothing is posted between midnight and 9 AM: a missed evening post waits for the morning instead of going out at 1 AM. `post_progress.json` records each post's time in IST.
 
-To change the times, edit `SLOTS` in `post_schedule.py`. The writer's cron lines in `writer.yml` are in UTC (IST − 5:30); its timing matters less because posts wait in the queue.
+To change the times, edit `SLOTS` in `post_schedule.py`. The writer's cron lines in `writer.yml` are in UTC (IST − 5:30); each run stops at once if two fresh posts are already waiting.
 
 ## CSV Format
 
 | Column | Required | Description |
 |--------|----------|-------------|
-| post_number | Yes | Post number (1, 2, 3...); also names the thumbnail file |
+| post_number | Yes | Post number (1, 2, 3...); also names the picture file |
 | category | Yes | Topic label |
 | post_text | Yes | The post content |
 | hashtags | No | Hashtags (appended to post) |

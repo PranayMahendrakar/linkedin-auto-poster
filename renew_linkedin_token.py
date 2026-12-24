@@ -1,7 +1,7 @@
 """
 Renew the LinkedIn access token and save it to the GitHub Actions secret.
 
-1. Opens LinkedIn sign-in in your browser.
+1. Opens LinkedIn sign-in in a browser window of its own.
 2. Catches the redirect on http://localhost:8080/callback.
 3. Exchanges the code for an access token (once).
 4. Checks the token against LinkedIn's /v2/userinfo.
@@ -12,7 +12,7 @@ The token is never printed or written to disk.
 Usage:
     python renew_linkedin_token.py             # renew and save to GitHub
     python renew_linkedin_token.py --no-save   # renew and test only
-    python renew_linkedin_token.py --install   # Windows: check daily, ask before expiry
+    python renew_linkedin_token.py --install   # Windows: check daily, renew by itself
     python renew_linkedin_token.py --remind    # what that daily check runs
 
 The client secret is asked for once (hidden). After a renewal that worked it
@@ -20,8 +20,12 @@ is kept in Windows Credential Manager, so later renewals only need a click on
 LinkedIn. The LINKEDIN_CLIENT_SECRET environment variable overrides it.
 
 --remind does nothing until the token is within REMIND_DAYS of expiring. Then
-it shows a Yes/No popup; Yes opens LinkedIn and saves the new token. No, or
-no answer, means it asks again the next day.
+it renews by itself, in a window nobody sees. That works because sign-ins
+happen in a browser profile of its own (BROWSER_PROFILE), which stays signed in
+to LinkedIn. Only if that fails does it show a Yes/No popup; Yes opens LinkedIn
+to sign in. No means it tries again the next day.
+(LinkedIn gives refresh tokens, which need no browser, only to approved
+marketing partners.)
 Needs Python 3.8+ (standard library only) and `gh` signed in.
 """
 
@@ -53,18 +57,23 @@ AUTH_URL = "https://www.linkedin.com/oauth/v2/authorization"
 TOKEN_URL = "https://www.linkedin.com/oauth/v2/accessToken"
 USERINFO_URL = "https://api.linkedin.com/v2/userinfo"
 SIGN_IN_TIMEOUT = 300  # seconds to wait for you to approve in the browser
+QUIET_TIMEOUT = 60     # the same, when LinkedIn should not need to ask
 
 TOKEN_DAYS = 60        # how long LinkedIn tokens last
-REMIND_DAYS = 7        # start asking this many days before expiry
+REMIND_DAYS = 7        # start renewing this many days before expiry
+# A browser profile used for nothing else, so it stays signed in to LinkedIn
+# whatever happens in the everyday browser. Outside the repo: it holds cookies.
+BROWSER_PROFILE = os.path.join(os.path.expanduser("~"), ".linkedin-auto-poster", "browser")
 TASK_NAME = "LinkedIn token renewal"
 CRED_TARGET = "linkedin-auto-poster/client-secret"
 
 popups = False         # True under --remind, which has no console to print to
+quiet = False          # True while renewing without asking, so failures stay silent
 
 
 def fail(message):
     print(f"\nERROR: {message}")
-    if popups:
+    if popups and not quiet:
         popup(f"The LinkedIn token was not renewed:\n\n{message}\n\nI'll ask again tomorrow.", error=True)
     sys.exit(1)
 
@@ -132,6 +141,39 @@ class CallbackServer(HTTPServer):
     allow_reuse_address = False  # on Windows, True would let two programs share the port
 
 
+def find_browser():
+    for base in ("ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA"):
+        for exe in (r"Google\Chrome\Application\chrome.exe", r"Microsoft\Edge\Application\msedge.exe"):
+            path = os.path.join(os.environ.get(base, ""), exe)
+            if os.path.isfile(path):
+                return path
+    return None
+
+
+def open_browser(url):
+    """Open the sign-in in the renewal's own browser profile. Returns its process, if any."""
+    exe = find_browser() if os.name == "nt" else None
+    if not exe:
+        webbrowser.open(url)
+        return None
+    # Out of sight when nobody needs to do anything.
+    place = ["--window-position=-32000,-32000"] if quiet else ["--window-position=200,80", "--window-size=900,850"]
+    return subprocess.Popen([exe, f"--user-data-dir={BROWSER_PROFILE}", "--no-first-run",
+                             "--no-default-browser-check", *place, f"--app={url}"])
+
+
+def close_browser(process):
+    """Close it the normal way, so it saves its cookies."""
+    if process is None or process.poll() is not None:
+        return
+    subprocess.run(["taskkill", "/PID", str(process.pid)], capture_output=True,
+                   creationflags=subprocess.CREATE_NO_WINDOW)
+    try:
+        process.wait(timeout=15)
+    except subprocess.TimeoutExpired:
+        process.terminate()
+
+
 def get_auth_code(state):
     redirect = urlparse(REDIRECT_URI)
     result = {}
@@ -154,7 +196,8 @@ def get_auth_code(state):
                 result["error"] = "LinkedIn redirected back without a code"
 
             if "code" in result:
-                body = "<h2>Signed in.</h2><p>You can close this tab and go back to the terminal.</p>"
+                body = ("<h2>Signed in.</h2><p>LinkedIn posting is renewed. You can close this tab.</p>"
+                        "<script>window.close()</script>")
             else:
                 body = f"<h2>Sign-in failed</h2><p>{html.escape(result['error'])}</p>"
             self.send_response(200)
@@ -178,19 +221,24 @@ def get_auth_code(state):
         "state": state,
         "scope": SCOPES,
     })
-    print("Opening LinkedIn sign-in in your browser...")
-    print(f"If it doesn't open, paste this into your browser:\n{auth_url}\n")
-    webbrowser.open(auth_url)
+    print("Opening LinkedIn sign-in...")
+    if not quiet:
+        print("Sign in with 'Keep me logged in' ticked, so the next renewals need no clicks.")
+        print(f"If no window opens, paste this into your browser:\n{auth_url}\n")
+    browser = open_browser(auth_url)
 
-    deadline = time.monotonic() + SIGN_IN_TIMEOUT
+    timeout = QUIET_TIMEOUT if quiet else SIGN_IN_TIMEOUT
+    deadline = time.monotonic() + timeout
     try:
         while not result and time.monotonic() < deadline:
             server.handle_request()
+        time.sleep(1)      # let the "Signed in" page load before closing
     finally:
         server.server_close()
+        close_browser(browser)
 
     if not result:
-        fail(f"no sign-in received within {SIGN_IN_TIMEOUT // 60} minutes.")
+        fail(f"no sign-in received within {timeout} seconds.")
     if "error" in result:
         fail(f"LinkedIn sign-in failed: {result['error']}")
     return result["code"]
@@ -282,13 +330,34 @@ Register-ScheduledTask -TaskName '{TASK_NAME}' -Action $action -Trigger $trigger
     print(f'Installed "{TASK_NAME}": checks daily at 10:00 and asks from {REMIND_DAYS} days before expiry.')
 
 
+def renew_quietly():
+    """Renew with nobody clicking anything. True if it worked.
+
+    While the old token is still valid and the browser profile is signed in to
+    LinkedIn, LinkedIn skips its approval page and sends the browser straight
+    back here.
+    """
+    global quiet
+    quiet = True
+    try:
+        renew()
+        return True
+    except (SystemExit, Exception) as e:
+        print(f"Quiet renewal didn't work ({type(e).__name__}); asking instead.")
+        return False
+    finally:
+        quiet = False
+
+
 def remind():
     left = days_left()
     if left > REMIND_DAYS:
         return
+    if left >= 0 and renew_quietly():
+        return
     when = f"expires in {left} day(s)" if left >= 0 else "has expired, so nothing is being posted"
-    if popup(f"Your LinkedIn token {when}.\n\nRenew it now? LinkedIn will open in your "
-             "browser; click Allow if it asks.", ask=True):
+    if popup(f"Your LinkedIn token {when}.\n\nRenew it now? A LinkedIn window will "
+             "open; sign in, and click Allow if it asks.", ask=True):
         name, expires = renew()
         popup(f"Done. LinkedIn posting is good until {expires:%d %B %Y}.\nSigned in as {name}.")
 
