@@ -41,7 +41,7 @@ env:
 jobs:
   write:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 90   # includes waiting for a busy picture server
 
     steps:
       - name: Check out the queue

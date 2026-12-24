@@ -5,8 +5,10 @@ Makes post images with Z-Image on Pranay's own server (api.sonytech.si).
 
 Reads the prompt Claude wrote ({"prompt": "...", "text": "..."}) and saves
 CANDIDATES versions as writer/out/candidates/r<round>_<n>.jpg for Claude to
-look at. Sets the step output `made` to how many worked. It never fails the
-job: with no images, the post goes out with its SVG thumbnail instead.
+look at. Sets the step output `made` to how many worked. If the server is busy
+or off, it waits WAIT_MINUTES for it to be free and tries once more. It never
+fails the job: with no images after that, the post goes out with its SVG
+thumbnail, the way posts were made before Z-Image.
 
 The key comes from the ZIMAGE_API_KEY environment variable (a GitHub secret).
 Only the workflow step that runs this file has it, never the Claude steps.
@@ -29,12 +31,17 @@ MODEL = "z-image-turbo"
 SIZE = "1088x1360"       # 4:5 portrait, the tallest shape LinkedIn shows in full
 CANDIDATES = 3
 ATTEMPTS = 4             # per picture; the GPU is shared, so "busy" is normal
+WAIT_MINUTES = 15        # how long to let a busy server get free before the second try
 RETRY = {429, 500, 502, 503, 504, 520, 522, 523, 524}
 USER_AGENT = "linkedin-auto-poster/1.0 (+https://github.com/PranayMahendrakar/linkedin-auto-poster)"
 
 
+class Refused(Exception):
+    """The server said no (wrong key, bad prompt), so waiting won't help."""
+
+
 def generate(prompt, seed, key):
-    """One picture as JPEG bytes, or None. One per request: Cloudflare cuts long ones."""
+    """One picture as JPEG bytes, or None if the server is busy or off. One per request: Cloudflare cuts long ones."""
     body = json.dumps({"model": MODEL, "prompt": prompt, "n": 1, "size": SIZE,
                        "seed": seed, "output_format": "jpeg"}).encode()
     headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json",
@@ -53,8 +60,7 @@ def generate(prompt, seed, key):
             except (ValueError, KeyError, TypeError):
                 reason = f"HTTP {e.code}"
             if e.code not in RETRY:
-                print(f"::warning::Z-Image refused the request: {reason}")
-                return None
+                raise Refused(reason)
             after = e.headers.get("Retry-After", "")
             wait = min(int(after), 90) if after.isdigit() else wait
         except (URLError, OSError, ValueError, KeyError, IndexError) as e:
@@ -62,8 +68,21 @@ def generate(prompt, seed, key):
         print(f"  attempt {attempt}/{ATTEMPTS} failed ({reason})")
         if attempt < ATTEMPTS:
             time.sleep(wait)
-    print("::warning::Z-Image did not answer. Is the AMS PC on?")
     return None
+
+
+def paint(prompt, key, round_number):
+    """Save up to CANDIDATES pictures. Returns how many worked."""
+    folder = OUT / "candidates"
+    folder.mkdir(exist_ok=True)
+    first = random.randint(1, 2**30)
+    for n in range(1, CANDIDATES + 1):
+        image = generate(prompt, first + n, key)
+        if image is None:
+            return n - 1
+        (folder / f"r{round_number}_{n}.jpg").write_bytes(image)
+        print(f"r{round_number}_{n}.jpg ({len(image) // 1024} KB)")
+    return CANDIDATES
 
 
 def main():
@@ -81,16 +100,18 @@ def main():
     if not key:
         print("::warning::ZIMAGE_API_KEY is not set, so this post keeps its SVG thumbnail")
     elif prompt:
-        folder = OUT / "candidates"
-        folder.mkdir(exist_ok=True)
-        first = random.randint(1, 2**30)
-        for n in range(1, CANDIDATES + 1):
-            image = generate(prompt[:3900], first + n, key)
-            if image is None:
-                break                       # down or refused: more tries won't help
-            made += 1
-            (folder / f"r{args.round}_{n}.jpg").write_bytes(image)
-            print(f"r{args.round}_{n}.jpg ({len(image) // 1024} KB)")
+        try:
+            made = paint(prompt[:3900], key, args.round)
+            if not made:
+                print(f"Z-Image is busy or off. Waiting {WAIT_MINUTES} minutes, then trying once more.",
+                      flush=True)
+                time.sleep(WAIT_MINUTES * 60)
+                made = paint(prompt[:3900], key, args.round)
+            if not made:
+                print("::warning::Z-Image did not answer twice, so this post keeps its SVG thumbnail. "
+                      "Is the AMS PC on?")
+        except Refused as e:
+            print(f"::warning::Z-Image refused the request: {e}")
 
     output = os.environ.get("GITHUB_OUTPUT")
     if output:

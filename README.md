@@ -68,7 +68,7 @@ The first time, it asks for your LinkedIn app's client secret. It then opens a L
 
 Claude writes the picture prompt from the post, following "The picture" in `writer/LINKEDIN_RUN.md`: one visual joke or contradiction, a type that suits LinkedIn (surreal photo, contradicting object, words in the real world, whiteboard, split, two versions), at most six large words, 4:5 portrait. The prompt goes to Z-Image as it is. Claude then checks the results for misspelled words, wrong facts and broken anatomy before one is used.
 
-The server is a PC. If it is off or busy for too long, the post goes out with the SVG thumbnail Claude draws as a backup (converted to PNG with `rsvg-convert`, since LinkedIn doesn't accept SVG).
+The server is a PC. If it is busy or off, the writer waits 15 minutes and tries once more. If that fails too, the post goes out with the SVG thumbnail Claude draws as a backup (converted to PNG with `rsvg-convert`, since LinkedIn doesn't accept SVG).
 
 To change the look, edit "The picture" in `writer/LINKEDIN_RUN.md`. To replace a picture by hand, overwrite `images/<post_number>.jpg`.
 
