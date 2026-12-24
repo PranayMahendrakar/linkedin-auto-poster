@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<defs><radialGradient id="g"><stop offset="0" stop-color="#F59E0B" stop-opacity="0.22"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0"/></radialGradient></defs>
+<rect width="1080" height="1080" fill="#0B1220"/>
+<circle cx="820" cy="730" r="260" fill="url(#g)"/>
+<rect x="80" y="66" width="560" height="52" rx="26" fill="none" stroke="#F59E0B" stroke-width="2"/>
+<text x="106" y="101" font-family="Inter, DejaVu Sans, sans-serif" font-size="25" font-weight="700" letter-spacing="3" fill="#F59E0B">WHITE-COLLAR OFFSHORING</text>
+<g font-family="Inter, DejaVu Sans, sans-serif" font-weight="800" font-size="104" fill="#F5F7FA">
+<text x="80" y="270">Call centres</text>
+<text x="80" y="388">then.</text>
+<text x="80" y="526" fill="#F59E0B">Engineers</text>
+<text x="80" y="644" fill="#F59E0B">now.</text>
+</g>
+<g font-family="Inter, DejaVu Sans, sans-serif" font-size="38" fill="#94A3B8">
+<text x="80" y="750">US review ordered.</text>
+<text x="80" y="804">No ban yet.</text>
+<text x="80" y="866" fill="#F5F7FA" font-weight="800">Own a hard problem.</text>
+</g>
+<g fill="none" stroke="#F59E0B" stroke-width="8" stroke-linejoin="round">
+<path d="M750 660H940V800H750ZM750 660L940 800M940 660L750 800"/>
+<path d="M730 825H960M755 825V855M845 825V855M935 825V855"/>
+</g>
+<rect x="80" y="944" width="64" height="6" fill="#F59E0B"/>
+<text x="80" y="1000" font-family="Inter, DejaVu Sans, sans-serif" font-size="26" letter-spacing="3" fill="#94A3B8">PRANAY MAHENDRAKAR</text>
+</svg>
