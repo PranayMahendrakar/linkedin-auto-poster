@@ -3456,3 +3456,34 @@ One more thing. A high-level summary will not tell an author whether their parti
 This is not legal advice. Read the text and get counsel on whether you are covered.
 
 Takeaway: your training data is part of the product. Document it like you will have to show it, because now you might.",#AI #LLM #AIRegulation #MLOps #DataGovernance
+2026-12-24,581,PyMilvus Supply Chain Attack,A stealer shipped in an official AI library. Only the attacker's bugs stopped it.,https://pranaymahendrakar.com/blog/a-stealer-shipped-in-an-official-ai-library-only-the-attackers-bugs-st,"On December 22, a credential stealer shipped inside PyMilvus 3.0.6, the official Python SDK for the Milvus vector database. It was live on PyPI for about half an hour. It failed because the attacker's code was broken.
+
+That is luck, and you cannot put luck in a threat model.
+
+The details matter. According to Aikido and The Hacker News, the project's own automation account pushed a commit straight to the main branch, adding more than 160 lines to the package's __init__.py. The normal release workflow then published it. About a minute after the release, the change was reverted on the main branch, so the repository looked clean while PyPI was still serving the bad version.
+
+The Hacker News reports that the release went out through PyPI's Trusted Publishing. How the automation account was compromised is not yet known, going by Aikido's write-up.
+
+The payload ran on import. No function call, no setup step. It went after environment variables, cloud credentials, source control tokens, shell history, and the config files of AI coding tools.
+
+Think about where a vector database client gets imported. In RAG services, ingestion jobs, notebooks, CI runners. Those are the places holding your model API keys, your storage credentials and often a path to the documents you were trying to protect.
+
+I publish packages on PyPI, including one for production RAG, so I read this from both sides.
+
+As a publisher, the uncomfortable part is that Trusted Publishing did what it was built to do. It removes long-lived upload tokens, which is a real improvement, and I would still use it. But it proves which workflow published a release. It does not prove that the code inside it is code you meant to ship.
+
+If an automation account can push to your main branch and your release workflow can then run without a human, your pipeline is one compromised identity away from your users.
+
+So protect the branch, including against your own bots. Put a manual approval on the release environment. Require a second person for anything that touches package initialization. A solo maintainer can still add a deliberate pause between ""committed"" and ""published"".
+
+As a consumer, pin exact versions and use hashes in your lock file. An open version range in a container build is an invitation to install whatever appeared this morning.
+
+Add a cooling-off period too. Do not let production builds pull a release that is only hours old, unless it is a security fix someone has actually looked at. A short delay would have stepped right over this window.
+
+Then shrink what an import can steal. An ingestion job does not need your deployment credentials. A test runner does not need production keys. A service that only talks to a local vector store should not have open outbound internet access.
+
+That last one is my bias, and I will own it. I build for offline and on-device deployments where I can. Running a system inside your own boundary does not make its dependencies trustworthy. It does let you say ""this process has no reason to call an unknown address"", and then enforce it.
+
+If you installed 3.0.6, treat the machine as exposed even though researchers found the exfiltration code would not complete. Move to 3.0.5, rebuild from clean caches, rotate the credentials that environment could read, and check your logs.
+
+The next attacker will test their code. Your pipeline has to hold when the malware works.",#AI #Python #SupplyChainSecurity #RAG #DevSecOps

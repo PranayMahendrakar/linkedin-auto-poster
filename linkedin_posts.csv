@@ -10312,3 +10312,36 @@ This is not legal advice. Check with counsel whether you are covered.
 But don't wait for a law to tell you to know your own data.
 
 Could your team produce this summary today? Tell me what would be hardest to reconstruct.",#AI #LLM #AIRegulation #MLOps #DataGovernance
+581,PyMilvus Supply Chain Attack,"A credential stealer shipped inside an official AI library this week.
+
+The only thing that stopped it was the attacker's own bugs.
+
+PyMilvus 3.0.6 sat on PyPI for about half an hour on December 22.
+
+It ran the moment you typed import.
+
+It was after cloud keys, tokens, environment variables and AI coding tool configs.
+
+The part that should bother every maintainer: it went out through the project's normal release workflow.
+
+Trusted Publishing tells you which pipeline shipped a package.
+
+It does not tell you the code is what you meant to ship.
+
+I publish packages on PyPI, and this is the checklist I would hold any release pipeline to:
+
+No bot pushes straight to main.
+
+A human approves the release.
+
+Consumers pin versions and hashes.
+
+Production builds wait before taking a brand-new release.
+
+Ingestion jobs get only the secrets they need, and no open internet by default.
+
+If you installed 3.0.6, move to 3.0.5, rebuild clean and rotate your credentials.
+
+Do not relax because the malware was broken.
+
+Could one compromised bot account publish a release of your package today?",#AI #Python #SupplyChainSecurity #RAG #DevSecOps
