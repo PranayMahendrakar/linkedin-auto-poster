@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<rect width="1080" height="1080" fill="#0B1220"/>
+<g font-family="Inter, DejaVu Sans, sans-serif">
+<rect x="80" y="68" width="440" height="50" rx="25" fill="none" stroke="#F59E0B" stroke-width="2"/>
+<text x="106" y="101" font-size="25" font-weight="700" letter-spacing="3" fill="#F59E0B">AI AND JUNIOR JOBS</text>
+<text x="80" y="300" font-size="112" font-weight="800" fill="#F5F7FA">Nobody fired.</text>
+<text x="80" y="432" font-size="112" font-weight="800" fill="#F59E0B">Nobody hired.</text>
+<g fill="#F59E0B">
+<rect x="80" y="520" width="90" height="150" rx="10" opacity="0.35"/>
+<rect x="190" y="520" width="90" height="150" rx="10" opacity="0.35"/>
+<rect x="300" y="520" width="90" height="150" rx="10" opacity="0.35"/>
+<rect x="410" y="520" width="90" height="150" rx="10" fill="none" stroke="#F59E0B" stroke-width="5" stroke-dasharray="14 10"/>
+</g>
+<text x="80" y="750" font-size="38" fill="#94A3B8">Copilot study of 5,414 firms:</text>
+<text x="80" y="806" font-size="38" fill="#94A3B8">about 29% fewer tech hires (estimate)</text>
+<text x="80" y="866" font-size="38" font-weight="700" fill="#F5F7FA">The gap is at the entry door.</text>
+<rect x="80" y="944" width="64" height="6" fill="#F59E0B"/>
+<text x="80" y="1000" font-size="26" letter-spacing="3" fill="#94A3B8">PRANAY MAHENDRAKAR</text>
+</g>
+</svg>

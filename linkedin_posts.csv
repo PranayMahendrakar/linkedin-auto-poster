@@ -10345,3 +10345,24 @@ If you installed 3.0.6, move to 3.0.5, rebuild clean and rotate your credentials
 Do not relax because the malware was broken.
 
 Could one compromised bot account publish a release of your package today?",#AI #Python #SupplyChainSecurity #RAG #DevSecOps
+582,AI Coding Tools Junior Hiring,"The junior developers weren't laid off. They were never hired.
+
+Researchers at MIT and Microsoft tracked 5,414 firms to see what GitHub Copilot did to hiring. The study is getting fresh attention this week.
+
+Their estimate: about 29% fewer technical hires per quarter among firms nudged into adopting it earlier.
+
+The drop was concentrated in junior coding roles. Departures and headcount showed no clear change in the first year.
+
+Read the fine print. It is a preprint, the 29% has wide error bars that include zero, and the data ends in June 2025.
+
+I still wouldn't dismiss it. A quiet hiring freeze never makes a layoff tracker.
+
+After 250+ AI systems shipped, my view is that production punishes what a demo hides: noisy inputs, no network, a model that is confidently wrong. Engineers learn to catch that by owning small pieces of real systems early.
+
+If you lead a team, give a junior one failure mode to own, with a senior reviewing the reasoning and not only the diff.
+
+If you are the junior, show how you tested the AI's code and where it broke.
+
+Skip the juniors now and you will be short of seniors later.
+
+Has your team hired a junior this year?",#AI #SoftwareEngineering #TechJobs #Hiring #Careers
