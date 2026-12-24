@@ -48,7 +48,9 @@ LinkedIn access tokens expire after 60 days. When one does, the poster fails wit
 python renew_linkedin_token.py
 ```
 
-It asks for your LinkedIn app's client secret, opens the LinkedIn sign-in in your browser, and saves the new token to the GitHub secret. Nothing to copy or paste. It needs Python 3.8+, the GitHub CLI signed in (`gh auth login`), and `http://localhost:8080/callback` listed under the LinkedIn app's **Auth → Authorized redirect URLs**. Add `--no-save` to get and test a token without updating GitHub.
+The first time, it asks for your LinkedIn app's client secret. It then opens the LinkedIn sign-in in your browser and saves the new token to the GitHub secret. After that first run the client secret is kept in Windows Credential Manager, so later renewals only need a click on LinkedIn (`--new-secret` asks for it again). It needs Python 3.8+, the GitHub CLI signed in (`gh auth login`), and `http://localhost:8080/callback` listed under the LinkedIn app's **Auth → Authorized redirect URLs**. Add `--no-save` to get and test a token without updating GitHub.
+
+**Automatic reminder (Windows):** `python renew_linkedin_token.py --install` adds a Scheduled Task, "LinkedIn token renewal". It checks the token's age every day at 10:00, or when the PC is next on. From 7 days before expiry it shows a popup: **Yes** opens LinkedIn and saves the new token, **No** asks again the next day. Run `--install` again if you move this folder.
 
 ## Manual Runs
 
