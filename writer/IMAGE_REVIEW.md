@@ -9,6 +9,8 @@ LinkedIn post, or send it back once.
    in round 1, `r2_*` in round 2. Look at each one properly, as an image.
 3. Throw out a picture if any of these is true:
    - A word is misspelled, cut off, doubled, or there is extra or garbled text.
+   - The joke or contradiction from the prompt didn't make it into the picture,
+     so it is only a nice photo with words on it.
    - It says something the post doesn't, or contradicts it. Check numbers,
      bar heights, rankings and who is winning.
    - Broken anatomy (hands, faces), melted or impossible objects that aren't

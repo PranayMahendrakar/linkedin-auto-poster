@@ -153,6 +153,10 @@ colour; then the text.
   words come out best. Numbers are fine if they are in the post.
 - One or two objects, lots of empty space, strong contrast, one accent colour.
 - No charts, graphs or tables: the model draws the proportions wrong.
+- The idea must work with things that are **there**. The model can't draw what is
+  missing: a ladder without its bottom rungs comes out as a whole ladder. Use
+  something present instead (a ladder far too short for the window, a chained
+  door, a tiny key next to a huge lock).
 - No negative prompts; describe what should be there.
 - People only from behind, from far away, or just a hand. Never a real person,
   a company logo or brand name, or anything that could pass for a real news
