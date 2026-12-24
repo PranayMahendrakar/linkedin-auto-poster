@@ -522,11 +522,14 @@ def load_progress():
 
 
 def save_progress(index):
+    # Keep the other keys: "posted" lists what post_next.py has already sent.
+    data = {}
+    if os.path.exists(PROGRESS_FILE):
+        with open(PROGRESS_FILE, "r") as f:
+            data = json.load(f)
+    data.update(next_index=index, last_posted_at=datetime.now().isoformat())
     with open(PROGRESS_FILE, "w") as f:
-        json.dump(
-            {"next_index": index, "last_posted_at": datetime.now().isoformat()},
-            f, indent=2,
-        )
+        json.dump(data, f, indent=2)
 
 
 # ============ MAIN ============

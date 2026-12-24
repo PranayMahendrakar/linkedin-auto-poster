@@ -40,7 +40,8 @@ ACCESS_TOKEN = os.environ.get("LINKEDIN_ACCESS_TOKEN", "").strip()
 CSV_FILE = "linkedin_posts.csv"
 PROGRESS_FILE = "post_progress.json"
 IMAGE_FILE = "output.png"
-THUMBNAIL_DIR = "images"   # images/<post_number>.svg, written by the LinkedIn writer
+THUMBNAIL_DIR = "images"   # images/<post_number>.jpg (Z-Image) or .svg, from the LinkedIn writer
+FRESH_FILE = "fresh.json"  # {post_number: written_at} for posts on current news, from the writer
 IST = timezone(timedelta(hours=5, minutes=30), "IST")
 
 POLLINATIONS_IMAGE = "https://image.pollinations.ai/prompt/"
@@ -570,19 +571,46 @@ def load_posts(csv_file):
     return posts
 
 
+def load_json(path):
+    if os.path.exists(path):
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return {}
+
+
 def load_progress():
-    if os.path.exists(PROGRESS_FILE):
-        with open(PROGRESS_FILE, "r") as f:
-            return json.load(f).get("next_index", 0)
-    return 0
+    """(next_index, posted): rows before next_index are done, and so are the numbers in posted."""
+    data = load_json(PROGRESS_FILE)
+    return data.get("next_index", 0), [str(n) for n in data.get("posted", [])]
 
 
-def save_progress(index):
+def choose_post(posts, next_index, posted, fresh):
+    """The post to publish now, or None.
+
+    Posts on current news (fresh.json) go first, in the order they were
+    written. The rest of the queue is only a backup for when the writer has
+    nothing new: posts with a Z-Image picture first, then the newest one that
+    has a thumbnail, then the newest of all.
+    """
+    waiting = [p for p in posts[next_index:] if p["number"] not in posted]
+
+    def has(post, ext):
+        return os.path.exists(os.path.join(THUMBNAIL_DIR, f"{post['number']}.{ext}"))
+
+    new = [p for p in waiting if p["number"] in fresh]
+    painted = [p for p in waiting if has(p, "jpg")]
+    drawn = [p for p in waiting if has(p, "svg")]
+    if new or painted:
+        return (new or painted)[0]
+    return (drawn or waiting or [None])[-1]
+
+
+def save_progress(index, posted):
     # IST with its offset, so post_schedule.py (and anyone reading the file)
     # knows which slot this post filled.
     posted_at = datetime.now(IST).isoformat(timespec="seconds")
     with open(PROGRESS_FILE, "w") as f:
-        json.dump({"next_index": index, "last_posted_at": posted_at}, f, indent=2)
+        json.dump({"next_index": index, "posted": posted, "last_posted_at": posted_at}, f, indent=2)
 
 
 # ============ MAIN ============
@@ -598,22 +626,31 @@ def post_next():
     total = len(posts)
     print(f"Loaded {total} posts from {CSV_FILE}")
 
-    current_index = load_progress()
-    print(f"Current progress: {current_index}/{total}")
+    next_index, posted = load_progress()
+    fresh = load_json(FRESH_FILE)
+    post = choose_post(posts, next_index, posted, fresh)
+    print(f"Waiting: {sum(p['number'] not in posted for p in posts[next_index:])} of {total}")
 
-    if current_index >= total:
+    if post is None:
         # Starting over would re-post old news. The writers refill the queue.
         print("::warning::Queue empty: every post in the CSV has been published. Nothing to post this run.")
         return
 
-    post = posts[current_index]
-    print(f"\nPreviewing #{post['number']} — {post['category']}")
+    kind = "fresh" if post["number"] in fresh else "from the backup queue"
+    print(f"\nPreviewing #{post['number']} — {post['category']} ({kind})")
     print(f"Post text preview: {post['text'][:100]}...")
 
     user_id = None
     asset_urn = None
     thumbnail = os.path.join(THUMBNAIL_DIR, f"{post['number']}.svg")
-    if post["number"] and os.path.exists(thumbnail):
+    picture = os.path.join(THUMBNAIL_DIR, f"{post['number']}.jpg")
+    if post["number"] and os.path.exists(picture):
+        print(f"\n[Z-Image] Using {picture} ({os.path.getsize(picture)} bytes)")
+        if not POST_TO_LINKEDIN:
+            print("SAFE MODE: not posting.")
+            return
+        user_id, asset_urn = upload_image(picture)
+    elif post["number"] and os.path.exists(thumbnail):
         print(f"\n[Thumbnail] Using {thumbnail}")
         image_ok = render_thumbnail(thumbnail, IMAGE_FILE)
         if not POST_TO_LINKEDIN:
@@ -633,9 +670,9 @@ def post_next():
             return
     else:
         try:
-            seed = int(post["number"]) if post["number"] else current_index
+            seed = int(post["number"]) if post["number"] else next_index
         except ValueError:
-            seed = current_index
+            seed = next_index
 
         # Pick style deterministically based on post number
         style_key = pick_style(seed)
@@ -678,17 +715,17 @@ def post_next():
 
     if status == 201:
         print(f"\nSUCCESS! Post ID: {response.get('id')}")
-        current_index += 1
-        save_progress(current_index)
-        print(f"Progress updated: {current_index}/{total}")
+        posted.append(post["number"])
+        save_progress(next_index, posted)
+        print(f"Progress updated: #{post['number']} posted")
     elif status == 401:
         exit_token_rejected()
     else:
         print(f"\nFAILED! Status {status}: {response}")
         exit(1)
 
-    if current_index < total:
-        next_post = posts[current_index]
+    next_post = choose_post(posts, next_index, posted, fresh)
+    if next_post:
         print(f"\nNext up: #{next_post['number']} — {next_post['category']}")
     else:
         print("\nAll posts completed!")

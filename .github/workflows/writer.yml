@@ -1,13 +1,18 @@
 name: LinkedIn Writer
 
-# Writes one LinkedIn post plus a thumbnail per run, three runs a day, and adds
-# it to linkedin_posts.csv. The site's daily writer adds one more, so the queue
-# gains about two posts a day while the poster uses two. Writing stops while
-# MAX_BUFFER posts are waiting, so news posts never sit for weeks.
+# Writes one LinkedIn post on what is trending now, and its picture, whenever
+# fewer than FRESH_TARGET fresh posts are waiting. The poster uses two a day.
 #
-# Secret required (Settings -> Secrets and variables -> Actions):
+#   1. Claude finds the topic, writes the post and a picture prompt
+#   2. Z-Image on Pranay's own server (api.sonytech.si) paints three versions
+#   3. Claude looks at them and picks one, or asks for one more round
+#   4. The post joins the front of the queue
+# If the picture server is off, the post keeps the SVG thumbnail Claude drew.
+#
+# Secrets required (Settings -> Secrets and variables -> Actions):
 #   CLAUDE_CODE_OAUTH_TOKEN  from `claude setup-token` - uses the Claude
 #                            subscription, so there is no per-token API bill
+#   ZIMAGE_API_KEY           key for api.sonytech.si (starts with psk_)
 
 on:
   schedule:
@@ -31,12 +36,12 @@ permissions:
   contents: write
 
 env:
-  MAX_BUFFER: 30   # about 15 days of posts at two a day
+  FRESH_TARGET: 2   # one day of posts, so they are still news when they go out
 
 jobs:
   write:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
 
     steps:
       - name: Check out the queue
@@ -100,7 +105,7 @@ jobs:
           rc=0
           # One line on purpose: a wrapped string would carry this file's
           # indentation into the prompt.
-          claude -p "Follow the instructions in LINKEDIN_RUN.md exactly. You are running unattended on Ubuntu. Read out/context.md first, then write out/post.json and out/thumbnail.svg as the brief describes. Never send a push notification." \
+          claude -p "Follow the instructions in LINKEDIN_RUN.md exactly. You are running unattended on Ubuntu. Read out/context.md first, then write out/post.json, out/image.json and out/thumbnail.svg as the brief describes. Never send a push notification." \
             --permission-mode acceptEdits \
             --allowedTools "Read,Write,Edit,WebSearch,WebFetch,Bash(rsvg-convert:*)" \
             2>&1 | tee out/claude-output.txt || rc=$?
@@ -111,6 +116,44 @@ jobs:
             exit 1
           fi
           [ "$rc" = 0 ] || echo "::warning::claude exited $rc but wrote out/post.json"
+
+      # Only the two "Paint" steps get the picture server's key. Claude reads
+      # web pages, so its steps never see it.
+      - name: Paint the picture
+        id: paint1
+        if: steps.queue.outputs.skip != 'true'
+        env:
+          ZIMAGE_API_KEY: ${{ secrets.ZIMAGE_API_KEY }}
+        run: python writer/zimage.py --round 1
+
+      - name: Look at the pictures and pick one
+        id: review1
+        if: steps.paint1.outputs.made > 0
+        continue-on-error: true
+        working-directory: writer
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          claude -p "Follow the instructions in IMAGE_REVIEW.md exactly. This is round 1. You are running unattended." \
+            --permission-mode acceptEdits --allowedTools "Read,Write,Edit" 2>&1 | tee out/review1.txt
+          python -c "import json; print('again=' + str(json.load(open('out/choice.json')).get('pick') is None).lower())" >> "$GITHUB_OUTPUT"
+
+      - name: Paint it again
+        id: paint2
+        if: steps.review1.outputs.again == 'true'
+        env:
+          ZIMAGE_API_KEY: ${{ secrets.ZIMAGE_API_KEY }}
+        run: python writer/zimage.py --round 2
+
+      - name: Look at the second round
+        if: steps.paint2.outputs.made > 0
+        continue-on-error: true
+        working-directory: writer
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          claude -p "Follow the instructions in IMAGE_REVIEW.md exactly. This is round 2, the last one. You are running unattended." \
+            --permission-mode acceptEdits --allowedTools "Read,Write,Edit" 2>&1 | tee out/review2.txt
 
       - name: Add it to the queue
         if: steps.queue.outputs.skip != 'true'

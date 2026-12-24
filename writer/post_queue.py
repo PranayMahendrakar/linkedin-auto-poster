@@ -6,12 +6,15 @@ Queue helper for the LinkedIn writer (.github/workflows/writer.yml).
 
 prepare  Reads linkedin_posts.csv and post_progress.json, writes
          writer/out/context.md for Claude, copies the newest thumbnails to
-         writer/out/examples/, and sets the step outputs `buffer` (posts
-         waiting) and `skip` (true once MAX_BUFFER are waiting).
+         writer/out/examples/, and sets the step output `skip` (true once
+         FRESH_TARGET posts on current news are waiting). The older posts in
+         the queue don't count: the poster only uses them as a backup.
 
-append   Checks writer/out/post.json and the thumbnails, appends the post to
-         linkedin_posts.csv with the next post_number, copies its thumbnail to
-         images/<post_number>.svg, then commits and pushes. The site's daily
+append   Checks writer/out/post.json and its image, appends the post to
+         linkedin_posts.csv with the next post_number, copies the Z-Image
+         picture Claude picked to images/<post_number>.jpg (and the SVG
+         thumbnail to .svg, the backup), adds the number to fresh.json so the
+         poster takes it first, then commits and pushes. The site's daily
          writer and the poster push to this repo too, so a rejected push starts
          again from the latest remote state instead of merging.
          --dry-run does everything except the push (it still checks the push
@@ -38,10 +41,10 @@ OUT = ROOT / "writer" / "out"
 CSV_FILE = ROOT / "linkedin_posts.csv"
 PROGRESS_FILE = ROOT / "post_progress.json"
 IMAGES = ROOT / "images"
+FRESH_FILE = ROOT / "fresh.json"   # {post_number: written_at}
 
-MAX_BUFFER = int(os.environ.get("MAX_BUFFER", "30"))
+FRESH_TARGET = int(os.environ.get("FRESH_TARGET", "2"))   # the next two slots
 RECENT = 30              # recent topics shown to Claude, and checked for repeats
-BACKFILL = 2             # queued posts per run that get a missing thumbnail
 EXAMPLES = 3             # newest thumbnails shown to Claude as the house style
 MAX_SVG_BYTES = 30_000
 PUSH_ATTEMPTS = 4
@@ -70,10 +73,16 @@ def read_posts():
         return reader.fieldnames, list(reader)
 
 
-def next_index():
-    if PROGRESS_FILE.exists():
-        return json.loads(PROGRESS_FILE.read_text(encoding="utf-8")).get("next_index", 0)
-    return 0
+def load_json(path):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def fresh_waiting(rows):
+    """Posts on current news that haven't gone out yet."""
+    progress, fresh = load_json(PROGRESS_FILE), load_json(FRESH_FILE)
+    posted = {str(n) for n in progress.get("posted", [])}
+    return [r for r in rows[progress.get("next_index", 0):]
+            if r["post_number"].strip() in fresh and r["post_number"].strip() not in posted]
 
 
 def first_line(text):
@@ -93,18 +102,13 @@ def prepare():
     OUT.mkdir(parents=True)
 
     _, rows = read_posts()
-    done = min(next_index(), len(rows))
-    waiting = rows[done:]
-    skip = len(waiting) >= MAX_BUFFER
-    set_output(buffer=len(waiting), skip=str(skip).lower())
-    print(f"Queue: {len(rows)} posts, {done} published, {len(waiting)} waiting (cap {MAX_BUFFER}).")
+    waiting = fresh_waiting(rows)
+    skip = len(waiting) >= FRESH_TARGET
+    set_output(skip=str(skip).lower())
+    print(f"Fresh posts waiting: {len(waiting)} (target {FRESH_TARGET}).")
     if skip:
-        print("Queue is full. Nothing to write this run.")
+        print("The next slots are covered. Nothing to write this run.")
         return
-
-    need_thumb = [r for r in waiting
-                  if r["post_number"].strip()
-                  and not (IMAGES / f"{r['post_number'].strip()}.svg").exists()][:BACKFILL]
 
     now = datetime.now(IST)
     lines = [
@@ -112,22 +116,15 @@ def prepare():
         "",
         f"- Date: {now:%A %d %B %Y}, {now:%H:%M} IST",
         f"- Slot: {os.environ.get('SLOT') or 'any current AI news'}",
-        f"- Queue: {len(waiting)} posts waiting, so this one goes live in about "
-        f"{len(waiting) // 2 + 1} day(s).",
+        f"- {len(waiting)} fresh post(s) ahead of this one, so it goes live within a day.",
         "",
         "## Topics already in the queue or posted recently (newest last)",
         "",
     ]
     lines += [f"- #{r['post_number']} {r['category']}: {first_line(r['post_text'])}"
               for r in rows[-RECENT:]]
-    lines += ["", "## Needs a thumbnail", ""]
-    for r in need_thumb:
-        lines += [f"### Post {r['post_number'].strip()}: {r['category']}", "",
-                  r["post_text"].strip(), ""]
-    if not need_thumb:
-        lines.append("None.")
     (OUT / "context.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"Wrote writer/out/context.md ({len(need_thumb)} thumbnail(s) to backfill).")
+    print("Wrote writer/out/context.md.")
 
     # The newest thumbnails, as house-style examples for this run.
     examples = sorted((p for p in IMAGES.glob("*.svg") if p.stem.isdigit()),
@@ -202,6 +199,23 @@ def thumbnail_ok(path):
     return True
 
 
+def chosen_picture():
+    """The Z-Image picture Claude approved, or None (the SVG is used instead)."""
+    try:
+        pick = json.loads((OUT / "choice.json").read_text(encoding="utf-8")).get("pick")
+    except (OSError, ValueError, AttributeError):
+        pick = None
+    if not isinstance(pick, str) or not re.fullmatch(r"r[12]_[1-9]\.jpg", pick):
+        print("WARNING: no Z-Image picture was approved; using the SVG thumbnail.")
+        return None
+    path = OUT / "candidates" / pick
+    if not path.exists() or path.read_bytes()[:3] != b"\xff\xd8\xff" or path.stat().st_size > 5_000_000:
+        print(f"WARNING: {pick} is missing or not a usable JPEG; using the SVG thumbnail.")
+        return None
+    print(f"Picture {pick} OK ({path.stat().st_size} bytes)")
+    return path
+
+
 def load_post():
     path = OUT / "post.json"
     if not path.exists():
@@ -254,15 +268,11 @@ def append_row(fields, row):
 
 def append(dry_run):
     topic, text, hashtags = load_post()
+    picture = chosen_picture()
     thumb = OUT / "thumbnail.svg"
-    if not thumb.exists():
-        print("WARNING: no thumbnail.svg written; the post will go out text-only.")
     use_thumb = thumb.exists() and thumbnail_ok(thumb)
-    backfill = {}
-    for path in sorted(OUT.glob("thumb_*.svg")):
-        number = path.stem.split("_", 1)[1]
-        if number.isdigit() and thumbnail_ok(path):
-            backfill[number] = path
+    if not picture and not use_thumb:
+        fail("no usable image, neither a Z-Image picture nor the SVG thumbnail")
 
     branch = os.environ.get("GITHUB_REF_NAME") or git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
     for attempt in range(1, PUSH_ATTEMPTS + 1):
@@ -282,17 +292,18 @@ def append(dry_run):
         if use_thumb:
             shutil.copyfile(thumb, IMAGES / f"{number}.svg")
             changed.append(f"images/{number}.svg")
-        queued = {r["post_number"].strip() for r in rows}
-        filled = []
-        for n, path in backfill.items():
-            if n in queued and not (IMAGES / f"{n}.svg").exists():
-                shutil.copyfile(path, IMAGES / f"{n}.svg")
-                changed.append(f"images/{n}.svg")
-                filled.append(f"#{n}")
+        if picture:
+            shutil.copyfile(picture, IMAGES / f"{number}.jpg")
+            changed.append(f"images/{number}.jpg")
+
+        # Only posts still waiting need to be listed.
+        keep = {r["post_number"].strip() for r in fresh_waiting(rows)}
+        fresh = {n: t for n, t in load_json(FRESH_FILE).items() if n in keep}
+        fresh[str(number)] = datetime.now(IST).isoformat(timespec="seconds")
+        FRESH_FILE.write_text(json.dumps(fresh, indent=2) + "\n", encoding="utf-8")
+        changed.append("fresh.json")
 
         message = f"Add #{number}: {topic}"
-        if filled:
-            message += f" (+ thumbnails for {', '.join(filled)})"
         git("add", *changed)
         git("commit", "--quiet", "-m", message)
 
