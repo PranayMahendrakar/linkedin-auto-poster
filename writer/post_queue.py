@@ -117,6 +117,9 @@ def prepare():
         f"- Date: {now:%A %d %B %Y}, {now:%H:%M} IST",
         f"- Slot: {os.environ.get('SLOT') or 'any current AI news'}",
         f"- {len(waiting)} fresh post(s) ahead of this one, so it goes live within a day.",
+        *(f"- Going out just before this one: \"{r['category']}\". Pick a clearly different subject, "
+          "even if that means leaving the slot above: two posts on the same theme in a row look repetitive."
+          for r in waiting),
         "",
         "## Topics already in the queue or posted recently (newest last)",
         "",
