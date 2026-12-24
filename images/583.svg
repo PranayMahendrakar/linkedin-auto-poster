@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<defs><radialGradient id="g"><stop offset="0" stop-color="#F43F5E" stop-opacity="0.28"/><stop offset="1" stop-color="#F43F5E" stop-opacity="0"/></radialGradient></defs>
+<rect width="1080" height="1080" fill="#0B1220"/>
+<circle cx="790" cy="720" r="290" fill="url(#g)"/>
+<g font-family="Inter, DejaVu Sans, sans-serif">
+<rect x="80" y="66" width="390" height="52" rx="26" fill="none" stroke="#F43F5E" stroke-width="2"/>
+<text x="106" y="101" font-size="25" font-weight="700" letter-spacing="3" fill="#F43F5E">SMART GLASSES BAN</text>
+<g font-size="100" font-weight="800" fill="#F5F7FA">
+<text x="80" y="260">Looks like</text><text x="80" y="370">glasses.</text>
+<text x="80" y="480" fill="#F43F5E">Films like</text><text x="80" y="590" fill="#F43F5E">a camera.</text>
+</g>
+<g font-size="36" fill="#94A3B8">
+<text x="80" y="700">A Dutch court told</text><text x="80" y="750">Meta to stop sales.</text>
+<text x="80" y="830" font-weight="700" fill="#F5F7FA">Bystanders never agreed.</text>
+</g>
+<g fill="none" stroke="#F5F7FA" stroke-width="10">
+<rect x="640" y="680" width="150" height="105" rx="40"/><rect x="840" y="680" width="150" height="105" rx="40"/><path d="M790 715 Q815 695 840 715"/>
+</g>
+<circle cx="957" cy="708" r="11" fill="#F43F5E"/>
+<rect x="80" y="944" width="64" height="6" fill="#F43F5E"/>
+<text x="80" y="1000" font-size="26" letter-spacing="3" fill="#94A3B8">PRANAY MAHENDRAKAR</text>
+</g>
+</svg>

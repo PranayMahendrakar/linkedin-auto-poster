@@ -10366,3 +10366,20 @@ If you are the junior, show how you tested the AI's code and where it broke.
 Skip the juniors now and you will be short of seniors later.
 
 Has your team hired a junior this year?",#AI #SoftwareEngineering #TechJobs #Hiring #Careers
+583,Meta Smart Glasses Ban,"A Dutch court just told Meta to stop selling its smart glasses.
+
+The Amsterdam ruling is interim, and Meta says it will appeal. But the reasoning should worry anyone building AI hardware.
+
+The court found the discreet design and an ineffective recording light make covert filming easier. It rejected the argument that misuse is only the user's problem.
+
+It also barred Meta from training AI on recordings of people living in the Netherlands.
+
+I have shipped systems that see and listen, from real-time threat detection to an offline multilingual avatar. The questions to settle before any model choice: who is being captured, where does it go, and can they tell?
+
+The wearer agreed to the terms. The person across the café table did not.
+
+Running models on-device helps control where data goes. It does nothing for someone who never knew the camera was on.
+
+My view: bystander awareness is a product requirement. If your safeguard is a tiny light and a policy page, you have not designed one.
+
+Builders: what would a recording signal look like if it actually had to work?",#AI #SmartGlasses #Privacy #OnDeviceAI #ComputerVision
