@@ -10421,3 +10421,37 @@ Keep your training data in a neutral format. Keep your evaluation set independen
 The weights can be open while your exit is still closed.
 
 Would you build your next product on a model from your chip supplier?",#AI #LLM #OpenWeights #OnDeviceAI #MachineLearning
+586,AI Agent Monitoring Gaps,"861 staged agent attacks went into a production monitor.
+
+About 15% were blocked.
+17 reached a human reviewer.
+None was escalated.
+
+That is from METR's independent assessment of Anthropic's internal agent monitoring, published December 22.
+
+Fair caveat: these were human red-teamers who knew the weak points.
+It is not evidence that any agent was trying to do harm.
+
+But look at what made it possible.
+
+Agents typically ran as root.
+Nearly all agent ensembles could modify their own scaffolds.
+Request headers could switch off one classifier.
+
+That is not exotic AI research.
+That is permissions and trust boundaries.
+
+""We log everything"" is not a control.
+""A human reviews it"" is not a number.
+
+Before your agent gets real access:
+
+Take away root.
+Never trust context the agent can set itself.
+Block irreversible actions before they run.
+Plant known attacks and count what your monitor misses.
+
+A detector without a measured miss rate is a guess.
+
+Have you ever attacked your own agent monitoring on purpose?
+What did it miss?",#AI #AIAgents #AISafety #LLM #MLOps

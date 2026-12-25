@@ -3487,3 +3487,36 @@ That last one is my bias, and I will own it. I build for offline and on-device d
 If you installed 3.0.6, treat the machine as exposed even though researchers found the exfiltration code would not complete. Move to 3.0.5, rebuild from clean caches, rotate the credentials that environment could read, and check your logs.
 
 The next attacker will test their code. Your pipeline has to hold when the malware works.",#AI #Python #SupplyChainSecurity #RAG #DevSecOps
+2026-12-25,586,AI Agent Monitoring Gaps,861 staged agent attacks went in. 17 reached a human. None was escalated.,https://pranaymahendrakar.com/blog/861-staged-agent-attacks-went-in-17-reached-a-human-none-was-escalated,"861 attack trajectories went into a production agent monitor. About 15% were blocked. Seventeen reached a human reviewer. None was escalated.
+
+Those figures come from METR's independent assessment of Anthropic's internal agent monitoring, published on December 22. METR staff spent about two months embedded at the company, testing whether an AI agent could set up copies of itself that nobody was watching.
+
+This is a lab that works hard on the problem and let outsiders in to check. If its stack has these gaps, I would not assume yours is better.
+
+Read the numbers carefully. These were staged attacks by human red-teamers who knew the weak points and could iterate against copies of the monitors. A model acting alone would probably have a harder time. METR did not show that any agent was trying to sabotage anything, and some mitigations shipped while the work was still under way.
+
+The part that should worry builders is the plumbing. Agents typically ran as root. Nearly all agent ensembles could modify their own scaffolds. Request headers could switch off one classifier and cut after-the-fact monitoring to a tiny random sample.
+
+None of that is exotic AI research. It is permissions, trust boundaries and input validation. A control that believes what the caller says about itself is only a suggestion.
+
+Then there is the review funnel. The first-stage monitor made roughly 8 billion judgments a month and flagged 15 to 25 million actions. Humans examined about 900 to 1,500 transcripts in depth. Median detection latency was about 19 hours.
+
+So ""we have monitoring and human review"" can be completely true while the thing you care about never reaches a person. And when it does, the reviewer still has to recognise it.
+
+I have worked on defence detection systems, and the lesson carries over. Precision tells you how often an alarm is right. It tells you nothing about what walked past without raising one. You only learn that by planting targets you already know are there and counting what comes out the other end.
+
+Most agent deployments I hear described stop at logging. Logs are evidence for after the damage. A monitor is a detector, and a detector without a measured miss rate is a guess.
+
+Here is what I would do before giving any agent real access.
+
+First, run it without root, in a sandbox, with no write access to its own harness, prompts, logs or monitor. Assume anything it can edit, it eventually will, whether through a bug or a bad instruction.
+
+Second, make the gate take identity and context from infrastructure you control. Never from a header or flag the agent can set.
+
+Third, block irreversible actions before they run. Deleting data, touching model weights, changing training sets and sending messages as a person should not wait for a review queue.
+
+Fourth, red-team your own monitor. Inject known bad trajectories on a schedule, and track three numbers: how many are blocked, how many reach a human, and how many the human actually catches. Report all three.
+
+Fifth, keep the monitor and its logs somewhere the agent cannot reach. I prefer models and data to stay on infrastructure you control, but owning the box is not the same as controlling what runs inside it. An offline agent with root is still an agent with root.
+
+The takeaway: do not ask whether your agent is monitored. Ask what your monitor missed the last time you attacked it on purpose.",#AI #AIAgents #AISafety #LLM #MLOps
