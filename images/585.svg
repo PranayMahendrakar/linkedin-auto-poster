@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<defs><radialGradient id="g"><stop offset="0" stop-color="#F59E0B" stop-opacity="0.22"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0"/></radialGradient></defs>
+<rect width="1080" height="1080" fill="#0B1220"/>
+<circle cx="820" cy="760" r="260" fill="url(#g)"/>
+<g font-family="Inter, DejaVu Sans, sans-serif">
+<rect x="80" y="66" width="410" height="54" rx="27" fill="none" stroke="#F59E0B" stroke-width="2"/>
+<text x="108" y="101" font-size="25" font-weight="700" letter-spacing="3" fill="#F59E0B">NVIDIA AND MODELS</text>
+<g font-size="100" font-weight="800" fill="#F5F7FA">
+<text x="80" y="270">Sells the chips.</text>
+<text x="80" y="390" fill="#F59E0B">Wants the</text>
+<text x="80" y="505" fill="#F59E0B">model too.</text>
+</g>
+<g font-size="38" fill="#94A3B8">
+<text x="80" y="640">Open weights help.</text>
+<text x="80" y="696">Lock-in still counts.</text>
+<text x="80" y="768" font-weight="700" fill="#F5F7FA">Own your exit.</text>
+</g>
+<g fill="none" stroke="#F59E0B" stroke-width="8" stroke-linecap="round">
+<rect x="700" y="660" width="240" height="240" rx="24"/>
+<path d="M750 660v-40M820 660v-40M890 660v-40M750 940v-40M820 940v-40M890 940v-40M700 710h-40M700 780h-40M700 850h-40M980 710h-40M980 780h-40M980 850h-40"/>
+<path d="M765 735L875 735L820 835Z" stroke-width="5"/>
+</g>
+<g fill="#F5F7FA"><circle cx="765" cy="735" r="18"/><circle cx="875" cy="735" r="18"/><circle cx="820" cy="835" r="18"/></g>
+<rect x="80" y="944" width="64" height="6" fill="#F59E0B"/>
+<text x="80" y="1000" font-size="26" letter-spacing="3" fill="#94A3B8">PRANAY MAHENDRAKAR</text>
+</g>
+</svg>

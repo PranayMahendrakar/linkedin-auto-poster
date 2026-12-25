@@ -10404,3 +10404,20 @@ So take stock this week. Which system would break, or stall, if your team disapp
 If the answer is ""none"", fix that first.
 
 How is your team reading this: noise, or an early warning?",#AI #AIJobs #SoftwareEngineering #GCC #Careers
+585,Nvidia Frontier Model Push,"The company selling your GPUs now wants to build your base model too.
+
+On the No Priors podcast this week, Jensen Huang said Nvidia is going to be a frontier AI model company.
+
+The nuance matters. He said its language model doesn't need to be a frontier general-purpose model. The plan is a strong core that others fine-tune for their own domain, alongside model families for physical AI, robotics, driving and biology.
+
+For engineers, more serious open models are good news. I built an offline multilingual avatar for Mercedes-Benz Germany, and offline work leaves you no cloud API to fall back on. What you can download and run is what you have.
+
+But free weights from a chip seller are not charity. The better a model runs on one vendor's stack, the harder that stack is to leave.
+
+My view: use the open model, but own everything around it.
+
+Keep your training data in a neutral format. Keep your evaluation set independent of any vendor. Test one fallback model on different hardware before you need it.
+
+The weights can be open while your exit is still closed.
+
+Would you build your next product on a model from your chip supplier?",#AI #LLM #OpenWeights #OnDeviceAI #MachineLearning
