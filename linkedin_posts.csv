@@ -10455,3 +10455,26 @@ A detector without a measured miss rate is a guess.
 
 Have you ever attacked your own agent monitoring on purpose?
 What did it miss?",#AI #AIAgents #AISafety #LLM #MLOps
+587,Agentic AI Job Ads,"In January, 1 in 20 software job ads named agentic AI. By November, it was 1 in 8.
+
+That is Indeed data for the US and UK, reported by the Financial Times: about 5% of postings, up to about 12.5%.
+
+A caution before you rewrite your CV. A keyword in a job ad is not a job description. Some teams mean ""build and run agents"". Others may just mean ""we use a coding assistant"".
+
+My opinion: the skill worth proving is not getting an agent to do something. It is knowing when it did it wrong.
+
+I have shipped an AI avatar that had to work offline, in multiple languages. Production work like that teaches you to ask what happens on failure long before you admire the demo.
+
+So put evidence in your portfolio:
+
+An eval set with the cases your agent fails.
+
+Limits on what tools it can touch.
+
+Logs that show why it took each action.
+
+A fallback for when the model is wrong or unavailable.
+
+One small project with all four says more than ""agentic AI"" in your headline.
+
+Hiring managers: when your ad says ""agentic"", what do you actually test for?",#AI #AIAgents #SoftwareEngineering #AIJobs #LLM
