@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<defs><radialGradient id="g"><stop offset="0" stop-color="#F59E0B" stop-opacity="0.22"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0"/></radialGradient></defs>
+<rect width="1080" height="1080" fill="#0B1220"/>
+<circle cx="850" cy="300" r="380" fill="url(#g)"/>
+<g font-family="Inter, DejaVu Sans, sans-serif">
+<rect x="80" y="68" width="345" height="50" rx="25" fill="none" stroke="#F59E0B" stroke-width="2"/>
+<text x="104" y="102" font-size="25" font-weight="700" letter-spacing="3" fill="#F59E0B">AI MEMORY MARKET</text>
+<text x="80" y="290" font-size="112" font-weight="800" fill="#F5F7FA">Locked in?</text>
+<text x="80" y="420" font-size="112" font-weight="800" fill="#F59E0B">Not so fast.</text>
+<g fill="none" stroke="#F59E0B" stroke-width="5">
+<rect x="80" y="490" width="920" height="120" rx="10"/>
+<path d="M120 610v30M160 610v30M200 610v30M240 610v30M280 610v30M320 610v30M360 610v30M400 610v30M440 610v30M520 610v30M560 610v30M600 610v30M640 610v30M680 610v30M720 610v30M760 610v30M800 610v30M840 610v30M880 610v30M920 610v30M960 610v30"/>
+</g>
+<g fill="#1E293B"><rect x="120" y="520" width="130" height="60"/><rect x="290" y="520" width="130" height="60"/><rect x="460" y="520" width="130" height="60"/><rect x="630" y="520" width="130" height="60"/><rect x="800" y="520" width="160" height="60"/></g>
+<text x="80" y="730" font-size="38" fill="#94A3B8">Reported: China’s cloud giants</text>
+<text x="80" y="782" font-size="38" fill="#94A3B8">want to buy less memory.</text>
+<text x="80" y="852" font-size="40" font-weight="700" fill="#F5F7FA">Engineer to need less, too.</text>
+<rect x="80" y="944" width="64" height="6" fill="#F59E0B"/>
+<text x="80" y="1000" font-size="26" letter-spacing="3" fill="#94A3B8">PRANAY MAHENDRAKAR</text>
+</g>
+</svg>

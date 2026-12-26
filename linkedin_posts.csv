@@ -10528,3 +10528,18 @@ I've shipped an offline multilingual avatar. Running offline means owning more o
 My view: treat model behaviour like any other dependency. Keep a test set of the real tasks your team needs, run it on every new release, count refusals as failures, and have a second model wired in before you need it.
 
 Where should a model vendor's right to say no end?",#AI #LLM #MachineLearning #AIEngineering #OnDeviceAI
+590,AI Memory Contract Reversal,"In October they wanted AI memory locked in for years. By December, they wanted less.
+
+In late October, Chinese cloud giants were reportedly seeking server memory supply deals, some running to 2035.
+
+This month, The Information reported that Alibaba, ByteDance and Tencent are trying to buy less from Samsung and SK hynix than they had agreed. None of the companies has confirmed it.
+
+The spot market moved too. A 32GB DDR5 server module fell about 37% between early October and early December, on TrendForce data.
+
+But don't call the shortage over. TrendForce still expects server DRAM contract prices to rise slightly in Q1 2027. And that module still costs over three times what it did a year earlier.
+
+The lesson I take from building offline AI: memory is a design constraint, not something procurement fixes later. When the model has to run on the hardware in front of you, every gigabyte gets decided early.
+
+My opinion: the safest hedge against memory prices is not a better forecast. It is a system that needs less memory: quantized weights, tighter context, and smaller models wherever they pass your evals.
+
+Is your team planning around cheaper memory in 2027, or engineering to need less of it?",#AI #AIInfrastructure #Semiconductors #LLM #OnDeviceAI
