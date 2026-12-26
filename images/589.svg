@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<rect width="1080" height="1080" fill="#0B1220"/>
+<rect x="80" y="62" width="420" height="56" rx="28" fill="none" stroke="#F43F5E" stroke-width="3"/>
+<text x="110" y="99" font-family="Inter, DejaVu Sans, sans-serif" font-size="25" font-weight="700" letter-spacing="3" fill="#F5F7FA">AI CODING TOOLS</text>
+<g font-family="Inter, DejaVu Sans, sans-serif" font-size="124" font-weight="800">
+<text x="80" y="290" fill="#F5F7FA">Your tool.</text>
+<text x="80" y="430" fill="#F43F5E">Their rules.</text>
+</g>
+<g font-family="Inter, DejaVu Sans, sans-serif" font-size="38">
+<text x="80" y="560" fill="#94A3B8">Claude now blocks help with</text>
+<text x="80" y="614" fill="#94A3B8">LLM pretraining research.</text>
+<text x="80" y="690" font-weight="700" fill="#F5F7FA">Test refusals before you depend.</text>
+</g>
+<path d="M812 838 V802 a48 48 0 0 1 96 0 V838" fill="none" stroke="#F43F5E" stroke-width="18"/>
+<rect x="780" y="836" width="160" height="128" rx="18" fill="#F43F5E"/>
+<circle cx="860" cy="888" r="17" fill="#0B1220"/>
+<rect x="852" y="894" width="16" height="38" fill="#0B1220"/>
+<rect x="80" y="944" width="64" height="6" fill="#F43F5E"/>
+<text x="80" y="1000" font-family="Inter, DejaVu Sans, sans-serif" font-size="26" letter-spacing="3" fill="#94A3B8">PRANAY MAHENDRAKAR</text>
+</svg>

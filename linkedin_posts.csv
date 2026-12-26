@@ -10513,3 +10513,18 @@ Comments are open until January 31, 2027.
 The permission layer is the product.
 
 Which of these safeguards would your agent fail today?",#AIAgents #AIGovernance #IndiaAI #LLM #AIEngineering
+589,Claude Pretraining Research Block,"Your coding assistant now has a list of engineering work it won't help you with.
+
+Anthropic's new safeguard blocks Claude from helping with LLM pretraining research: training data, tokenizers, architectures, optimizers and scaling, at any model size.
+
+Routine coding and ML like fraud detection aren't the target. Blocked requests drop to an older Claude model. Anthropic's own internal research models are exempt, and it admits there will be false positives.
+
+The company's case is safety: AI that speeds up AI could outrun human control. That concern deserves a serious hearing.
+
+But the backlash points to something every engineer should notice. A vendor can change what your tool is allowed to do, and your roadmap inherits the decision.
+
+I've shipped an offline multilingual avatar. Running offline means owning more of the work, but nobody changes your model's behaviour from the outside mid-project.
+
+My view: treat model behaviour like any other dependency. Keep a test set of the real tasks your team needs, run it on every new release, count refusals as failures, and have a second model wired in before you need it.
+
+Where should a model vendor's right to say no end?",#AI #LLM #MachineLearning #AIEngineering #OnDeviceAI
