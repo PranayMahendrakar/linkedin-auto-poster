@@ -10478,3 +10478,38 @@ A fallback for when the model is wrong or unavailable.
 One small project with all four says more than ""agentic AI"" in your headline.
 
 Hiring managers: when your ad says ""agentic"", what do you actually test for?",#AI #AIAgents #SoftwareEngineering #AIJobs #LLM
+588,India AI Agent Safeguards,"India's new AI consultation paper has a list every agent builder should read.
+
+Forget the ""do we need an AI law?"" argument for a minute.
+
+MeitY is exploring safeguards for AI agents: verifiable identity, revocable permissions, action logs, human confirmation and a way to switch them off.
+
+None of this is final.
+
+All of it is good engineering today.
+
+Now look at your own agent.
+
+Is it running on a developer's API key?
+
+Can it call every tool on every step?
+
+Is your ""audit log"" really just a chat transcript?
+
+A system prompt saying ""ask before paying"" is a request.
+
+A gateway that blocks the payment without approval is a control.
+
+I'm a strong believer in on-device and offline AI.
+
+But running locally does not make an agent safe.
+
+It still needs scoped access, logs and a kill switch that works without a network.
+
+That last point is worth telling the ministry.
+
+Comments are open until January 31, 2027.
+
+The permission layer is the product.
+
+Which of these safeguards would your agent fail today?",#AIAgents #AIGovernance #IndiaAI #LLM #AIEngineering

@@ -3520,3 +3520,38 @@ Fourth, red-team your own monitor. Inject known bad trajectories on a schedule, 
 Fifth, keep the monitor and its logs somewhere the agent cannot reach. I prefer models and data to stay on infrastructure you control, but owning the box is not the same as controlling what runs inside it. An offline agent with root is still an agent with root.
 
 The takeaway: do not ask whether your agent is monitored. Ask what your monitor missed the last time you attacked it on purpose.",#AI #AIAgents #AISafety #LLM #MLOps
+2026-12-26,588,India AI Agent Safeguards,India's AI consultation reads like a design review most agent demos would fail,https://pranaymahendrakar.com/blog/indias-ai-consultation-reads-like-a-design-review-most-agent-demos-wou,"On Thursday, India's IT ministry, MeitY, put out a consultation paper on how to regulate AI. It asks 26 questions, takes comments until January 31, 2027, and is explicit that nothing in it is a final government decision.
+
+The headline debate will be whether India needs a dedicated AI law. I would spend your attention somewhere else: the safeguards it explores for AI agents.
+
+The ideas include a verifiable identity for agents, restricted and revocable permissions, authentication, logs of what the agent did, human confirmation in some cases, and the ability to suspend or switch an agent off.
+
+Read that list again as an engineer. It does not read like law to me. It reads like a design review.
+
+And it is a design review most agent demos would fail. The typical prototype runs on one long-lived API key, inherited from whoever built it. Every tool is available on every step. The ""log"" is a chat transcript. The off switch is killing the process and hoping nothing was half done.
+
+That is fine for a weekend. It is not fine for something that can move money, share personal data or give consent on a user's behalf, which are exactly the kinds of actions the paper is worried about.
+
+So here is how I would build it now, whatever the final rules say.
+
+Give each agent its own identity. Not the developer's account and not a shared service account. If two agents can write to the same system, you should be able to tell which one did.
+
+Issue permissions per task, with an expiry. Read access and write access are different decisions. An agent that summarises invoices has no business holding a credential that can pay them.
+
+Put the permission check outside the model. A system prompt that says ""never transfer funds without approval"" is a request. A gateway that refuses the call without an approval token is a control.
+
+Log the action, not just the conversation. You want the tool called, the arguments, the authority it ran under, who approved it and what happened. An auditor will not be satisfied by the model's own explanation of why it did something.
+
+Make human confirmation rare and meaningful. If people approve two hundred prompts a day, they are not reviewing anything. Reserve confirmation for actions that are hard to undo, and show the person the exact effect before they click.
+
+Test the suspend button. Revoke an agent's access in the middle of a task and see what state your systems are left in. Do it before an incident does it for you.
+
+My strong bias is that models should run where the data is, on-device or offline, under your control. I have worked on a defence deployment and an offline multilingual avatar, and I still would not treat ""it runs locally"" as a safety argument on its own. A local agent with broad permissions and no logs is simply a problem that nobody outside the building can see.
+
+This matters for the consultation too. A rule that assumes every agent phones home to a cloud provider will not fit edge and air-gapped systems. Identity, revocation and audit need to work without a network, and that is a concrete point worth sending to the ministry.
+
+The paper also asks how existing laws apply and where the gaps are, so useful comments will be specific. Name the harm, name the law that already covers it or fails to, and propose a fix. ""Regulate AI"" helps nobody. ""An agent exceeded the authority a user gave it, and here is why it is unclear who answers for that"" does.
+
+If you ship agents in India, you have about five weeks. Use one afternoon to check your own system against that list, and another to write down what you learned.
+
+The permission layer is the product. The model is only one component inside it.",#AIAgents #AIGovernance #IndiaAI #LLM #AIEngineering
