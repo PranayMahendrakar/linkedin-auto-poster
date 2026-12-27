@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<defs><radialGradient id="g"><stop offset="0" stop-color="#F59E0B" stop-opacity="0.22"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0"/></radialGradient></defs>
+<rect width="1080" height="1080" fill="#0B1220"/>
+<circle cx="780" cy="360" r="380" fill="url(#g)"/>
+<g font-family="Inter, DejaVu Sans, sans-serif">
+<rect x="80" y="68" width="400" height="50" rx="25" fill="none" stroke="#F59E0B" stroke-width="2"/>
+<text x="106" y="102" font-size="25" font-weight="700" letter-spacing="3" fill="#F59E0B">AI MEMORY PRICES</text>
+<text x="80" y="290" font-size="170" font-weight="800" fill="#F59E0B">+300%</text>
+<text x="80" y="410" font-size="96" font-weight="800" fill="#F5F7FA">Make it fit.</text>
+<rect x="80" y="480" width="640" height="150" rx="10" fill="none" stroke="#F5F7FA" stroke-width="5"/>
+<g fill="#F59E0B"><rect x="110" y="510" width="90" height="80" rx="6"/><rect x="230" y="510" width="90" height="80" rx="6"/><rect x="350" y="510" width="90" height="80" rx="6"/><rect x="470" y="510" width="90" height="80" rx="6"/><rect x="590" y="510" width="90" height="80" rx="6"/></g>
+<path d="M110 630v30M150 630v30M190 630v30M230 630v30M270 630v30M310 630v30M350 630v30M450 630v30M490 630v30M530 630v30M570 630v30M610 630v30M650 630v30M690 630v30" stroke="#F5F7FA" stroke-width="14"/>
+<text x="80" y="740" font-size="38" fill="#94A3B8">Memory prices this year.</text>
+<text x="80" y="795" font-size="38" fill="#94A3B8">Goldman sees a fall in 2028.</text>
+<text x="80" y="865" font-size="40" font-weight="700" fill="#F5F7FA">Budget RAM like latency.</text>
+<rect x="80" y="944" width="64" height="6" fill="#F59E0B"/>
+<text x="80" y="1000" font-size="26" letter-spacing="3" fill="#94A3B8">PRANAY MAHENDRAKAR</text>
+</g>
+</svg>

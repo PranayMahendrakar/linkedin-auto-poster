@@ -10597,3 +10597,28 @@ Put a human on the specification, and make sure that human can actually say no.
 Verification proves you are consistent with what you wrote down.
 
 Who on your team reads what you wrote down?",#AI #FormalVerification #LLM #AIAgents #SoftwareEngineering
+593,AI Memory Price Squeeze,"Memory prices rose about 300% this year. Goldman expects them to fall in 2028.
+
+That figure comes from Goldman Sachs economists, and the driver is AI demand.
+
+Their outlook for 2027 is slower price growth, around 10 to 15%. Slower is still up. The forecast drop, roughly 15%, only arrives in 2028 as new capacity comes online.
+
+IDC doesn't expect prices to stabilise before the second half of 2028 either.
+
+So if your AI roadmap assumes hardware gets cheaper next year, fix the roadmap.
+
+I have worked on offline AI, including a multilingual avatar for Mercedes-Benz. When a model runs on the device, memory is a hard wall. You can't autoscale your way past it.
+
+My advice for 2027 planning:
+
+Give every feature a memory budget, the same way you give it a latency budget.
+
+Test quantized and smaller models on your own tasks before asking for bigger machines.
+
+Cap context length on purpose. Long context costs memory on every request.
+
+I still believe models should run where the data is. Expensive memory doesn't change that. It just punishes lazy engineering.
+
+The next good AI hire may be the person who can make it fit.
+
+What has the memory squeeze forced your team to change?",#AI #LLM #OnDeviceAI #EdgeAI #MachineLearning
