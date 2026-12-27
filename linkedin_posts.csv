@@ -10543,3 +10543,20 @@ The lesson I take from building offline AI: memory is a design constraint, not s
 My opinion: the safest hedge against memory prices is not a better forecast. It is a system that needs less memory: quantized weights, tighter context, and smaller models wherever they pass your evals.
 
 Is your team planning around cheaper memory in 2027, or engineering to need less of it?",#AI #AIInfrastructure #Semiconductors #LLM #OnDeviceAI
+591,Laptop Models Frontier Gap,"A laptop model is 6 months behind the frontier at terminal work. At recall, it's 28.
+
+Epoch AI's new analysis says open models small enough for a 48GB MacBook Pro reach frontier capability about 11 months later, on average.
+
+That average is the least useful number in it.
+
+On agentic terminal tasks, the lag is about 6 months. On closed-book factual questions, it is about 28, and parameter count explains far more of that score than release date does.
+
+The overall gap is also widening, so ""just wait a year"" is not a plan.
+
+I have built an offline multilingual avatar for Mercedes-Benz Germany. Offline, you can't count on a bigger model to rescue you. What the system must know has to ship with it.
+
+My view: stop asking small models to remember. Give them the documents, a narrow job and an output you can check. Then test them on your own tasks, not a leaderboard.
+
+Keep the frontier API for the work that still fails that test.
+
+Which task in your stack would you move to a laptop first?",#AI #LLM #OnDeviceAI #OpenWeights #RAG

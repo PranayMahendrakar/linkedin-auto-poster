@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<defs><radialGradient id="g"><stop offset="0" stop-color="#10B981" stop-opacity="0.22"/><stop offset="1" stop-color="#10B981" stop-opacity="0"/></radialGradient></defs>
+<rect width="1080" height="1080" fill="#0B1220"/>
+<circle cx="820" cy="420" r="380" fill="url(#g)"/>
+<g font-family="Inter, DejaVu Sans, sans-serif">
+<rect x="80" y="68" width="420" height="50" rx="25" fill="none" stroke="#10B981" stroke-width="2"/>
+<text x="106" y="102" font-size="25" font-weight="700" letter-spacing="3" fill="#10B981">LAPTOP-SIZED LLMS</text>
+<text x="80" y="265" font-size="112" font-weight="800" fill="#F5F7FA">Skilled.</text>
+<text x="80" y="390" font-size="112" font-weight="800" fill="#10B981">Forgetful.</text>
+<rect x="80" y="455" width="170" height="70" rx="8" fill="#F5F7FA"/>
+<text x="280" y="505" font-size="40" font-weight="700" fill="#F5F7FA">~6 months behind</text>
+<rect x="80" y="555" width="800" height="70" rx="8" fill="#10B981"/>
+<text x="80" y="678" font-size="40" font-weight="700" fill="#10B981">~28 months behind</text>
+<text x="80" y="750" font-size="36" fill="#94A3B8">Top bar: terminal tasks.</text>
+<text x="80" y="800" font-size="36" fill="#94A3B8">Bottom bar: factual recall.</text>
+<text x="80" y="875" font-size="40" font-weight="700" fill="#F5F7FA">Hand it the documents.</text>
+<rect x="80" y="944" width="64" height="6" fill="#10B981"/>
+<text x="80" y="1000" font-size="26" letter-spacing="3" fill="#94A3B8">PRANAY MAHENDRAKAR</text>
+</g>
+</svg>
