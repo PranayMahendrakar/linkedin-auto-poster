@@ -3555,3 +3555,30 @@ The paper also asks how existing laws apply and where the gaps are, so useful co
 If you ship agents in India, you have about five weeks. Use one afternoon to check your own system against that list, and another to write down what you learned.
 
 The permission layer is the product. The model is only one component inside it.",#AIAgents #AIGovernance #IndiaAI #LLM #AIEngineering
+2026-12-27,592,Lean Golden Library Audit,Hot take: a machine-checked proof of the wrong definition is still wrong,https://pranaymahendrakar.com/blog/hot-take-a-machine-checked-proof-of-the-wrong-definition-is-still-wron,"A proof checker can accept every line of your theorem and still leave you with nothing. That is the most useful thing I took from the formal math news this week.
+
+On December 23, Anthropic published a guest post by mathematician David Jordan on a ""golden library"" of quantum topology written in Lean with AI agents. Jordan consulted for Anthropic on the project. It is big: 421 headline results (385 theorems and 36 conjectures), 24,957 definitions and about 77 million lines of Lean.
+
+The size is what gets shared. The audit is what I would read.
+
+The team spot-checked six outside AI-written libraries and reported critical or major errors in about 1% of 13,605 sampled theorems and definitions. Wider adversarial audits of 11 libraries flagged 3,916 items. Those flags came from the team's tooling and have not been confirmed by human inspection, so treat them as suspects rather than convictions.
+
+The failure mode is the part that matters. The Lean kernel checks that a proof follows from the definitions. It does not check that the definitions mean what you think they mean.
+
+Jordan gives examples from the work. One structure on 3-manifolds had no example on any non-empty space, so 17 major theorems held vacuously. A wrong law slipped past every test because all the test cases were too simple to expose it. Everything looked green.
+
+Every engineer has met a cousin of this bug. The test suite passes because the test set never contains the hard case. The evaluation score is high because the evaluation measures something next to the thing you care about. The pipeline reports success on an empty input.
+
+I have written a paper on formal verification, and I like proofs for the same reason most people do: they remove argument. But they only remove argument about the step from assumptions to conclusion. Somebody still has to own the assumptions.
+
+That is why the process interests me more than the line count. One agent records what the source literature says and writes tests without seeing the Lean definitions. Another writes the code. A referee checks fidelity and plants deliberate errors to see whether the checks catch them. An auditor hunts for known traps.
+
+You can borrow that without writing a line of Lean. Write acceptance tests from the requirement, not from the implementation. Keep the author away from the grading. Plant a few known defects and measure how many your review catches. Include at least one case that proves the thing you defined can actually exist.
+
+This matters most where being wrong is expensive. In defence, automotive or education systems, ""verified"" is a word people stop questioning. A verified component with a mistaken specification is more dangerous than an untested one, because nobody is looking at it anymore.
+
+There is also an honest detail in the post that I respect. Jordan says he began by approving the agents' decision points and ended up approving nearly all of them, later letting the agents settle many questions alone. The release audit reports no confirmed critical or major errors, and Jordan says to take that with a grain of salt.
+
+That is the right attitude. Human review that always says yes is a log entry, not a control. If you have agents producing work faster than you can read it, decide in advance which decisions a person must actually make. For me it would be the definitions, the specifications and the tests. Let the machine grind through the rest.
+
+My takeaway: verification does not tell you that you are right. It tells you that you are consistent with what you wrote down. Read what you wrote down.",#AI #FormalVerification #LLM #AIAgents #SoftwareEngineering

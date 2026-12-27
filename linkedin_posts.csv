@@ -10560,3 +10560,40 @@ My view: stop asking small models to remember. Give them the documents, a narrow
 Keep the frontier API for the work that still fails that test.
 
 Which task in your stack would you move to a laptop first?",#AI #LLM #OnDeviceAI #OpenWeights #RAG
+592,Lean Golden Library Audit,"A machine can check every line of a proof and you can still have proved nothing.
+
+Anthropic just published mathematician David Jordan's account of building a Lean library with AI agents: about 77 million lines and 24,957 definitions.
+
+The number that stopped me was a different one.
+
+Spot checks of six outside AI-written libraries reported critical or major errors in about 1% of sampled theorems and definitions.
+
+The proof checker confirms that conclusions follow from definitions.
+
+It does not confirm the definitions mean what you think.
+
+In one example from the build, a structure had no example on any non-empty space.
+
+So 17 major theorems were true only vacuously. All green. All empty.
+
+You have seen this outside math.
+
+Tests that never include the hard case.
+
+Evals that measure the neighbour of what you care about.
+
+Pipelines that report success on empty input.
+
+My rule of thumb:
+
+Write tests from the requirement, not the code.
+
+Keep the author away from the grading.
+
+Plant known defects and see if review catches them.
+
+Put a human on the specification, and make sure that human can actually say no.
+
+Verification proves you are consistent with what you wrote down.
+
+Who on your team reads what you wrote down?",#AI #FormalVerification #LLM #AIAgents #SoftwareEngineering
