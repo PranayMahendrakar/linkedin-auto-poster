@@ -10653,3 +10653,22 @@ My bias: sensitive code should run where you control the network and the logs.
 Isolation is not confidentiality.
 
 What is the one secret you would have to rotate if your agent's sandbox was read today?",#AI #AIAgents #CyberSecurity #LLM #DevSecOps
+595,Claude Desktop Device Check,"A desktop AI app shipped a sealed file that could report 136 things about your PC.
+
+Outside developers found it inside Claude Desktop: an encrypted module that the server could switch on.
+
+Their teardown lists hardware IDs, antivirus status, user names and open network ports. They found no user setting to turn it off.
+
+An Anthropic engineer confirmed a test on some accounts, meant to catch account farms and resellers. They said it did not read chats and has been turned off. The latest versions drop the file.
+
+Abuse is a real problem, and AI providers have to fight it.
+
+But not with encrypted code that the machine's owner can't inspect, on a trigger the owner doesn't control.
+
+I've built AI for defence and offline use. There, what a binary is able to do matters as much as what the vendor says it does.
+
+My view: AI desktop apps deserve the same scrutiny as any privileged software. Check what they send, control which versions get installed, and run agents on a machine or VM that holds only what they need.
+
+Trust should be something you can inspect.
+
+Does your team review AI apps before they reach developer laptops?",#AI #AISecurity #Privacy #LLM #DeveloperTools
