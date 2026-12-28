@@ -10622,3 +10622,34 @@ I still believe models should run where the data is. Expensive memory doesn't ch
 The next good AI hire may be the person who can make it fit.
 
 What has the memory squeeze forced your team to change?",#AI #LLM #OnDeviceAI #EdgeAI #MachineLearning
+594,Mistral Vibe Sandbox Intrusion,"Your agent's sandbox protects your laptop.
+
+It does not protect what you put inside it.
+
+On December 24, Mistral told some Vibe users that a third party had accessed a limited number of cloud sandboxes, ones created on November 3 and 4.
+
+Source code, uploaded files and session history may have been exposed.
+
+Mistral says it contained the intrusion within hours, and cannot confirm what was copied.
+
+This is bigger than one vendor.
+
+Many coding agents now work the same way: clone the repo to a cloud box, hand over a token, run commands, return a pull request.
+
+So before your next session, check four things:
+
+What is in the clone, including old keys in history.
+
+What the token can touch.
+
+What you paste or upload mid-session.
+
+How long your audit logs last.
+
+That last one decides whether you can investigate anything when the email arrives weeks later.
+
+My bias: sensitive code should run where you control the network and the logs.
+
+Isolation is not confidentiality.
+
+What is the one secret you would have to rotate if your agent's sandbox was read today?",#AI #AIAgents #CyberSecurity #LLM #DevSecOps

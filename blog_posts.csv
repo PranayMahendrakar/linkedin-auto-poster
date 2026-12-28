@@ -3582,3 +3582,38 @@ There is also an honest detail in the post that I respect. Jordan says he began 
 That is the right attitude. Human review that always says yes is a log entry, not a control. If you have agents producing work faster than you can read it, decide in advance which decisions a person must actually make. For me it would be the definitions, the specifications and the tests. Let the machine grind through the rest.
 
 My takeaway: verification does not tell you that you are right. It tells you that you are consistent with what you wrote down. Read what you wrote down.",#AI #FormalVerification #LLM #AIAgents #SoftwareEngineering
+2026-12-28,594,Mistral Vibe Sandbox Intrusion,"Hot take: your agent's sandbox protects your laptop, not the code inside it",https://pranaymahendrakar.com/blog/hot-take-your-agents-sandbox-protects-your-laptop-not-the-code-inside-,"A sandbox protects your laptop from the agent. It does not protect what you put inside the sandbox from someone who gets into the platform running it.
+
+That distinction got concrete this month. On December 24, Mistral emailed some users of Vibe, its agent product, to say an unauthorized third party had accessed a limited number of cloud sandboxes. The company has since told AFP the intrusion was contained within a few hours.
+
+Here is what has been reported. Only sandboxes created on November 3 or 4, and active during the intrusion, were affected. Depending on the task, they may have held source code from GitHub repositories, uploaded files, and session history. Mistral says it cannot confirm what was copied. It says it revoked the stolen system credentials, shut down the affected sandboxes, and is asking users to replace any secrets stored in them.
+
+What we do not know matters too. The reporting I read gives no intrusion method, no count of affected users and no attacker. So I am not going to guess at the cause.
+
+I also would not treat this as a Mistral problem. The design it exposes is the one most of us are adopting for coding agents: clone the repo into a cloud box, give the agent a token, let it run commands, take back a pull request.
+
+Read Mistral's own sandbox documentation and you find sensible choices. Each session is isolated. It is deleted when the session ends. The sandbox cannot reach your local machine. It holds a GitHub token limited to the repositories you authorize, and the docs tell you to treat it like a CI job and keep production secrets out.
+
+That last line is the most important one on the page, and I suspect the one most people skip.
+
+Isolation answers the question ""can this agent damage my machine or someone else's session?"" It does not answer ""who else can read this session while it is alive?"" Those are two different threat models. We talk about the first constantly because a rogue agent makes a good story. The second is ordinary infrastructure security, and it decides what you actually lose.
+
+So before you point any hosted agent at a repository, write down four things.
+
+First, what is in the clone. Not only the current files. If a key was committed two years ago and removed later, check whether the history travels with it, and rotate the key regardless.
+
+Second, what the token can do. Read or write, one repository or the whole organization, and how long it lives. A token scoped to one repo turns a bad day into a contained one.
+
+Third, what gets typed or uploaded during the session. The .env file you pasted to get a test passing is now part of the exposure.
+
+Fourth, what evidence you would have. If a provider tells you weeks later that a session was accessed, can you still pull the clone and fetch logs for that window? Find out your retention period today, not on the day of the email.
+
+And then there is the harder question: should this code be in someone else's box at all?
+
+My bias is well known. Models should run where the data is. I have built offline AI and worked on defence deployments, and in that kind of work the location of the data is a design input from the first day.
+
+Self-hosting is not automatically safer. A badly patched box under your desk, with an agent holding an admin token, is worse than a well-run cloud sandbox. What local execution gives you is control: your network rules, your logs, your retention, your decision about what leaves.
+
+For a public side project, use the cloud agent and enjoy it. For proprietary code, customer data or anything regulated, make the provider earn that access, or run the loop on hardware you control.
+
+Takeaway: scope the agent's token and secrets as if the sandbox will be read by a stranger, because isolation is not the same as confidentiality.",#AI #AIAgents #CyberSecurity #LLM #DevSecOps
