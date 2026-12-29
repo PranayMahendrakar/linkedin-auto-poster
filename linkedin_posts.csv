@@ -10700,3 +10700,22 @@ It is ""what can this process read and send, and who can change that without us 
 
 Does your security review cover AI desktop apps yet?
 Tell me in the comments.",#AI #AIAgents #CyberSecurity #Privacy #LLM
+597,China Draft AI Law,"China's draft AI law has 81 articles. A term to watch has no public definition.
+
+The bill reached the top legislature for its first reading this week. It proposes oversight graded by category and risk, plus special rules for ""key AI"".
+
+The official summary does not say what counts as key AI.
+
+It does say that failing safety duties can bring legal liability when this causes risks or serious consequences.
+
+This is a draft, not law. The full text was not public at first reading, so nobody should be selling you a compliance checklist yet.
+
+But I would not wait to do the engineering.
+
+I've worked on a real-time drone threat detection system for defence and police use, with 94% precision. Even at that level, some alerts are wrong. A team has to know who checks an alert, what gets logged and which model version raised it.
+
+My view: if your compliance plan starts when a regulator defines your category, it starts too late. Keep an inventory of every model you run, where it runs, what it decides and who can switch it off.
+
+That work pays off under any law, in any country.
+
+If an auditor asked for that list on Monday, could your team produce it?",#AI #AIRegulation #AIGovernance #MachineLearning #LLM
