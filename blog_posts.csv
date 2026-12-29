@@ -3617,3 +3617,40 @@ Self-hosting is not automatically safer. A badly patched box under your desk, wi
 For a public side project, use the cloud agent and enjoy it. For proprietary code, customer data or anything regulated, make the provider earn that access, or run the loop on hardware you control.
 
 Takeaway: scope the agent's token and secrets as if the sandbox will be read by a stranger, because isolation is not the same as confidentiality.",#AI #AIAgents #CyberSecurity #LLM #DevSecOps
+2026-12-29,596,Claude Desktop Device Scanner,"Hot take: your AI desktop app is an endpoint agent, so review it like one",https://pranaymahendrakar.com/blog/hot-take-your-ai-desktop-app-is-an-endpoint-agent-so-review-it-like-on,"More than 130 data fields. That is what researchers found a hidden module inside Claude Desktop was able to collect about the machine it ran on.
+
+The module was called Umber Finch. It shipped as an encrypted file inside the app, so you could not read it by looking. Anthropic's server sent the key that unlocked it, along with the list of what to check.
+
+The checks reached well past what a chat window needs: device identifiers, open network ports, hosts file changes, disk encryption and Secure Boot status, signs of a virtual machine, and counts of keyboard and mouse activity. Researchers found no evidence that it recorded what anyone typed.
+
+Anthropic has confirmed the test. Addy Osmani of its technical staff said it was meant to catch account farms and people reselling access, that it ran on only some installations, and that it did not read chats. It has been turned off, and a newer release ships without it.
+
+The 136-field figure comes from a researcher running the scanner offline. It shows what the code could gather, not what was actually sent from any particular machine.
+
+I don't doubt the fraud problem. Stolen and resold accounts cost real money, and any provider selling model access has to fight them.
+
+My objection is to the method. An encrypted payload, unlocked remotely, choosing its checks at runtime, is a design that nobody on the receiving end can review. Good intentions do not change what the mechanism is capable of.
+
+And this is the part builders should sit with. An AI desktop app is no longer a text box. It reads your files, connects to your tools and runs tasks on your behalf. That makes it an endpoint agent, with all the trust that implies.
+
+Most teams do not review it that way. A browser extension asking for broad permissions gets questions. An AI client from a well-known lab often gets installed because everyone already has it.
+
+I have built AI for defence and enterprise settings, including offline systems. The useful question there is never ""do we trust this vendor?"" It is ""what can this process read, what can it send, and who can change that without us knowing?""
+
+You can answer that for your own stack this week.
+
+First, inventory every AI client and coding assistant on machines that hold customer data or production credentials. Record versions, and decide who approves updates.
+
+Second, run them with less. A separate user account, a container or a virtual machine, with access to the project folder and nothing else.
+
+Third, watch egress. Log which hosts these processes talk to and how much they send. You may not be able to read the payload, but a change in behaviour is something you can notice.
+
+Fourth, read the privacy policy against what the software does. Reporting on this case notes that the policy covered device information and identifiers for fraud prevention, but did not mention antivirus software, keyboards or mice. A general clause is not the same as telling people.
+
+Fifth, for the sensitive work, keep a path that does not depend on a vendor's client at all. Open-weight models running on your own hardware are not free of risk. You still have to vet the runtime, the weights and every dependency. But you can cut the network cable and the thing keeps working, and that is a control no settings page gives you.
+
+My bias is well known: models should run where the data is. This story is a good example of why the bias covers more than the model. The client, the updater and the remote configuration are all part of the system you are trusting.
+
+If you ship AI software yourself, take the other lesson. Put your anti-abuse checks in the open. Say what you collect, why, and for how long. Do your heavy detection on your own servers where you can, and ask before you inspect someone else's machine.
+
+Review the client with the same suspicion you give the model. It is the part that is actually sitting on your disk.",#AI #AIAgents #CyberSecurity #Privacy #LLM

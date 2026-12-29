@@ -10672,3 +10672,31 @@ My view: AI desktop apps deserve the same scrutiny as any privileged software. C
 Trust should be something you can inspect.
 
 Does your team review AI apps before they reach developer laptops?",#AI #AISecurity #Privacy #LLM #DeveloperTools
+596,Claude Desktop Device Scanner,"Your AI desktop app is an endpoint agent.
+
+Are you reviewing it like one?
+
+Researchers found a hidden module in Claude Desktop, called Umber Finch.
+It was encrypted, unlocked by Anthropic's server, and able to collect 130+ fields about your machine.
+
+Anthropic says it was a test to catch account farms and resellers, that it didn't read chats, and that it is now turned off.
+
+The fraud problem is real.
+A check nobody can inspect is still the wrong fix.
+
+These apps read files, connect to tools and run tasks.
+That is a lot of trust to hand over by default.
+
+What I would do this week:
+
+Inventory every AI client near production data.
+Run it sandboxed, with access to one project folder.
+Log where it connects and how much it sends.
+Keep an offline option for the sensitive work.
+
+The question is not ""do we trust this vendor?""
+
+It is ""what can this process read and send, and who can change that without us knowing?""
+
+Does your security review cover AI desktop apps yet?
+Tell me in the comments.",#AI #AIAgents #CyberSecurity #Privacy #LLM
