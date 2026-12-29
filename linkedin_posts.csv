@@ -10719,3 +10719,28 @@ My view: if your compliance plan starts when a regulator defines your category, 
 That work pays off under any law, in any country.
 
 If an auditor asked for that list on Monday, could your team produce it?",#AI #AIRegulation #AIGovernance #MachineLearning #LLM
+598,Gemini 4 Code Theft,"Google says someone stole Gemini 4 code over Christmas. The target was a test environment.
+
+On December 24 and 25, an attacker copied code for two models, Gemini 4 Hydrogen and Carbon, from a standalone cloud testing setup.
+
+The way in, in Google's words: a vulnerability involving an employee credential.
+
+Google reports no access to customer, user or training data, and no signs of model tampering. It has not said how much code was taken.
+
+My take: ""it's only testing"" is one of the most expensive sentences in AI engineering.
+
+If a test box holds real model code, it is production. It just gets production's assets without production's attention.
+
+I've built offline AI, and I still believe models should run where you control them. But control is a job, not a location.
+
+Three checks worth doing this week:
+
+List every environment that holds model code or weights.
+
+Find which credentials can reach each one, and expire the ones nobody can explain.
+
+Alert on bulk copies out of test, exactly as you would in production.
+
+Your security boundary is wherever the valuable files are.
+
+What is sitting in your test environment that you would hate to see copied?",#AI #CyberSecurity #LLM #MLOps #AISecurity

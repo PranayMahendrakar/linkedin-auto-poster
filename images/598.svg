@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<defs><radialGradient id="g"><stop offset="0" stop-color="#F43F5E" stop-opacity="0.22"/><stop offset="1" stop-color="#F43F5E" stop-opacity="0"/></radialGradient></defs>
+<rect width="1080" height="1080" fill="#0B1220"/>
+<circle cx="780" cy="640" r="300" fill="url(#g)"/>
+<g font-family="Inter, DejaVu Sans, sans-serif">
+<rect x="80" y="68" width="390" height="50" rx="25" fill="none" stroke="#F43F5E" stroke-width="2"/>
+<text x="106" y="102" font-size="25" font-weight="700" letter-spacing="3" fill="#F43F5E">MODEL SECURITY</text>
+<text x="80" y="280" font-size="124" font-weight="800" fill="#F5F7FA">“Only a test.”</text>
+<text x="80" y="420" font-size="124" font-weight="800" fill="#F43F5E">Real code.</text>
+<rect x="720" y="500" width="240" height="340" rx="6" fill="none" stroke="#94A3B8" stroke-width="10"/>
+<path d="M720 500 L840 545 V885 L720 840 Z" fill="#F43F5E"/>
+<circle cx="812" cy="710" r="12" fill="#F5F7FA"/>
+<text x="80" y="580" font-size="38" fill="#94A3B8">Gemini 4 code copied.</text>
+<text x="80" y="640" font-size="38" fill="#94A3B8">From a testing setup.</text>
+<text x="80" y="740" font-size="40" font-weight="700" fill="#F5F7FA">Guard test like prod.</text>
+<rect x="80" y="944" width="64" height="6" fill="#F43F5E"/>
+<text x="80" y="1000" font-size="26" letter-spacing="3" fill="#94A3B8">PRANAY MAHENDRAKAR</text>
+</g>
+</svg>
