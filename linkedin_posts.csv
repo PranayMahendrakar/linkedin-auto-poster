@@ -10763,3 +10763,34 @@ My view: the skill to build in 2027 is judgment you can write down. Evals, bench
 If an agent can produce the code, be the person who can prove it is right.
 
 Which part of your job are you already teaching to a model?",#AI #LLM #AIAgents #SoftwareEngineering #AICareers
+600,OpenAI Model Retirements,"15 days. That is what's left before GPT-4o and GPT-4.1 leave OpenAI's API on January 14.
+
+The mini versions go too. So do the fine-tunes built on them.
+
+The suggested replacement is GPT-6 Luna, and the price looks great.
+
+Then you read the model page.
+
+It reasons by default, at medium effort.
+
+In Chat Completions, function calling works only with reasoning set to none.
+
+It does not support fine-tuning.
+
+So this is not a find-and-replace on a model name.
+
+If your agent calls tools, test it. If your product depends on a tuned GPT-4o mini, you have a redesign to plan.
+
+My checklist for this week:
+
+Find every hardcoded model ID, including cron jobs and workflow tools.
+
+Replay real requests with known good outputs.
+
+Compare JSON validity, tool choice, latency and cost.
+
+Pick a fallback that will still exist on January 15.
+
+And remember: a model you rent comes with someone else's end date. Weights you hold let you choose when to migrate.
+
+What is the one place in your stack where an old model ID is probably still hiding?",#AI #LLM #OpenAI #MLOps #GenerativeAI

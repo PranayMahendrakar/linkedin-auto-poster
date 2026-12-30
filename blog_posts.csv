@@ -3654,3 +3654,40 @@ My bias is well known: models should run where the data is. This story is a good
 If you ship AI software yourself, take the other lesson. Put your anti-abuse checks in the open. Say what you collect, why, and for how long. Do your heavy detection on your own servers where you can, and ask before you inspect someone else's machine.
 
 Review the client with the same suspicion you give the model. It is the part that is actually sitting on your disk.",#AI #AIAgents #CyberSecurity #Privacy #LLM
+2026-12-30,600,OpenAI Model Retirements,Hot take: your model ID is a dependency with an expiry date. Some expire January 14.,https://pranaymahendrakar.com/blog/hot-take-your-model-id-is-a-dependency-with-an-expiry-date-some-expire,"On January 14, 2027, OpenAI removes GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini from its API. That is 15 days from today.
+
+The notice went out on October 14. OpenAI's deprecations page lists GPT-6 Luna as the suggested replacement, and says fine-tuned versions of these models shut down on the same schedule as their base models.
+
+If your plan is to change one string in a config file, I would slow down.
+
+Look at the price first and you will want to move today. GPT-6 Luna is listed at $0.10 per million input tokens and $0.50 per million output tokens. That is a very easy case to take to a manager.
+
+Now read the rest of the model page. Luna reasons by default, at medium effort. In Chat Completions, function calling works only when reasoning effort is set to none. For tool calls with any other reasoning setting, you are pointed to the Responses API.
+
+So an agent that calls tools through Chat Completions cannot just swap the model name and keep the default. You either set reasoning to none or you change the API you build on. Those are two different pieces of work, with two different test plans.
+
+Then there are fine-tunes. GPT-6 Luna does not support fine-tuning. If you have a tuned GPT-4o mini doing classification or extraction, there is no like-for-like move. You are back to prompts, examples, retrieval, or a model from somewhere else that you can tune.
+
+That last case hurts most, because the fine-tune was usually the part that made the product work.
+
+Here is what I would do in the next two weeks.
+
+First, find every place a model ID lives. Not only the main application. Check cron jobs, workflow tools, evaluation scripts, notebooks that quietly became production, and the fallback model nobody has exercised since launch.
+
+Second, pull real traffic and build a replay set. A few hundred requests with the outputs you accepted is enough to start. Include the ugly ones: long inputs, mixed languages, malformed documents, tool calls with missing arguments.
+
+Third, compare behaviour, not vibes. Does the JSON still parse? Does the agent pick the same tool? Does it refuse things it used to answer? How long are the outputs, and what does that do to latency and to the parser downstream?
+
+Fourth, test reasoning none before anything higher. It is the closest shape to what you were running. Raise it only where your replay set shows a gain that pays for the extra tokens and time.
+
+Fifth, make the rollback plan honest. After the 14th, rolling back to the old model is not an option. Your fallback has to be something that will still exist on the 15th.
+
+The bigger lesson is not about OpenAI. Every hosted model you call is a dependency with someone else's end date on it. We version libraries, pin containers and track certificate expiry. Model IDs often sit as bare strings in code, with no owner and no calendar entry.
+
+This is one reason I keep arguing that models should run where the data is. Weights you hold do not stop answering because a vendor changed its lineup. I have worked on offline and defence deployments, and in that kind of environment you want to decide when the model changes.
+
+Self-hosting is not free. You own the hardware, the patching, the evaluation and the upgrades. You still have to migrate one day. The difference is that you choose the day.
+
+Whichever side you are on, put the evaluation set in the repository next to the code. It is the only part of your LLM system that survives a model swap intact, and it is usually the part teams have not built.
+
+A model you rent is a model with an expiry date. Plan for it the day you integrate it, not two weeks before it goes dark.",#AI #LLM #OpenAI #MLOps #GenerativeAI
