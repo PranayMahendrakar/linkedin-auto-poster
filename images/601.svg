@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<rect width="1080" height="1080" fill="#0B1220"/>
+<defs><radialGradient id="g"><stop offset="0" stop-color="#F43F5E" stop-opacity="0.25"/><stop offset="1" stop-color="#F43F5E" stop-opacity="0"/></radialGradient></defs>
+<circle cx="820" cy="560" r="260" fill="url(#g)"/>
+<path d="M790 540L910 460M790 540L930 620M790 540L850 690" stroke="#F43F5E" stroke-width="4" fill="none"/>
+<g fill="#0B1220" stroke="#F43F5E" stroke-width="4"><circle cx="790" cy="540" r="34"/><circle cx="910" cy="460" r="22"/><circle cx="930" cy="620" r="22"/><circle cx="850" cy="690" r="22"/></g>
+<g font-family="Inter, DejaVu Sans, sans-serif">
+<rect x="80" y="66" width="270" height="52" rx="26" fill="none" stroke="#F43F5E" stroke-width="2"/>
+<text x="106" y="101" font-size="25" font-weight="700" letter-spacing="3" fill="#F5F7FA">AI AND JOBS</text>
+<g font-weight="800" font-size="112">
+<text x="80" y="300" fill="#F5F7FA">Sorry for</text>
+<text x="80" y="425" fill="#F5F7FA">the words.</text>
+<text x="80" y="570" fill="#F43F5E">Not the</text>
+<text x="80" y="695" fill="#F43F5E">forecast.</text>
+</g>
+<text x="80" y="815" font-size="38" fill="#94A3B8">Replacing people is not fate.</text>
+<text x="80" y="870" font-size="38" font-weight="700" fill="#F5F7FA">It is a design decision.</text>
+<rect x="80" y="944" width="64" height="6" fill="#F43F5E"/>
+<text x="80" y="1000" font-size="26" letter-spacing="3" fill="#94A3B8">PRANAY MAHENDRAKAR</text>
+</g>
+</svg>

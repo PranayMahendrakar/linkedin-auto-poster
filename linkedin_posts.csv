@@ -10794,3 +10794,24 @@ Pick a fallback that will still exist on January 15.
 And remember: a model you rent comes with someone else's end date. Weights you hold let you choose when to migrate.
 
 What is the one place in your stack where an old model ID is probably still hiding?",#AI #LLM #OpenAI #MLOps #GenerativeAI
+601,Meta AI Chief Leaked Remarks,"Meta's AI chief apologized for his language. The apology stopped at the language.
+
+This week the New York Times reported on a recording of Alexandr Wang at a private retreat last summer.
+
+His message: AI will be better than humans at building businesses, and will eventually replace human workers. He also insulted people in ugly terms.
+
+He has called that language dumb and wrong, and says the excerpts were taken out of context.
+
+The insult will get the attention. The forecast deserves yours.
+
+I worked on an offline, multilingual AI avatar for Mercedes-Benz Germany. It delivered a 40% gain in sales automation.
+
+That number measures a slice of work. It does not measure a person's whole job.
+
+Someone still has to decide what gets automated, what happens when the answer is wrong, and who owns the result.
+
+My view: ""AI will replace people"" is not a law of nature. It is a stack of design decisions, and engineers make many of them.
+
+So learn the parts that carry responsibility: evaluation, failure handling, and knowing the domain well enough to say ""this output is wrong"".
+
+When your team automates something, who decides what stays human?",#AI #FutureOfWork #LLM #AIJobs
