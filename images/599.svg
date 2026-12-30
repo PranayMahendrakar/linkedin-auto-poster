@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<defs><radialGradient id="g"><stop offset="0" stop-color="#8B5CF6" stop-opacity="0.25"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient></defs>
+<rect width="1080" height="1080" fill="#0B1220"/>
+<circle cx="760" cy="740" r="300" fill="url(#g)"/>
+<g font-family="Inter, DejaVu Sans, sans-serif">
+<rect x="80" y="68" width="315" height="50" rx="25" fill="none" stroke="#8B5CF6" stroke-width="2"/>
+<text x="106" y="102" font-size="25" font-weight="700" letter-spacing="3" fill="#8B5CF6">AI AND YOUR JOB</text>
+<text x="80" y="290" font-size="116" font-weight="800" fill="#F5F7FA">He wrote it.</text>
+<text x="80" y="430" font-size="116" font-weight="800" fill="#8B5CF6">Now he</text>
+<text x="80" y="560" font-size="116" font-weight="800" fill="#8B5CF6">teaches it.</text>
+<text x="80" y="690" font-size="38" fill="#94A3B8">A DeepSeek kernel engineer</text>
+<text x="80" y="745" font-size="38" fill="#94A3B8">on training AI to do the job.</text>
+<text x="80" y="850" font-size="40" font-weight="700" fill="#F5F7FA">Own the test.</text>
+<g fill="none" stroke="#8B5CF6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+<rect x="780" y="750" width="180" height="180" rx="24"/><path d="M825 842 L858 875 L918 810"/>
+</g>
+<rect x="80" y="944" width="64" height="6" fill="#8B5CF6"/>
+<text x="80" y="1000" font-size="26" letter-spacing="3" fill="#94A3B8">PRANAY MAHENDRAKAR</text>
+</g>
+</svg>

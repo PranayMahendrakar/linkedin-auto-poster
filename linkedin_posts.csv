@@ -10744,3 +10744,22 @@ Alert on bulk copies out of test, exactly as you would in production.
 Your security boundary is wherever the valuable files are.
 
 What is sitting in your test environment that you would hate to see copied?",#AI #CyberSecurity #LLM #MLOps #AISecurity
+599,AI Writing GPU Kernels,"He wrote a core attention kernel for DeepSeek V4.1. Now he is teaching AI to do that work.
+
+DeepSeek engineer Liu Shengyu published a year-end essay this week, and it is uncomfortably honest.
+
+AI started on the peripheral tasks of kernel development. Then it moved into the core design and implementation.
+
+His work now: reviewing agent trajectories, generating training data, refining skills and giving feedback.
+
+In Fred Gao's English translation, he says the job increasingly feels like digging his own grave. He keeps doing it anyway.
+
+This is one engineer's account, not a labour market survey. But I would not dismiss it as a story about GPU specialists.
+
+On a drone threat detection system I worked on, the headline number was 94% precision. A number like that only means something if you trust the test behind it: what counts as a threat, which conditions you covered, what a wrong alert costs.
+
+My view: the skill to build in 2027 is judgment you can write down. Evals, benchmarks, failure cases, review notes.
+
+If an agent can produce the code, be the person who can prove it is right.
+
+Which part of your job are you already teaching to a model?",#AI #LLM #AIAgents #SoftwareEngineering #AICareers
