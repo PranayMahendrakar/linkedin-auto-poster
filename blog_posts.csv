@@ -3691,3 +3691,28 @@ Self-hosting is not free. You own the hardware, the patching, the evaluation and
 Whichever side you are on, put the evaluation set in the repository next to the code. It is the only part of your LLM system that survives a model swap intact, and it is usually the part teams have not built.
 
 A model you rent is a model with an expiry date. Plan for it the day you integrate it, not two weeks before it goes dark.",#AI #LLM #OpenAI #MLOps #GenerativeAI
+2026-12-31,602,Colorado AI Decision Law,Colorado's AI decision law starts tomorrow. The AG can't enforce it yet. Build for it anyway.,https://pranaymahendrakar.com/blog/colorados-ai-decision-law-starts-tomorrow-the-ag-cant-enforce-it-yet-b,"Tomorrow, January 1, Colorado's law on automated decisions takes effect. A court order means the state Attorney General cannot start enforcing it yet. If your plan is to wait, I think you have it backwards.
+
+The law is SB 26-189. It replaced the state's 2024 AI Act, and it is narrower and more practical. It covers technology that processes personal data to produce a prediction, score or ranking that materially influences a consequential decision about a person. Think education, employment, housing, lending, insurance, health care and essential government services.
+
+If you deploy such a system, you have to tell people it is being used. If the outcome goes against them, you owe them a plain-language explanation of the system's role within 30 days. They can ask for the personal data used, correct factual errors, and request human review and reconsideration, to the extent commercially reasonable.
+
+If you build the system and sell it for these uses, you owe the deployer documentation: intended uses, training data categories, known limitations, and how a human should review the output. Both sides keep records for at least three years. There are exemptions, so read the text with a lawyer before assuming you are in or out.
+
+Now the pause. xAI sued Colorado in April over the earlier law, and the Attorney General agreed to hold off. The court order also reaches replacement legislation. It bars enforcement and investigations for violations up to 14 days after the court rules on xAI's motion for a preliminary injunction.
+
+That is a real reprieve on enforcement. It does not move the effective date written into the law, and it tells you nothing about how the court will finally rule. The Attorney General's office adopted implementing rules in November, so the shape of what is expected is no longer a mystery.
+
+Here is why I would build it anyway. Every item on that list is something a serious production system should already do.
+
+In my work on AI for education, automotive and defence, the model's answer is never the whole product. Someone eventually asks why the system said what it said. If you cannot reconstruct the input, the model version, the configuration and the output for that one case, you have no answer. You have a guess about what probably happened.
+
+So log the decision, not just the request. Store what data went in, which model and prompt version ran, what came out, and what the human did with it. Retrofitting this after the first complaint is miserable, because the evidence you need was never written down.
+
+Then look hard at your human review. A person clicking approve on a ranked list is not a safeguard. A reviewer needs the authority to overturn the system, the underlying evidence in front of them, training on where it fails, and enough time to disagree. Track how often they actually do. If the answer is never, find out why.
+
+Fairness reports matter too. I publish a bias-fairness-auditor package, so I am hardly against them. But an aggregate metric does not tell a rejected applicant what happened to their application. You need both the population view and the individual trace.
+
+If you are building from India for customers in the US, do not file this under someone else's problem. Ask which of your features touch a decision about a person, and ask your customer where those people are.
+
+My takeaway: treat the pause as free time to build the evidence trail, because a system that cannot explain one decision was never ready for production.",#AI #ResponsibleAI #AIRegulation #MLOps #LLM

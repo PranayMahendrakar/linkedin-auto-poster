@@ -10815,3 +10815,38 @@ My view: ""AI will replace people"" is not a law of nature. It is a stack of des
 So learn the parts that carry responsibility: evaluation, failure handling, and knowing the domain well enough to say ""this output is wrong"".
 
 When your team automates something, who decides what stays human?",#AI #FutureOfWork #LLM #AIJobs
+602,Colorado AI Decision Law,"Colorado's AI decision law starts tomorrow.
+
+The Attorney General can't enforce it yet, thanks to a court order in xAI's lawsuit.
+
+Some teams will read that as ""relax"".
+
+I read it as free build time.
+
+SB 26-189 covers automated systems that materially influence decisions on education, jobs, housing, lending, insurance, health care and more.
+
+Deployers must give notice.
+
+After an adverse outcome, they owe a plain-language explanation within 30 days.
+
+People can correct their data and ask for human review.
+
+Developers owe deployers real documentation.
+
+None of this is exotic engineering.
+
+Log the input, the model version, the output and what the human did.
+
+Give reviewers the evidence and the power to say no.
+
+Then check whether they ever do.
+
+A fairness dashboard tells you about a population.
+
+It does not tell one rejected person what happened to them.
+
+If you cannot reconstruct a single decision, you are not ready for production, law or no law.
+
+Pick one decision your system made last week. Can you explain it end to end?
+
+Tell me in the comments.",#AI #ResponsibleAI #AIRegulation #MLOps #LLM
