@@ -10850,3 +10850,24 @@ If you cannot reconstruct a single decision, you are not ready for production, l
 Pick one decision your system made last week. Can you explain it end to end?
 
 Tell me in the comments.",#AI #ResponsibleAI #AIRegulation #MLOps #LLM
+603,Claude Outputs Training Grok,"A reported plan: 1 million Claude coding examples to help train Grok. It stopped at 100,000.
+
+The New York Times reports that SpaceX engineers used Anthropic's Claude to help train Grok for more than a year. Anthropic complained, and in November the access was cut.
+
+Anthropic's terms bar using Claude's outputs to train rival models.
+
+Elon Musk disputes the account. He says Grok trains on far too much data for this to matter, and that he cut Anthropic off himself.
+
+My takeaway is for everyone else building with model outputs.
+
+That folder of ""synthetic training data"" is not automatically yours to use. Each row came from a model, and that model came with terms.
+
+So store the source with every example: which model, which date, which terms. If you cannot filter your dataset by origin, you cannot cleanly remove anything from it.
+
+I have built an offline multilingual avatar, and offline work teaches one habit: know what someone else can switch off.
+
+Do that for your training pipeline too. A model you only rent should never be a silent dependency.
+
+My view: data lineage is now core engineering, not just legal paperwork.
+
+Could you trace every row in your fine-tuning set back to its source?",#AI #LLM #MachineLearning #DataEngineering #MLOps
