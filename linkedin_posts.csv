@@ -10871,3 +10871,26 @@ Do that for your training pipeline too. A model you only rent should never be a 
 My view: data lineage is now core engineering, not just legal paperwork.
 
 Could you trace every row in your fine-tuning set back to its source?",#AI #LLM #MachineLearning #DataEngineering #MLOps
+604,P-256 and Ed25519 Cutoff,"A cryptography deadline set for 2035 just moved to 2027. The reason is AI.
+
+P-256 and Ed25519 are everywhere: TLS certificates, SSH keys, signed software.
+
+This week NIST's revised timeline marked both as deprecated. New signatures and new key establishment with them will be disallowed after 31 December 2027.
+
+US agencies point to mathematical discoveries by American AI labs. No attack on a deployed system has been documented, and this is federal guidance, not a law for everyone.
+
+I still wouldn't wait.
+
+I argue for models that run on-device and offline. That comes with a bill: every device has to verify the updates you send it, and a signing key baked into hardware or firmware is painful to replace.
+
+Where I would start:
+
+List every place you sign or exchange keys. Separate what creates new signatures from what only checks old ones.
+
+Put long-lived secrets and hard-to-update devices first.
+
+Make the algorithm something you can swap, not an assumption buried in code.
+
+My view: the ability to change your cryptography now belongs in the definition of production-ready, for AI systems too.
+
+Do you know where your product uses P-256 or Ed25519?",#AI #CyberSecurity #PostQuantum #Cryptography #MLOps
