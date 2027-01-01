@@ -10894,3 +10894,31 @@ Make the algorithm something you can swap, not an assumption buried in code.
 My view: the ability to change your cryptography now belongs in the definition of production-ready, for AI systems too.
 
 Do you know where your product uses P-256 or Ed25519?",#AI #CyberSecurity #PostQuantum #Cryptography #MLOps
+605,California AI Provenance Law,"Your model can write provenance perfectly.
+Your thumbnail script can delete it one second later.
+
+As of today, January 1, 2027, large platforms in scope of California's AI Transparency Act have to detect standards-compliant provenance data and show users what it says.
+
+They also may not knowingly strip it, where technically feasible.
+
+The threshold is over two million unique monthly users.
+You may be far smaller.
+Your output still ends up on their platforms.
+
+So here is the test I would run this week:
+
+Generate a file.
+Push it through every resize, transcode and export step you own.
+Download what the user actually gets.
+Verify the manifest on that file.
+
+Offline systems are not off the hook.
+I have built an offline AI avatar, and a local model still makes media that travels.
+
+One more rule: ""no provenance found"" never means ""authentic"".
+It means you don't know.
+
+A badge is a UI feature.
+Provenance is data integrity, and engineering has to own it.
+
+Have you checked whether yours survives your own pipeline? Tell me where it broke.",#AI #ContentProvenance #C2PA #MLOps #AIRegulation

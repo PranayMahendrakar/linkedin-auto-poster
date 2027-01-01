@@ -3716,3 +3716,28 @@ Fairness reports matter too. I publish a bias-fairness-auditor package, so I am 
 If you are building from India for customers in the US, do not file this under someone else's problem. Ask which of your features touch a decision about a person, and ask your customer where those people are.
 
 My takeaway: treat the pause as free time to build the evidence trail, because a system that cannot explain one decision was never ready for production.",#AI #ResponsibleAI #AIRegulation #MLOps #LLM
+2027-01-01,605,California AI Provenance Law,California now makes big platforms read AI provenance. Will yours survive the trip?,https://pranaymahendrakar.com/blog/california-now-makes-big-platforms-read-ai-provenance-will-yours-survi,"Your AI pipeline might stamp provenance on an image perfectly and then lose it at the first resize. As of today, that bug has a much bigger audience.
+
+January 1, 2027 is when California's platform duties under the AI Transparency Act begin. The law started by looking at the companies that generate content. It now reaches the places where that content travels.
+
+A large online platform here means a social media, file-sharing, mass messaging or stand-alone search service with more than two million unique monthly users. These platforms now have to detect standards-compliant provenance data in what they distribute, and tell users when it shows that something was AI-generated, substantially altered by AI, or captured by a device. They also may not knowingly strip it, to the extent that is technically feasible.
+
+The same date brings a duty for sites that host generative AI systems: they may not knowingly offer one that fails the law's hidden-disclosure requirements. Camera and recorder makers follow in 2028. Lawmakers amended the platform rules again in September 2026, so have your counsel read the current text, not a summary from last year.
+
+My opinion: treat provenance as a data integrity requirement, owned by engineering, tested like any other. A visible ""made with AI"" badge is the easy part.
+
+Think about what happens to a file between generation and a viewer. It gets transcoded, thumbnailed, compressed, cropped, re-muxed and cached. Many media libraries drop metadata by default. Nobody decided to remove your provenance. A helper function did it while saving 40 kilobytes.
+
+So test the whole path. Generate a file, push it through every step you own, download what a user would actually receive, and verify the manifest and signature on that output. Put it in CI. Run it for image, audio and video separately, because they break in different places.
+
+This matters for offline systems too. I have built an offline multilingual AI avatar, and I am firmly on the side of running models where the data is. But a model on a local box still produces media that can leave the box. Being offline does not make the output self-describing.
+
+The place to write provenance is at generation time, on the machine doing the generating. That means deciding where the signing key lives, how it gets rotated, and what happens on a device that has not seen a network in weeks. Those are ordinary deployment questions, and they are far cheaper to answer before the hardware is in the field.
+
+Be honest about the limits as well. Provenance data tells you something when it is present and verifies. When it is missing, you have learned very little. A screenshot, a re-recording or a tool that never wrote it all leave you with a blank.
+
+Never let your interface turn ""no provenance found"" into ""authentic"". Those are different states, and I would show them differently. I would also keep ""signature failed"" as its own state, because a broken manifest is worth investigating.
+
+For teams below the platform threshold, this still lands on you. Your output ends up on those platforms. If your file arrives with compliant provenance intact, the platform can read it. If your export step removed it, the platform has nothing to show.
+
+The takeaway: do not check whether your model writes provenance. Check whether it survives to the person looking at it.",#AI #ContentProvenance #C2PA #MLOps #AIRegulation
