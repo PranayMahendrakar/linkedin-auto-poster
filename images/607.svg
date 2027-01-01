@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<defs><radialGradient id="g" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#8B5CF6" stop-opacity="0.25"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient></defs>
+<rect width="1080" height="1080" fill="#0B1220"/>
+<circle cx="800" cy="300" r="280" fill="url(#g)"/>
+<g font-family="Inter, DejaVu Sans, sans-serif">
+<rect x="80" y="66" width="430" height="52" rx="26" fill="none" stroke="#8B5CF6" stroke-width="2"/>
+<text x="106" y="101" font-size="25" font-weight="700" letter-spacing="3" fill="#8B5CF6">OPEN-WEIGHT SCALE</text>
+<g fill="#8B5CF6">
+<circle cx="700" cy="230" r="26"/><circle cx="780" cy="230" r="26"/><circle cx="860" cy="230" r="26"/><circle cx="940" cy="230" r="26"/>
+</g>
+<rect x="674" y="290" width="292" height="120" rx="16" fill="none" stroke="#8B5CF6" stroke-width="10"/>
+<text x="80" y="440" font-size="124" font-weight="800" fill="#F5F7FA">4 people</text>
+<text x="80" y="570" font-size="120" font-weight="800" fill="#F5F7FA">built it.</text>
+<text x="80" y="705" font-size="120" font-weight="800" fill="#8B5CF6">Now host it.</text>
+<text x="80" y="800" font-size="38" fill="#94A3B8">52.8B parameters active per token</text>
+<text x="80" y="850" font-size="38" fill="#94A3B8">4.96 TiB full checkpoint</text>
+<text x="80" y="905" font-size="38" font-weight="700" fill="#F5F7FA">Sparse is not small.</text>
+<rect x="80" y="944" width="64" height="6" fill="#8B5CF6"/>
+<text x="80" y="1000" font-size="26" letter-spacing="3" fill="#94A3B8">PRANAY MAHENDRAKAR</text>
+</g>
+</svg>

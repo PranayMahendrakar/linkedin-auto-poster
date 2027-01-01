@@ -10939,3 +10939,24 @@ I build AI that has to run offline and on-device. There, the useful question is 
 My view: plan hardware around the workload, and treat resale value as a bonus. A smaller model that fits the chips you already own is a financial decision as much as an engineering one.
 
 What useful life does your team assume for a GPU: three years, five, or longer?",#AI #AIInfrastructure #GPU #LLM #OnDeviceAI
+607,River-1 Small Team Training,"Four people. About 60 days. A 2.66-trillion-parameter model with open weights.
+
+That is River AI's account of River-1-Base, released this week.
+
+River estimates the training run at roughly $7.5M of GPU time. It reports beating DeepSeek-V4-Pro-Base on code, math and science tests, while trailing on factual recall.
+
+These are the company's own numbers, so treat them as claims until others reproduce them.
+
+The detail I would read first: only 52.8B parameters are active per token. The full checkpoint is still 4.96 TiB.
+
+Sparse compute does not mean a small deployment.
+
+When you ship a model offline, as I did with a multilingual avatar for Mercedes-Benz Germany, what has to fit on the hardware matters as much as what tops a benchmark.
+
+My opinion: the bigger story here is the team size. Frontier-scale pretraining is starting to look like an engineering problem that a very small, very good team can attack.
+
+But open weights you cannot host leave you running on someone else's infrastructure.
+
+The next race worth watching is who turns this into something you can run yourself.
+
+What would you build with a four-person team and 60 days?",#AI #LLM #OpenWeights #MachineLearning #OnDeviceAI
