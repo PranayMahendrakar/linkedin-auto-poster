@@ -10922,3 +10922,20 @@ A badge is a UI feature.
 Provenance is data integrity, and engineering has to own it.
 
 Have you checked whether yours survives your own pipeline? Tell me where it broke.",#AI #ContentProvenance #C2PA #MLOps #AIRegulation
+606,AI Chip-Backed Debt,"Moody's rated a $44B chip deal assuming the chips may be worth nothing after year three.
+
+That was the SpaceX GPU financing. The assumption: ""very limited or zero"" residual value.
+
+It still got an investment-grade rating, largely because SpaceX has to keep paying even if the chips fail.
+
+So the comfort comes from the tenant, much more than from the silicon.
+
+This matters beyond one deal. The Financial Times counts about $232 billion of debt backed by AI chips, nearly all raised in 2026. Morgan Stanley forecasts $350 billion of chip financing in 2027.
+
+The deal documents say H100s resell at 60–75% of list price three years after release. Moody's was far more cautious.
+
+I build AI that has to run offline and on-device. There, the useful question is what this box must still do well in year four.
+
+My view: plan hardware around the workload, and treat resale value as a bonus. A smaller model that fits the chips you already own is a financial decision as much as an engineering one.
+
+What useful life does your team assume for a GPU: three years, five, or longer?",#AI #AIInfrastructure #GPU #LLM #OnDeviceAI

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<defs><radialGradient id="g" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#10B981" stop-opacity="0.22"/><stop offset="1" stop-color="#10B981" stop-opacity="0"/></radialGradient></defs>
+<rect width="1080" height="1080" fill="#0B1220"/>
+<circle cx="800" cy="330" r="270" fill="url(#g)"/>
+<g font-family="Inter, DejaVu Sans, sans-serif">
+<rect x="80" y="66" width="340" height="52" rx="26" fill="none" stroke="#10B981" stroke-width="2"/>
+<text x="106" y="101" font-size="25" font-weight="700" letter-spacing="3" fill="#10B981">AI CHIP DEBT</text>
+<g fill="none" stroke="#10B981" stroke-width="10" stroke-linejoin="round">
+<rect x="620" y="240" width="380" height="180" rx="18"/>
+<circle cx="720" cy="330" r="55"/>
+<circle cx="890" cy="330" r="55"/>
+<path d="M660 420 V455 H860 V420"/>
+</g>
+<text x="80" y="350" font-size="140" font-weight="800" fill="#F5F7FA">$232B</text>
+<text x="80" y="580" font-size="104" font-weight="800" fill="#F5F7FA">Collateral that</text>
+<text x="80" y="700" font-size="104" font-weight="800" fill="#10B981">ages fast.</text>
+<text x="80" y="800" font-size="38" fill="#94A3B8">One rating assumption: very limited</text>
+<text x="80" y="850" font-size="38" fill="#94A3B8">or zero value after year three</text>
+<text x="80" y="905" font-size="38" font-weight="700" fill="#F5F7FA">Plan for the workload.</text>
+<rect x="80" y="944" width="64" height="6" fill="#10B981"/>
+<text x="80" y="1000" font-size="26" letter-spacing="3" fill="#94A3B8">PRANAY MAHENDRAKAR</text>
+</g>
+</svg>
