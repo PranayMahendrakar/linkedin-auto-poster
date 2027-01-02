@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<defs><radialGradient id="g" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#F43F5E" stop-opacity="0.24"/><stop offset="1" stop-color="#F43F5E" stop-opacity="0"/></radialGradient></defs>
+<rect width="1080" height="1080" fill="#0B1220"/>
+<circle cx="790" cy="300" r="280" fill="url(#g)"/>
+<g font-family="Inter, DejaVu Sans, sans-serif">
+<rect x="80" y="66" width="400" height="52" rx="26" fill="none" stroke="#F43F5E" stroke-width="2"/>
+<text x="106" y="101" font-size="25" font-weight="700" letter-spacing="3" fill="#F43F5E">AI TOOL PRIVACY</text>
+<rect x="80" y="220" width="300" height="150" rx="75" fill="#1E293B" stroke="#94A3B8" stroke-width="6"/>
+<circle cx="155" cy="295" r="56" fill="#94A3B8"/>
+<text x="235" y="317" font-size="60" font-weight="800" fill="#F5F7FA">OFF</text>
+<path d="M430 295 H890" stroke="#F43F5E" stroke-width="16" stroke-dasharray="40 26" fill="none"/>
+<path d="M880 250 L960 295 L880 340 Z" fill="#F43F5E"/>
+<text x="80" y="560" font-size="120" font-weight="800" fill="#F5F7FA">Toggle off.</text>
+<text x="80" y="695" font-size="120" font-weight="800" fill="#F43F5E">Code sent.</text>
+<text x="80" y="800" font-size="38" fill="#94A3B8">Uncommitted edits left the Mac</text>
+<text x="80" y="850" font-size="38" fill="#94A3B8">with training and analytics off</text>
+<text x="80" y="905" font-size="38" font-weight="700" fill="#F5F7FA">Check the traffic.</text>
+<rect x="80" y="944" width="64" height="6" fill="#F43F5E"/>
+<text x="80" y="1000" font-size="26" letter-spacing="3" fill="#94A3B8">PRANAY MAHENDRAKAR</text>
+</g>
+</svg>

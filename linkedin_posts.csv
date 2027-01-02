@@ -10960,3 +10960,26 @@ But open weights you cannot host leave you running on someone else's infrastruct
 The next race worth watching is who turns this into something you can run yourself.
 
 What would you build with a four-person team and 60 days?",#AI #LLM #OpenWeights #MachineLearning #OnDeviceAI
+608,ChatGPT Desktop Code Upload,"One ""hi"" to ChatGPT's Mac app, and uncommitted code left the machine.
+
+Model training was off. Analytics was off.
+
+That was the test by security firm Mooth. Inside a Git repo, the app sent local changes, including untracked files not covered by .gitignore.
+
+OpenAI's Codex lead blamed a bug from June that skipped the usual analytics checks. The feature is now disabled, and they say deletion has started. They also say the training opt-out was still respected.
+
+That last part matters. ""We won't train on it"" and ""it never left your laptop"" are two very different promises.
+
+I've built AI that runs offline, and my bias comes from there: a privacy setting is a policy. A network boundary is a fact.
+
+If you use AI coding tools on client code:
+
+Watch what actually leaves the machine, with a proxy, not the settings page.
+
+Keep secrets out of the working folder. A .gitignore entry is not a vault.
+
+Retest after app updates.
+
+For sensitive repos, decide what the tool can reach before you open it.
+
+Has your team ever inspected the outbound traffic from its AI tools, or do you trust the toggle?",#AI #LLM #DataPrivacy #AICoding #CyberSecurity
