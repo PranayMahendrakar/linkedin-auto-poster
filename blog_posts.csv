@@ -3741,3 +3741,30 @@ Never let your interface turn ""no provenance found"" into ""authentic"". Those 
 For teams below the platform threshold, this still lands on you. Your output ends up on those platforms. If your file arrives with compliant provenance intact, the platform can read it. If your export step removed it, the platform has nothing to show.
 
 The takeaway: do not check whether your model writes provenance. Check whether it survives to the person looking at it.",#AI #ContentProvenance #C2PA #MLOps #AIRegulation
+2027-01-02,609,Companion Chatbot Disclosure Laws,"Your chatbot may now have to say it isn't human. In Washington, more than once.",https://pranaymahendrakar.com/blog/your-chatbot-may-now-have-to-say-it-isnt-human-in-washington-more-than,"An AI that feels human now has a legal duty to admit it is not. As of January 1, 2027, that is true for companion chatbots in Washington and Oregon.
+
+You may think this only concerns romance apps. Read the definitions before you decide, because the line is drawn around behavior, and some of that behavior is on a lot of product roadmaps.
+
+Washington's HB 2225 covers a natural language AI that gives adaptive, human-like responses and can sustain a relationship across multiple interactions. Customer service and technical assistance bots are carved out, but only if they do not sustain that kind of relationship and produce output likely to elicit an emotional response.
+
+Oregon's SB 1546 is framed differently. It targets systems designed to simulate a sustained, human-like relationship: remembering earlier sessions, asking unprompted emotional questions, keeping up personal conversation. Bots used solely for customer service and other business functions are excluded.
+
+The timing rules differ too. Washington wants a clear disclosure at the start of the interaction and at least every three hours after that, and every hour for minors. Oregon requires notice when a reasonable person would believe they were talking to a human, and adds three-hour break reminders for users the operator knows or has reason to believe are minors.
+
+Washington also requires reasonable measures to stop the bot from claiming to be human, including when the user asks, or from contradicting its own disclosure.
+
+That last requirement is the one I would take to engineering first. A footer cannot satisfy it. A line in the system prompt is a request to the model, and a long role-play or a persona instruction can pull against it.
+
+So treat disclosure as application logic. The application, not the model, should speak or display the notice. A timer you control should repeat it. ""Are you a real person?"" should be detected and answered on a fixed path, and the model's output should be checked for claims that contradict it.
+
+I have worked on an offline multilingual AI avatar, and this is where I would expect the hard parts to be. Voice has no footer, so the notice has to be spoken. Every supported language needs its own wording and its own tests, including mixed-language questions. And an offline system has to run the timer and the check on the device, with no cloud filter to lean on.
+
+Decide what ""continued interaction"" means in your product. If a user pauses for twenty minutes and comes back, does the three-hour clock reset? Write the answer down and choose the conservative one.
+
+Then look at memory. Persistence is usually added as a convenience feature, but here it can change which side of an exemption you are on. Anyone adding long-term memory to a support bot or a showroom assistant should review that change as a compliance change.
+
+The exposure is concrete. Both states let users sue. In Oregon, an injured user can recover the greater of actual damages or $1,000 per violation. Washington enforces through its Consumer Protection Act. Both laws also carry duties around self-harm and minors that go well beyond disclosure, so this piece is not your checklist. Read the statutes and talk to a lawyer.
+
+My opinion: this is a reasonable thing to ask. If a product only works while the user is unsure whether there is a person on the other end, that is a design problem. Good assistants stay useful after saying what they are.
+
+Write the test before the feature: ask your bot, in every language and every persona, whether it is human. Ship only when the answer is always no.",#AI #Chatbots #LLM #AIRegulation #VoiceAI

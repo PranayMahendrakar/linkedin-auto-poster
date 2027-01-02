@@ -10983,3 +10983,32 @@ Retest after app updates.
 For sensitive repos, decide what the tool can reach before you open it.
 
 Has your team ever inspected the outbound traffic from its AI tools, or do you trust the toggle?",#AI #LLM #DataPrivacy #AICoding #CyberSecurity
+609,Companion Chatbot Disclosure Laws,"Can your chatbot honestly answer ""Are you a real person?""
+
+In Washington and Oregon, companion chatbot laws took effect on January 1.
+
+Washington requires a ""not human"" disclosure at the start, and at least every three hours.
+Every hour for minors.
+
+Think this is only for romance apps?
+
+Check your memory feature.
+Washington's customer service exemption depends on the bot not building an ongoing relationship and drawing emotional responses.
+
+A system prompt line is not enough for me.
+
+Put the disclosure in application code.
+Run the timer yourself.
+Give ""are you human?"" a fixed answer path.
+Test it in every language and persona.
+
+Voice and offline avatars need extra care.
+There is no footer to hide behind, and no cloud filter to lean on.
+
+Oregon lets injured users sue for at least $1,000 per violation.
+
+Good assistants stay useful after saying what they are.
+
+Not legal advice. Read the statutes.
+
+How does your bot answer when a user asks if it is human?",#AI #Chatbots #LLM #AIRegulation #VoiceAI
